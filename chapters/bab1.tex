@@ -5,80 +5,150 @@
 
 \section{LATAR BELAKANG}
 
-Deskripsikan latar belakang dari permasalahan yang akan diangkat pada penelitian proyek
-akhir. Latar belakang berisi penjelasan dari \textit{Problem Domain} yang termuat pada
-judul penelitian. Misalkan penulis mengambil suatu judul ``Deteksi Penyakit Kanker
-Dengan Sistem Pakar Berbasis Fuzzy'', maka \textit{Problem Domain}-nya adalah tentang
-penyakit kanker, sehingga penulis dapat menceritakan tingkat urgensinya seperti
-kenaikan jumlah penderita dari tahun ke tahun. Latar belakang yang baik berisikan
-\textit{problem domain} yang mempunyai tingkat urgensi tinggi.
+Di tengah persaingan global dan tuntutan era Industri 4.0, sektor
+manufaktur, khususnya industri baja, terus berupaya meningkatkan efisiensi dan
+kualitas produk. Baja canai panas (\textit{hot-rolled steel strips}) merupakan produk
+fundamental yang menjadi bahan baku bagi berbagai industri turunan. Oleh karena
+itu, penjaminan kualitas pada setiap gulungan baja yang dihasilkan menjadi sebuah
+keharusan untuk menjaga keamanan dan keandalan produk akhir \cite{ref1}.
 
-% Contoh kutipan tidak langsung (parafrase):
-% Menurut penelitian sebelumnya, hal ini sangat penting dilakukan \cite{}.
+Salah satu aspek krusial dalam penjaminan kualitas ini adalah proses
+inspeksi untuk mendeteksi dan mengklasifikasikan cacat permukaan (\textit{surface
+defect}). Secara tradisional, proses inspeksi ini masih sering dilakukan secara
+manual oleh operator, sebuah metode yang memiliki kelemahan dalam hal
+subjektivitas, konsistensi, dan kecepatan \cite{ref2}. Keterbatasan ini mendorong adanya
+urgensi untuk mengadopsi sistem inspeksi visual otomatis (\textit{Automated Visual
+Inspection}) yang lebih objektif, cepat, dan andal \cite{ref3}.
 
-\section{PERMASALAHAN}
+Pendekatan modern menggunakan \textit{Computer Vision} dan \textit{Deep Learning},
+khususnya \textit{Convolutional Neural Network} (CNN) dan arsitektur turunannya, telah
+menunjukkan keberhasilan luar biasa dalam tugas-tugas klasifikasi citra yang
+kompleks. Berdasarkan permasalahan tersebut, penelitian ini akan membangun dan
+membandingkan tiga arsitektur canggih dengan pendekatan berbeda: MobileNet
+sebagai perwakilan arsitektur CNN yang efisien, MobileViT sebagai arsitektur
+hibrida, dan Swin Transformer sebagai arsitektur berbasis Transformer murni yang
+modern, untuk menemukan solusi klasifikasi yang paling sesuai ditinjau dari
+performa klasifikasi dan efisiensi implementasi pada dataset cacat baja Xsteel.
 
-Deskripsikan dengan jelas permasalahan yang ingin diteliti pada proyek akhir.
-Permasalahan berisi penjelasan dari \textit{Problem} yang termuat pada judul penelitian.
-Deskripsi masalah sebaiknya dituliskan dengan gaya bahasa deskriptif. Uraian
-permasalahan yang baik manakala penulis berhasil meyakinkan pembaca tentang seberapa
-tinggi tingkat urgensi dari permasalahan tersebut, sehingga pembaca yakin bahwa
-permasalahan tersebut membutuhkan solusi dari penelitian proyek akhir.
+\section{RUMUSAN MASALAH}
 
-\section{BATASAN MASALAH}
-
-Deskripsikan dengan jelas hal-hal yang perlu dibatasi dari permasalahan yang diselesaikan
-dalam proyek akhir. Deskripsi batasan masalah sebaiknya dituliskan dalam bentuk
-\textit{itemik}.
+Implementasi sistem klasifikasi cacat permukaan pada baja canai panas
+menggunakan CNN menghadapi sejumlah tantangan teknis yang kompleks.
+Berdasarkan analisis pada dataset Xsteel, permasalahan utama dapat diidentifikasi
+sebagai berikut:
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
-  \item Batasan masalah pertama.
-  \item Batasan masalah kedua.
-  \item Batasan masalah ketiga.
+  \item \textbf{Kemiripan Visual Antar-Kelas:} Beberapa jenis cacat memiliki
+    karakteristik visual yang tumpang tindih, sehingga sulit untuk dibedakan.
+  \item \textbf{Variasi Tampilan Intra-Kelas:} Cacat dalam kategori yang sama dapat
+    muncul dengan bentuk, ukuran, dan tingkat keparahan yang sangat beragam.
+  \item \textbf{Kebutuhan akan Efisiensi:} Untuk implementasi nyata di lini produksi,
+    model tidak hanya dituntut akurat, tetapi juga harus efisien secara komputasi.
+\end{enumerate}
+
+Berdasarkan uraian permasalahan tersebut, maka dirumuskan pertanyaan
+penelitian sebagai berikut:
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Bagaimana kinerja model MobileNet, MobileViT, dan Swin Transformer
+    dalam melakukan klasifikasi tujuh kelas cacat permukaan produk manufaktur
+    pada dataset X-SDD?
+  \item Bagaimana perbandingan ketiga model tersebut ditinjau dari performa
+    klasifikasi dan efisiensi komputasi?
+  \item Model manakah yang paling layak dipilih untuk implementasi prototipe
+    sistem klasifikasi cacat permukaan berdasarkan hasil evaluasi yang dilakukan?
 \end{enumerate}
 
 \section{TUJUAN}
 
-Deskripsikan dengan jelas tujuan penelitian proyek akhir yang diangkat. Tujuan proyek
-akhir harus jelas, singkat, dan mengandung klaim orisinalitas. Tuliskan secara
-argumentatif apa saja fitur-fitur yang ditawarkan pada penelitian sebagai solusi baru
-untuk mengklaim orisinalitas. Tujuan sebaiknya diawali dengan kalimat pembuka seperti:
+Penelitian ini bertujuan untuk melakukan studi komparatif terhadap tiga
+arsitektur \textit{deep learning} modern untuk tugas klasifikasi cacat permukaan pada
+produk baja canai panas, yaitu MobileNet \cite{ref4}, MobileViT \cite{ref5}, dan Swin
+Transformer \cite{ref6}. Secara spesifik, tujuan dari penelitian ini adalah sebagai berikut:
 
-``Penelitian proyek akhir ini mengajukan suatu pendekatan baru untuk \ldots dengan
-mempresentasikan \ldots''. Kalimat-kalimat selanjutnya kemudian memperjelas
-fitur-fitur unik yang ditawarkan pada penelitian sebagai suatu solusi untuk menjawab
-permasalahan.
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Menganalisis kinerja arsitektur MobileNet, MobileViT, dan Swin
+    Transformer dalam melakukan klasifikasi tujuh jenis cacat permukaan
+    produk manufaktur menggunakan dataset X-SDD.
+  \item Membandingkan performa ketiga model berdasarkan metrik evaluasi
+    klasifikasi dan efisiensi komputasi.
+  \item Menentukan arsitektur model yang paling layak di antara ketiganya untuk
+    diimplementasikan pada prototipe sistem klasifikasi cacat permukaan
+    berdasarkan hasil perbandingan akurasi dan efisiensi.
+\end{enumerate}
 
 \section{MANFAAT}
 
-Uraikan kontribusi proyek akhir pada pengembangan ilmu pengetahuan teknologi dan seni,
-pemecahan masalah pembangunan, atau pengembangan kelembagaan. Kontribusi sebaiknya
-bersifat spesifik, tidak terlalu luas, dan tidak terkesan mengada-ada. Jelaskan siapa
-yang mendapatkan manfaat dari penelitian dan dalam bentuk apa manfaatnya.
+Hasil dari penelitian ini diharapkan dapat memberikan manfaat sebagai
+berikut:
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \textbf{Manfaat Praktis (Bagi Industri Baja dan Manufaktur Terkait)}
+    \begin{itemize}
+      \item Memberikan referensi awal dalam pemilihan arsitektur \textit{deep learning}
+        untuk klasifikasi cacat permukaan pada lingkungan baja manufaktur.
+      \item Menjadi studi kasus pengembangan sistem inspeksi visual otomatis
+        berbasis citra.
+      \item Memberikan gambaran mengenai pertukaran antara akurasi model dan
+        efisiensi komputasi untuk kebutuhan industri.
+    \end{itemize}
+  \item \textbf{Manfaat Teoritis (Bagi Pengembangan Ilmu Pengetahuan)}
+    \begin{itemize}
+      \item Menyajikan studi komparatif empiris antara arsitektur CNN efisien
+        (MobileNet), hibrida efisien (MobileViT), dan Transformer murni
+        modern (Swin Transformer) pada dataset industri publik.
+      \item Memberikan kontribusi pada pemahaman tentang bagaimana ketiga
+        pendekatan arsitektur ini menangani tantangan klasifikasi citra industri.
+      \item Hasil penelitian dapat menjadi \textit{benchmark} dan referensi bagi peneliti
+        selanjutnya.
+    \end{itemize}
+\end{enumerate}
+
+\section{BATASAN PENELITIAN}
+
+Untuk menjaga agar penelitian ini tetap fokus dan mendalam, maka
+ditetapkan beberapa batasan yang mendefinisikan ruang lingkup analisis.
+Batasan-batasan penelitian ini adalah sebagai berikut:
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Penelitian ini hanya menggunakan dataset publik X-SDD yang terdiri dari
+    tujuh kelas cacat permukaan.
+  \item Penelitian berfokus pada tugas klasifikasi citra dan tidak mencakup deteksi
+    objek maupun segmentasi area cacat.
+  \item Model yang dibandingkan dibatasi pada MobileNet, MobileViT, dan Swin
+    Transformer.
+  \item Evaluasi model dilakukan berdasarkan metrik performa klasifikasi serta
+    efisiensi komputasi yang digunakan dalam penelitian.
+  \item Proses pelatihan, pengujian, dan implementasi dilakukan dalam lingkungan
+    eksperimen dan prototipe, bukan pada sistem produksi industri secara langsung.
+\end{enumerate}
 
 \section{SISTEMATIKA PENULISAN}
 
-Jelaskan tentang sistematika pembahasan dalam buku proyek akhir yang meliputi:
+Laporan Proyek Akhir ini disusun dalam lima bab dengan sistematika
+sebagai berikut:
 
 \vspace{0.3cm}
 \begin{description}[leftmargin=2.2cm, labelsep=0cm, itemsep=0.1cm]
   \item[{\makebox[2.2cm][l]{\textbf{Bab 1}}}] \textbf{Pendahuluan}\\
-    Menjelaskan latar belakang, permasalahan, batasan masalah, tujuan, manfaat,
-    dan sistematika penulisan.
+    Menjelaskan konteks, rumusan masalah, tujuan perbandingan model MobileNet,
+    MobileViT, dan Swin Transformer, manfaat, batasan penelitian, serta sistematika
+    penulisan.
 
   \item[{\makebox[2.2cm][l]{\textbf{Bab 2}}}] \textbf{Kajian Pustaka}\\
-    Menjelaskan deskripsi permasalahan, teori penunjang, dan penelitian terkait
-    yang mendukung penelitian proyek akhir.
+    Berisi landasan teori, mencakup \textit{deep learning}, penjelasan detail MobileNet,
+    MobileViT, dan Swin Transformer, metrik evaluasi, serta tinjauan penelitian
+    terkait.
 
-  \item[{\makebox[2.2cm][l]{\textbf{Bab 3}}}] \textbf{Desain Sistem}\\
-    Menjelaskan deskripsi solusi dan perancangan sistem yang diusulkan pada
-    proyek akhir.
+  \item[{\makebox[2.2cm][l]{\textbf{Bab 3}}}] \textbf{Deskripsi Sistem}\\
+    Menguraikan metodologi penelitian, perancangan dan konfigurasi eksperimen
+    untuk ketiga model, serta rancangan implementasi aplikasi prototipe.
 
   \item[{\makebox[2.2cm][l]{\textbf{Bab 4}}}] \textbf{Eksperimen dan Analisis}\\
-    Menjelaskan parameter eksperimen, karakteristik data, tempat dan waktu
-    ujicoba, spesifikasi peralatan, hasil eksperimen, serta analisis hasil.
+    Menyajikan hasil eksperimen, analisis \textit{confusion matrix} dari ketiga model,
+    hasil \textit{repeated stratified validation}, dan perbandingan performa kuantitatif.
 
   \item[{\makebox[2.2cm][l]{\textbf{Bab 5}}}] \textbf{Penutup}\\
-    Berisi kesimpulan terhadap penelitian yang dilakukan dan saran untuk
-    pengembangan selanjutnya.
+    Berisi rangkuman kesimpulan yang menjawab tujuan penelitian serta saran
+    untuk pengembangan selanjutnya.
 \end{description}

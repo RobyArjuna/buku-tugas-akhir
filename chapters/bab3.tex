@@ -1,116 +1,318 @@
 %============================================================
-% BAB 3 — DESAIN SISTEM
+% BAB 3 — DESKRIPSI SISTEM
 %============================================================
-\chapter{DESAIN SISTEM}
+\chapter{DESKRIPSI SISTEM}
 
-Uraian pada bab ini meliputi model yang digunakan, rancangan proyek akhir, variabel
-dalam proyek akhir, teknik pengumpulan data, dan analisis data. Awali pembahasan pada
-bab ini dengan penjelasan umum tentang solusi yang ditawarkan untuk menjawab
-\textit{Problem}.
+Bab ini menjelaskan rancangan sistem dan metodologi penelitian yang
+digunakan untuk menyelesaikan permasalahan klasifikasi cacat permukaan pada
+produk manufaktur. Uraian dalam bab ini mencakup deskripsi solusi yang
+diusulkan, desain sistem penelitian, tahapan akuisisi serta pra-pemrosesan data,
+perancangan eksperimen dan pelatihan model, metode evaluasi kinerja, hingga
+implementasi aplikasi prototipe. Seluruh tahapan tersebut disusun secara sistematis
+agar hasil penelitian tidak hanya menghasilkan perbandingan performa model,
+tetapi juga memberikan dasar yang kuat bagi implementasi model terbaik pada
+aplikasi prototipe.
 
 \section{DESKRIPSI SOLUSI}
 
-Deskripsikan solusi yang ditawarkan pada buku proyek akhir dengan jelas dan detail.
-Tuliskan secara argumentatif apa saja fitur-fitur yang ditawarkan sebagai solusi baru.
-Terangkan secara argumentatif tentang fitur-fitur unik pemodelan yang ditawarkan
-sehingga dapat digunakan untuk menyelesaikan permasalahan.
+Solusi yang ditawarkan pada penelitian ini dirancang untuk menjawab
+kebutuhan klasifikasi cacat permukaan baja secara otomatis dengan pendekatan
+\textit{deep learning} yang tidak hanya berorientasi pada akurasi, tetapi juga
+mempertimbangkan kestabilan performa dan kesiapan implementasi. Penelitian ini
+tidak berhenti pada pemilihan model dengan hasil terbaik pada satu kondisi
+eksperimen tertentu, melainkan menyusun proses evaluasi yang lebih sistematis
+agar model yang dipilih benar-benar menunjukkan performa yang konsisten pada
+beberapa kondisi pembagian data yang berbeda.
 
-\section{PERANCANGAN SISTEM}
+Secara umum, solusi penelitian ini terdiri atas beberapa tahapan yang saling
+berkaitan, yaitu akuisisi dan pra-pemrosesan data, perancangan eksperimen dan
+pelatihan model, evaluasi kinerja model, serta implementasi model terpilih ke
+dalam aplikasi prototipe. Tahap awal berfokus pada penyiapan dataset agar sesuai
+untuk proses pelatihan, termasuk penanganan perbedaan distribusi kelas dan
+penyeragaman format citra. Tahap berikutnya berfokus pada perbandingan
+beberapa arsitektur model melalui rancangan eksperimen yang terstruktur. Setelah
+itu, performa model dievaluasi menggunakan metrik klasifikasi yang relevan untuk
+menentukan model terbaik. Model terpilih kemudian diintegrasikan ke dalam
+aplikasi prototipe sebagai bentuk validasi implementatif dari solusi yang diajukan.
 
-Desain sistem adalah penjelasan teknikal dari solusi yang berisi urutan-urutan proses
-yang akan dilakukan untuk menyelesaikan masalah. Akan lebih mudah dicerna apabila
-penjelasan ini disertai dengan diagram sistem secara \textit{high-level view} sehingga
-pembaca mendapatkan gambaran menyeluruh tentang desain sistem. Gambar~\ref{fig:desain_sistem}
-menunjukkan bagan desain sistem yang mempunyai tiga bagian.
+Dengan alur tersebut, penelitian ini menempatkan proses pemilihan model
+sebagai bagian dari metodologi yang bertahap dan terukur. Artinya, model terbaik
+tidak dipilih hanya karena mencapai skor tinggi pada satu percobaan, tetapi karena
+mampu menunjukkan performa yang baik, stabil, dan layak diterapkan pada sistem
+prototipe yang dibangun.
 
-% ── Contoh gambar desain sistem ──────────────────────────────
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.6\textwidth]{gambar_desain_sistem.jpeg}
-  \caption{Desain sistem dari solusi yang ditawarkan}
-  \label{fig:desain_sistem}
-\end{figure}
+\section{DESAIN SISTEM}
 
-% ── Contoh gambar dengan sumber kutipan ──────────────────────
-% Sumber dicantumkan di bawah gambar, di atas caption, ukuran 11pt
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.6\textwidth]{gambar_kutipan.png}
+Desain sistem pada penelitian ini merupakan penjabaran teknis dari solusi
+yang telah diusulkan sebelumnya. Desain ini tidak hanya mencakup rancangan
+implementasi aplikasi, tetapi juga meliputi rancangan metodologis yang mengatur
+keseluruhan proses penelitian, termasuk pengolahan data, pelatihan dan
+perbandingan model, evaluasi kinerja, serta implementasi model terbaik. Dengan
+demikian, desain sistem berfungsi sebagai kerangka kerja yang menghubungkan
+proses eksperimen dengan tujuan akhir penelitian. Secara keseluruhan, alur kerja
+penelitian, mulai dari akuisisi data mentah hingga dihasilkannya aplikasi prototipe,
+disajikan dalam bentuk diagram alir sebagaimana ditunjukkan pada Gambar~\ref{fig:diagram-alur}.
 
-  \vspace{4pt}
-  {\fontsize{12}{15}\selectfont\itshape Sumber: http://alamat-sumber.com/gambar.jpg\par}
+Secara umum, desain sistem penelitian ini terdiri atas empat bagian utama,
+yaitu akuisisi dan pra-pemrosesan data, perancangan eksperimen dan pelatihan
+model, evaluasi kinerja, serta implementasi aplikasi prototipe. Keempat bagian
+tersebut disusun secara berurutan karena masing-masing memiliki keterkaitan logis.
+Pra-pemrosesan data menjadi dasar bagi proses pelatihan model. Pelatihan model
+menghasilkan kandidat model yang kemudian dievaluasi secara kuantitatif. Hasil
+evaluasi tersebut menjadi dasar dalam pemilihan model terbaik, yang selanjutnya
+digunakan pada tahap implementasi aplikasi prototipe.
 
-  \caption{Contoh gambar kutipan}
-  \label{fig:gambar_kutipan}
-\end{figure}
+Diagram pada Gambar~\ref{fig:diagram-alur} menunjukkan bahwa alur kerja penelitian ini terbagi
+menjadi empat tahap utama yang berurutan. Tahap pertama adalah Akuisisi dan
+Pra-pemrosesan Data, yang berfokus pada persiapan dataset Xsteel agar siap
+digunakan untuk eksperimen. Tahap kedua adalah Perancangan Eksperimen dan
+Pelatihan Model, di mana ketiga arsitektur (MobileNet, MobileViT, dan Swin
+Transformer) dikonfigurasi, dilatih, dan dioptimalkan dalam lingkungan yang
+terkontrol. Tahap ketiga adalah Evaluasi Kinerja, merupakan fase analisis
+mendalam di mana hasil dari eksperimen diukur secara kuantitatif untuk memilih
+model terbaik. Pada tahap keempat, model terbaik hasil eksperimen tidak
+ditempatkan pada server inferensi, melainkan dikonversi ke format yang
+kompatibel dengan perangkat \textit{mobile} dan diintegrasikan langsung ke dalam aplikasi
+Flutter. Dengan pendekatan tersebut, sistem prototipe mampu melakukan
+klasifikasi citra secara mandiri pada perangkat pengguna.
 
-\subsection{Bagian 1}
+Pemisahan ini secara logis membedakan antara fase penelitian dan
+eksperimen (Tahap 1, 2, dan 3) dengan fase rekayasa dan pengembangan produk
+(Tahap 4). Dengan kata lain, hasil dari tiga tahap pertama, yaitu sebuah model
+unggulan yang telah teruji, menjadi input langsung bagi tahap pengembangan
+aplikasi. Setiap tahap akan diuraikan secara mendalam pada sub-bagian berikut.
 
-Disini penulis dapat menjelaskan lebih terperinci apa saja yang ada pada bagian
-ini. Jika bagian ini mempunyai sub bagian yang perlu diperjelas dalam
-pembahasan, penulis dapat menuliskannya dalam sub pembahasan pada bagian ini.
+\subsection{Akuisisi dan Pra-pemrosesan Data}
 
-\subsubsection{Aaaa}
+Data yang digunakan pada penelitian ini berasal dari dataset X-SDD yang
+berisi citra cacat permukaan baja dengan beberapa kategori cacat yang berbeda.
+Dataset ini dipilih karena memuat variasi cacat yang relevan dengan permasalahan
+klasifikasi yang diteliti, seperti \textit{slag inclusion}, \textit{red iron sheet}, \textit{iron sheet ash}, \textit{surface
+scratches}, \textit{oxide scale of plate system}, \textit{finishing roll printing}, dan \textit{oxide scale of
+temperature system}. Meskipun demikian, distribusi jumlah citra pada masing-masing
+kelas tidak merata, sehingga dataset ini termasuk ke dalam kategori data tidak seimbang.
 
-Disini penulis dapat membahas sub bagian Aaaa lebih terperinci. Deskripsi
-pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca
-memahami maksud penulis yang tertuang dalam tulisan. Apabila pembahasan penulis
-memerlukan penulisan persamaan matematis, penulis dapat menuliskannya seperti
-pada Persamaan~\ref{eq:binomial}.
+Kondisi ketidakseimbangan kelas tersebut menjadi perhatian penting karena
+dapat memengaruhi proses pelatihan dan evaluasi model. Apabila pembagian data
+dilakukan tanpa mempertimbangkan proporsi kelas, maka terdapat risiko bahwa
+beberapa kelas minor hanya terwakili dalam jumlah sangat sedikit pada data latih,
+data validasi, atau data uji. Hal ini dapat menyebabkan model cenderung belajar
+lebih baik pada kelas mayoritas, tetapi lemah dalam mengenali kelas minor. Oleh
+karena itu, pada penelitian ini digunakan pendekatan \textit{stratified split} agar proporsi
+masing-masing kelas tetap terjaga pada setiap himpunan data.
 
-\begin{equation}
-  (x+a)^n = \sum_{k=0}^{n} \binom{n}{k} x^k a^{n-k}
-  \label{eq:binomial}
-\end{equation}
+Sebelum digunakan pada proses pelatihan, seluruh citra terlebih dahulu
+melalui tahap pra-pemrosesan. Tahap ini mencakup penyeragaman ukuran citra
+agar sesuai dengan masukan model, normalisasi nilai piksel untuk menjaga
+kestabilan proses pembelajaran, serta augmentasi data pada data latih untuk
+meningkatkan keragaman sampel pelatihan. Augmentasi diterapkan hanya pada
+data latih agar model memperoleh paparan variasi visual yang lebih luas tanpa
+mengubah karakteristik data validasi dan data uji sebagai data evaluasi.
 
-Persamaan~\ref{eq:binomial} menunjukkan teorema binomial yang merupakan dasar dari
-metode yang digunakan.
+Dengan demikian, subbab ini menempatkan data bukan sekadar sebagai
+masukan eksperimen, tetapi sebagai fondasi yang menentukan kualitas pelatihan
+model. Penanganan ketidakseimbangan kelas, penyeragaman format citra, dan
+penerapan augmentasi dilakukan untuk memastikan bahwa perbedaan performa
+model pada tahap eksperimen nantinya benar-benar merefleksikan kemampuan
+arsitektur model, bukan disebabkan oleh ketidaksiapan data.
 
-% ── Contoh tabel dengan sumber kutipan (tabularray) ──────────
+\subsection{Perancangan Eksperimen dan Pelatihan Model}
+
+Pada penelitian ini, proses eksperimen dirancang untuk membandingkan
+tiga arsitektur \textit{deep learning} yang mewakili pendekatan berbeda dalam klasifikasi
+citra, yaitu MobileNetV2 \cite{ref4}, MobileViT \cite{ref5}, dan Swin Transformer \cite{ref6}. Ketiga
+model dipilih karena memiliki karakteristik yang berbeda dari sisi ekstraksi fitur,
+kompleksitas arsitektur, serta efisiensi komputasi. MobileNetV2 merepresentasikan
+arsitektur \textit{Convolutional Neural Network} (CNN) yang ringan dan efisien,
+MobileViT merepresentasikan pendekatan hibrida yang menggabungkan CNN
+dengan mekanisme \textit{transformer}, sedangkan Swin Transformer merepresentasikan
+arsitektur berbasis \textit{transformer} yang dirancang untuk menangkap relasi global
+secara lebih kuat.
+
+Agar perbandingan antar model dilakukan secara adil, seluruh model dilatih
+menggunakan data yang berasal dari dataset yang sama serta melalui tahapan
+pra-pemrosesan yang seragam sebagaimana telah dijelaskan pada subbab sebelumnya.
+Selain itu, seluruh model juga diinisialisasi menggunakan bobot pralatih dari
+ImageNet-1K \cite{ref19} untuk mempercepat proses konvergensi dan memanfaatkan
+representasi visual umum yang telah dipelajari sebelumnya. Dengan demikian,
+perbedaan hasil yang diperoleh lebih merefleksikan karakteristik arsitektur model
+dan rancangan eksperimen, bukan perbedaan sumber data atau perlakuan awal
+terhadap citra.
+
+Secara umum, rangkaian eksperimen pada penelitian ini disusun ke dalam
+tiga tahap, yaitu komparasi awal, validasi akhir, dan pelatihan akhir model terpilih
+untuk implementasi. Pemisahan ini dilakukan agar penelitian tidak hanya
+menghasilkan model dengan performa tinggi pada satu kondisi eksperimen tertentu,
+tetapi juga mampu menunjukkan kestabilan performa pada beberapa pembagian
+data yang berbeda, serta menyediakan satu model akhir yang dilatih secara khusus
+untuk kebutuhan implementasi. Lima skenario komparasi awal yang digunakan
+ditunjukkan pada Tabel~\ref{tab:skenario}.
+
 \begin{table}[H]
   \centering
-  \caption{Contoh penulisan tabel otomatis}
-  \label{tab:contoh1}
-  \begin{tblr}{colspec={c c c}}
-    Kolom 1  & Kolom 2  & Kolom 3  \\
-    Data 1-1 & Data 1-2 & Data 1-3 \\
-    Data 2-1 & Data 2-2 & Data 2-3 \\
+  \caption{Skenario Komparasi Awal Tiga Model}
+  \label{tab:skenario}
+  \begin{tblr}{
+    colspec={c c c c X},
+    hlines,
+    vlines,
+    row{1}={font=\bfseries},
+  }
+    Skenario & Pembagian Data (Train:Val:Test) & Batch Size & Epoch & Tujuan Pengamatan \\
+    S01 & 80:10:10 & 16 & 30 & Skenario dasar sebagai acuan awal \\
+    S02 & 75:15:10 & 16 & 30 & Mengamati pengaruh perubahan proporsi data latih dan validasi \\
+    S03 & 70:20:10 & 16 & 30 & Mengamati pengaruh peningkatan proporsi data validasi \\
+    S04 & 80:10:10 & 32 & 30 & Mengamati pengaruh kenaikan \textit{batch size} \\
+    S05 & 80:10:10 & 16 & 50 & Mengamati pengaruh penambahan \textit{epoch} \\
   \end{tblr}
-
-  \vspace{4pt}
-  {\fontsize{12}{15}\selectfont Sumber: Badan Pusat Pengolahan Data, 2026 \cite{buku_contoh}\par}
 \end{table}
 
-\subsection{Bagian 2}
+Tahap pertama merupakan komparasi awal terhadap ketiga model pada lima
+skenario eksperimen. Tahap ini bertujuan untuk memperoleh gambaran awal
+mengenai sensitivitas performa model terhadap perubahan konfigurasi pelatihan,
+khususnya pada aspek pembagian data, ukuran \textit{batch}, dan jumlah \textit{epoch}.
 
-Disini penulis dapat menjelaskan lebih terperinci apa saja yang ada pada Bagian 2 ini.
-Deskripsi pembahasan seharusnya singkat, padat, dan jelas sehingga membuat pembaca
-memahami maksud penulis yang tertuang dalam tulisan.
+Tahap kedua merupakan validasi akhir menggunakan \textit{repeated stratified
+validation}. Pada tahap ini, ketiga model kembali diuji untuk memperoleh gambaran
+performa yang lebih stabil dan tidak bergantung pada satu pembagian data saja.
+Untuk meningkatkan keandalan evaluasi, pengulangan tersebut dilakukan
+menggunakan lima nilai \textit{seed} tetap, yaitu 42, 123, 777, 2025, dan 3407.
+Penggunaan beberapa \textit{seed} diperlukan karena performa model \textit{deep learning} tidak
+hanya ditentukan oleh arsitektur dan \textit{hyperparameter}, tetapi juga dipengaruhi oleh
+faktor \textit{randomness} selama proses pelatihan \cite{ref20}.
 
-% ── Contoh tabel biasa tanpa sumber (tabularray) ─────────────
+Tahap ketiga adalah pelatihan akhir model terbaik untuk kebutuhan
+implementasi. Setelah model terbaik ditentukan berdasarkan hasil komparasi awal
+dan validasi akhir, model tersebut dilatih kembali menggunakan konfigurasi
+pembagian data baku sebesar 72\% data latih, 18\% data validasi, dan 10\% data uji.
+Distribusi data per kelas ditunjukkan pada Tabel~\ref{tab:distribusi-data}.
+
 \begin{table}[H]
   \centering
-  \caption{Contoh penulisan tabel 2}
-  \label{tab:contoh2}
-  \begin{tblr}{colspec={c c c c}}
-    Kolom 1 & Kolom 2 & Kolom 3 & Kolom 4 \\
-    Data 1-1 & Data 1-2 & Data 1-3 & Data 1-4 \\
-    Data 2-1 & Data 2-2 & Data 2-3 & Data 2-4 \\
+  \caption{Distribusi Data per Kelas pada Pembagian Baku 72:18:10}
+  \label{tab:distribusi-data}
+  \begin{tblr}{
+    colspec={X c c c c},
+    hlines,
+    vlines,
+    row{1}={font=\bfseries},
+  }
+    Nama Cacat & Total Gambar & Data Latih (72\%) & Data Validasi (18\%) & Data Uji (10\%) \\
+    Slag inclusion         & 238 & 171 & 43 & 24 \\
+    Red iron sheet         & 397 & 286 & 71 & 40 \\
+    Iron sheet ash         & 122 &  88 & 22 & 12 \\
+    Surface scratches      & 134 &  97 & 24 & 13 \\
+    Oxide scale of plate system & 63 & 46 & 11 &  6 \\
+    Finishing roll printing & 203 & 146 & 37 & 20 \\
+    Oxide scale of temperature system & 203 & 146 & 37 & 20 \\
+    \textbf{Total}         & \textbf{1360} & \textbf{980} & \textbf{245} & \textbf{135} \\
   \end{tblr}
 \end{table}
 
-\begin{equation}
-  F = m \cdot a
-  \label{eq:newton}
-\end{equation}
+Dalam proses pelatihan, fungsi \textit{loss} yang digunakan adalah \textit{Cross-Entropy
+Loss} \cite{ref14} karena penelitian ini merupakan permasalahan klasifikasi multikelas.
+\textit{Cross-Entropy Loss} dipilih karena mampu mengukur selisih antara distribusi
+probabilitas prediksi model dan label sebenarnya secara efektif pada tugas
+klasifikasi. \textit{Optimizer} yang digunakan adalah AdamW \cite{ref15}, karena \textit{optimizer} ini
+mampu menjaga proses pembaruan bobot tetap stabil sekaligus mengatasi
+regularisasi bobot secara lebih baik dibandingkan Adam standar. Untuk mengatur
+laju pembelajaran selama pelatihan, digunakan \textit{cosine annealing scheduler},
+sehingga \textit{learning rate} dapat diturunkan secara bertahap seiring bertambahnya
+\textit{epoch}.
 
-\subsection{Bagian 3}
+\subsection{Evaluasi Kinerja}
 
-Disini penulis dapat menjelaskan lebih terperinci apa saja yang ada pada Bagian 3 ini.
-Deskripsi pembahasan seharusnya singkat, padat, dan jelas sehingga membuat pembaca
-memahami maksud penulis yang tertuang dalam tulisan.
+Evaluasi kinerja pada penelitian ini dilakukan untuk menilai kemampuan
+model dalam mengklasifikasikan tujuh kelas cacat permukaan secara tepat dan
+konsisten. Karena penelitian ini merupakan klasifikasi multikelas dengan distribusi
+jumlah data yang tidak sepenuhnya seimbang, maka evaluasi tidak cukup dilakukan
+hanya dengan melihat nilai akurasi. Oleh sebab itu, penelitian ini menggunakan
+beberapa metrik evaluasi, yaitu \textit{accuracy}, \textit{precision}, \textit{recall}, \textit{F1-score}, \textit{macro F1-score},
+\textit{weighted F1-score}, serta \textit{confusion matrix}.
 
-\begin{equation}
-  \lim_{x \to c} f(x) = L
-  \label{eq:limit}
-\end{equation}
+Akurasi digunakan untuk menunjukkan proporsi prediksi yang benar
+terhadap seluruh data yang diuji. Nilai akurasi dihitung menggunakan
+Persamaan~(\ref{eq:akurasi}).
+
+Meskipun akurasi memberikan gambaran umum terhadap performa model,
+metrik ini belum cukup untuk menjelaskan kualitas klasifikasi pada setiap kelas,
+terutama ketika terdapat ketidakseimbangan jumlah data. Oleh karena itu,
+\textit{precision} dan \textit{recall} juga digunakan. \textit{Precision} menunjukkan seberapa besar proporsi
+prediksi positif yang benar-benar tepat, sedangkan \textit{recall} menunjukkan seberapa
+besar kemampuan model dalam menemukan seluruh sampel yang benar dari suatu kelas.
+\textit{Precision} dihitung menggunakan Persamaan~(\ref{eq:presisi}), sedangkan \textit{recall}
+dihitung menggunakan Persamaan~(\ref{eq:recall}).
+
+Pada klasifikasi multikelas, nilai \textit{precision} dan \textit{recall} dihitung untuk setiap
+kelas dengan pendekatan \textit{one-vs-rest}. Untuk memperoleh ukuran yang
+menyeimbangkan \textit{precision} dan \textit{recall}, digunakan \textit{F1-score} yang dihitung menggunakan
+Persamaan~(\ref{eq:f1score}).
+
+Dalam penelitian ini, \textit{macro F1-score} digunakan sebagai salah satu metrik
+utama karena lebih peka dalam menggambarkan performa model pada seluruh kelas
+secara merata, termasuk kelas yang jumlah datanya relatif lebih sedikit. Sementara
+itu, \textit{weighted F1-score} tetap digunakan sebagai pelengkap untuk menunjukkan
+performa model dengan mempertimbangkan distribusi data aktual.
+
+Selain metrik berbasis angka, penelitian ini juga menggunakan \textit{confusion
+matrix} untuk menganalisis pola kesalahan klasifikasi. \textit{Confusion matrix}
+memberikan informasi mengenai jumlah prediksi benar dan salah untuk setiap
+kelas, sehingga dapat digunakan untuk melihat pasangan kelas mana yang paling
+sering tertukar.
+
+Strategi evaluasi pada penelitian ini juga disusun secara bertahap. Pada
+komparasi awal, nilai \textit{accuracy}, \textit{macro F1-score}, \textit{weighted F1-score}, dan \textit{confusion
+matrix} digunakan untuk membandingkan performa ketiga model pada lima skenario
+eksperimen. Setelah itu, pada tahap \textit{repeated random split} berstratifikasi, ketiga
+model dievaluasi kembali berdasarkan rata-rata dan kestabilan nilai metrik pada
+beberapa pengulangan.
+
+Berdasarkan rancangan tersebut, model yang dipilih sebagai model akhir
+adalah model yang menunjukkan performa tinggi sekaligus konsisten. Setelah
+model terbaik diperoleh, model tersebut selanjutnya diuji pada \textit{hold-out test set}
+sebesar 10\% yang tidak dilibatkan dalam proses pemilihan parameter.
+
+\subsection{Implementasi Aplikasi Prototipe}
+
+Setelah model terbaik diperoleh melalui rangkaian komparasi awal dan
+validasi akhir, model tersebut kemudian diintegrasikan ke dalam aplikasi prototipe
+sebagai bentuk implementasi praktis dari solusi yang diajukan. Tahap implementasi
+ini penting karena menunjukkan bahwa hasil penelitian tidak berhenti pada evaluasi
+eksperimental, tetapi dapat diterapkan dalam bentuk sistem yang dapat digunakan
+untuk melakukan klasifikasi citra secara langsung.
+
+Aplikasi prototipe pada penelitian ini dibangun untuk mendemonstrasikan
+alur penggunaan model klasifikasi dalam skenario penggunaan nyata. Secara
+umum, pengguna memberikan masukan berupa citra permukaan baja, kemudian
+aplikasi menjalankan proses inferensi menggunakan model yang telah dilatih, dan
+selanjutnya menampilkan hasil klasifikasi sesuai kategori cacat yang terdeteksi.
+Dengan demikian, aplikasi prototipe berfungsi sebagai media validasi
+implementatif sekaligus menunjukkan keterhubungan antara tahap eksperimen
+model dengan pemanfaatannya pada sistem.
+
+Implementasi model ke dalam aplikasi prototipe juga menjadi sarana untuk
+menilai kelayakan penggunaan model pada lingkungan yang lebih praktis. Pada
+tahap ini, fokus pembahasan tidak lagi berada pada perbandingan antar model,
+melainkan pada bagaimana model terpilih dapat digunakan secara fungsional dalam
+aplikasi.
+
+\section{PENUTUP BAB}
+
+Bab ini telah menjelaskan rancangan metodologi penelitian yang digunakan
+untuk menyelesaikan permasalahan klasifikasi cacat permukaan baja. Pembahasan
+dimulai dari deskripsi solusi secara konseptual, kemudian dilanjutkan dengan
+desain sistem yang mencakup akuisisi dan pra-pemrosesan data, perancangan
+eksperimen dan pelatihan model, evaluasi kinerja, serta implementasi aplikasi
+prototipe. Pada perancangan eksperimen, penelitian ini menggunakan tiga tahap
+utama, yaitu komparasi awal tiga model pada lima skenario, validasi akhir
+menggunakan \textit{repeated stratified validation}, serta pelatihan akhir model terpilih
+untuk kebutuhan implementasi.
+
+Dengan susunan tersebut, metodologi penelitian ini dirancang agar proses
+pemilihan model dilakukan secara bertahap, objektif, dan dapat
+dipertanggungjawabkan. Model terbaik tidak hanya dipilih berdasarkan hasil pada
+satu kondisi eksperimen, tetapi juga berdasarkan kestabilan performanya pada
+beberapa pengulangan, sebelum akhirnya dilatih kembali sebagai model
+implementasi. Bab selanjutnya akan membahas hasil dari setiap tahap tersebut,
+mulai dari parameter eksperimen, hasil komparasi awal, hasil validasi akhir, hingga
+implementasi model pada aplikasi prototipe.

@@ -1,0 +1,588 @@
+BAB 4
+EKSPERIMEN DAN ANALISIS
+Bab ini membahas pelaksanaan eksperimen, hasil pengujian, serta analisis
+terhadap performa model dalam tugas klasifikasi cacat permukaan baja.
+Eksperimen dilakukan untuk membandingkan tiga arsitektur deep learning, yaitu
+MobileNet, MobileViT, dan Swin Transformer, dengan menggunakan dataset X-
+SDD yang telah melalui tahap pra-pemrosesan dan pembagian data secara
+terstruktur. Selain membahas hasil komparasi awal antarmodel, bab ini juga
+memaparkan audit terhadap potensi kebocoran data, validasi berulang pada model
+kandidat, serta proses penetapan model terbaik untuk diimplementasikan pada
+aplikasi prototipe berbasis Flutter.
+4.1 PARAMETER EKSPERIMEN
+Eksperimen pada penelitian ini dirancang untuk membandingkan performa
+tiga arsitektur deep learning, yaitu MobileNetV2, MobileViT, dan Swin
+Transformer, pada tugas klasifikasi cacat permukaan baja. Agar perbandingan yang
+dilakukan bersifat adil, seluruh model diuji menggunakan alur pra-pemrosesan,
+konfigurasi pelatihan, dan metrik evaluasi yang seragam. Dengan demikian,
+perbedaan hasil yang diperoleh dapat lebih merefleksikan kemampuan masing-
+masing arsitektur dalam mempelajari karakteristik visual cacat permukaan.
+Seluruh model pada penelitian ini dibangun menggunakan pendekatan
+transfer learning dengan bobot awal dari ImageNet. Lapisan klasifikasi akhir pada
+masing-masing model kemudian disesuaikan agar menghasilkan keluaran sebanyak
+tujuh kelas sesuai dengan kategori cacat yang digunakan dalam penelitian. Data
+citra diproses dengan ukuran input yang sama, yaitu 224 × 224 piksel, agar tidak
+terjadi perbedaan perlakuan antararsitektur.
+Konfigurasi parameter eksperimen yang digunakan pada penelitian ini disajikan
+pada Tabel 4.1.
+35
+Tabel 4. 1 Konfigurasi Parameter Eksperimen
+Komponen Konfigurasi
+Dataset X-SDD
+MobileNet, MobileViT,
+Model yang dibandingkan
+SwinTransformer
+Bobot Awal Pretrained ImageNet
+Ukuran input citra 224 x 224 piksel
+Pembagian Data Stratifed split
+Augmentasi data latih Horizontal flip dan rotasi ringan
+Batch Size 32
+Epoch 100
+Optimizer AdamW
+Learning rate awal 1 × 10−4
+Scheduler CosineAnnealingLR
+Loss Function Cross-Entropy Loss
+Penanganan ketidakseimbangan kelas Class weight pada loss function
+Accuracy, Macro F1-score,
+Metriks Evaluasi Weighted F1-score, dan confusion
+matrix
+Berdasarkan konfigurasi tersebut, tahap pertama eksperimen dilakukan
+melalui komparasi awal terhadap ketiga model pada satu skenario split data. Tahap
+ini bertujuan untuk memperoleh gambaran awal mengenai performa relatif dari
+masing-masing arsitektur. Namun, karena hasil pada satu kali split berpotensi
+dipengaruhi oleh komposisi data tertentu, penelitian ini tidak berhenti pada
+pengujian awal saja.
+36
+Untuk memperoleh hasil yang lebih kuat, evaluasi lanjutan dilakukan
+menggunakan Repeated Stratified Validation pada beberapa nilai seed, yaitu 42,
+123, 777, 2025, dan 3407. Melalui pendekatan ini, performa model tidak dinilai
+hanya dari satu pembagian data, tetapi juga dari konsistensinya pada beberapa
+skenario split yang berbeda dengan proporsi kelas yang tetap terjaga.
+Pemilihan model terbaik dalam penelitian ini tidak hanya didasarkan pada
+nilai accuracy tertinggi, tetapi juga mempertimbangkan macro F1-score, kestabilan
+performa antar-seed, serta efisiensi model untuk implementasi pada aplikasi Flutter.
+Dengan demikian, model yang dipilih pada akhir penelitian merupakan model yang
+tidak hanya unggul secara kuantitatif, tetapi juga paling relevan untuk kebutuhan
+implementasi praktis.
+4.2 HASIL KOMPARASI AWAL TIGA MODEL
+Tahap komparasi awal dilakukan untuk memperoleh gambaran performa
+masing-masing model pada satu skenario pembagian data. Pada tahap ini, tiga
+arsitektur yang dibandingkan adalah MobileNetV2, MobileViT, dan Swin
+Transformer. Seluruh model dilatih dan diuji menggunakan konfigurasi eksperimen
+yang sama sebagaimana telah dijelaskan pada Subbab 4.1, sehingga hasil yang
+diperoleh dapat digunakan sebagai dasar perbandingan awal secara objektif.
+Evaluasi dilakukan menggunakan empat indikator utama, yaitu accuracy,
+macro F1-score, weighted F1-score, dan confusion matrix. Accuracy digunakan
+untuk melihat proporsi prediksi yang benar secara keseluruhan, sedangkan macro
+F1-score digunakan untuk menilai kemampuan model dalam mengenali seluruh
+kelas secara lebih adil. Weighted F1-score digunakan sebagai pelengkap karena
+mempertimbangkan distribusi jumlah data pada masing-masing kelas. Hasil
+Komparasi awal dari ketiga model disajikan pada Tabel 4.2
+37
+Tabel 4. 2 Hasil Komparasi Awal Tiga Model
+Macro F-1 Weighted F1-
+Model Accuracy
+Score score
+MobileNet 100% 100% 100%
+MobileViT 99.26% 99.20% 99.27%
+Swin Transformer 98.53% 97.42% 98.50%
+Berdasarkan hasil pada Tabel 4.2, MobileNetV2 menunjukkan performa
+tertinggi pada seluruh metrik evaluasi. Model ini memperoleh accuracy sebesar
+100,00%, macro F1-score sebesar 1,0000, dan weighted F1-score sebesar 1,0000.
+Hasil tersebut menunjukkan bahwa pada skenario split awal, MobileNetV2 mampu
+melakukan klasifikasi seluruh data uji dengan sangat baik.
+Di sisi lain, MobileViT juga menunjukkan performa yang sangat kompetitif.
+Model ini memperoleh accuracy sebesar 99,26%, macro F1-score sebesar 0,9920,
+dan weighted F1-score sebesar 99,27%. Selisih performa MobileViT terhadap
+MobileNetV2 relatif kecil, sehingga model ini tetap dapat dikategorikan sebagai
+kandidat kuat pada tugas klasifikasi cacat permukaan baja.
+Sementara itu, Swin Transformer memperoleh accuracy sebesar 98,53%,
+macro F1-score sebesar 97.42%, dan weighted F1-score sebesar 98.5%. Meskipun
+hasil ini masih tergolong tinggi, performa Swin Transformer berada di bawah
+MobileNetV2 dan MobileViT. Temuan ini menunjukkan bahwa pada dataset dan
+konfigurasi eksperimen yang digunakan, arsitektur Transformer murni belum
+memberikan keunggulan yang lebih baik dibandingkan arsitektur ringan maupun
+arsitektur hibrida.
+Secara umum, hasil komparasi awal memperlihatkan bahwa ketiga model
+memiliki kemampuan klasifikasi yang baik. Namun demikian, nilai accuracy
+100,00% pada MobileNetV2 perlu ditafsirkan secara hati-hati. Pada penelitian
+berbasis dataset citra, hasil yang sangat tinggi pada satu kali pembagian data belum
+cukup untuk langsung dijadikan dasar penetapan model terbaik. Hal ini disebabkan
+oleh kemungkinan adanya pengaruh karakteristik split data tertentu, sehingga
+38
+evaluasi tambahan tetap diperlukan untuk memastikan bahwa performa model
+benar-benar stabil dan tidak hanya muncul pada satu skenario pengujian.
+Berdasarkan hasil komparasi awal ini, dua model dengan performa paling
+kompetitif, yaitu MobileNetV2 dan MobileViT, dipilih untuk menjalani evaluasi
+lanjutan melalui Repeated Stratified Validation. Adapun Swin Transformer tidak
+dilanjutkan ke tahap validasi berulang karena performa awalnya lebih rendah,
+sementara kompleksitas modelnya lebih tinggi dibandingkan dua kandidat lainnya.
+Dengan demikian, tahap komparasi awal pada subbab ini berfungsi sebagai proses
+penyaringan awal sebelum dilakukan evaluasi yang lebih mendalam pada model-
+model kandidat terbaik.
+Gambar 4. 1 Confusion Matrix MobileNet
+39
+Gambar 4. 2 Confusion Matrix MobileViT
+Gambar 4. 3 Confusion Matrix Swin Transformer
+40
+Meskipun hasil komparasi menunjukan performa yang sangat tinggi,
+khususnya pada model MobileNet, interpretasi terhadap hasil tersebut perlu
+dilakukan secara hati hati. Sebagai Langkah verifikasi internal, pemisahan data
+latih, validasi, dan uji telah diperiksa untuk memastikan tidak terdapat exact
+duplicate maupun near duplicate lintas split. Hasil pemeriksaan menunjukan bahwa
+tidak ditemukan kebocoran data antar split, sehingga performa tinggi pada tahap
+komparasi awal tidak disebabkan oleh duplikasi data. Namun demikian, hasil dari
+satu kali pembagian data tetap belum cukup dijadikan dasar akhir dalam
+menetapkan model terbaik. Oleh karena itu, diperlukan evaluasi lanjutan untuk
+menilai kestabilan performa model pada beberapa skenario pembagian data yang
+berbeda.
+4.3 REPEATED STRATIFIED VALIDATION PADA MODEL
+KANDIDAT
+Setelah dilakukan komparasi awal terhadap tiga model pada Subbab 4.2,
+diperoleh dua kandidat utama yang menunjukkan performa paling kompetitif, yaitu
+MobileNetV2 dan MobileViT. Selain itu, sebagai langkah verifikasi internal,
+pemisahan data latih, validasi, dan uji telah diperiksa untuk memastikan tidak
+terdapat exact duplicate maupun near duplicate lintas split. Hasil pemeriksaan
+menunjukkan bahwa tidak ditemukan kebocoran data antar split, sehingga performa
+tinggi pada tahap komparasi awal tidak disebabkan oleh duplikasi data. Meskipun
+demikian, hasil evaluasi pada satu kali pembagian data tetap belum sepenuhnya
+cukup untuk menggambarkan kestabilan performa model. Oleh sebab itu, penelitian
+ini melanjutkan evaluasi menggunakan Repeated Stratified Validation pada model
+kandidat.
+Repeated Stratified Validation dilakukan untuk menilai konsistensi
+performa model pada beberapa skenario pembagian data yang berbeda dengan
+proporsi kelas yang tetap terjaga. Pendekatan ini dipilih karena pada dataset
+klasifikasi citra, hasil evaluasi sangat mungkin dipengaruhi oleh komposisi data
+pada satu kali split. Dengan melakukan pengujian berulang menggunakan beberapa
+nilai seed, performa model dapat diamati secara lebih komprehensif, baik dari sisi
+rata-rata capaian maupun kestabilannya antarpercobaan.
+41
+Pada penelitian ini, Repeated Stratified Validation dilakukan menggunakan
+lima nilai seed, yaitu 42, 123, 777, 2025, dan 3407. Untuk setiap seed, dataset dibagi
+kembali secara stratified ke dalam data latih, validasi, dan uji dengan proporsi yang
+sama seperti eksperimen awal. Seluruh model kemudian dilatih dan dievaluasi
+menggunakan konfigurasi parameter yang sama sebagaimana dijelaskan pada
+Subbab 4.1. Dengan demikian, perbedaan hasil antarpercobaan terutama
+mencerminkan pengaruh perubahan komposisi data, bukan akibat perubahan
+konfigurasi pelatihan.
+Tabel 4. 3 Hasil Repeated Stratified Validation pada Model Kandidat
+Macro F1- Weighted F1-
+Model Seed Accuracy
+Score Score
+MobileNet 42 100% 100% 100%
+MobileNet 123 99.26% 99.09% 99.26%
+MobileNet 777 100% 100% 100%
+MobileNet 2025 99.26% 99.12% 99.27%
+MobileNet 3407 97.79% 97.65% 97.79%
+MobileViT 42 99.26% 98.89% 99.26%
+MobileViT 123 98.52% 97.31% 98.5%
+MobileViT 777 99.26% 98.13% 99.25%
+MobileViT 2025 96.32% 99.52% 96.37%
+MobileViT 3407 100% 100% 100%
+Berdasarkan Tabel 4.3, kedua model menunjukkan performa yang tetap
+tinggi pada seluruh percobaan. Namun demikian, MobileNetV2 memperlihatkan
+hasil yang lebih konsisten dibandingkan MobileViT. Pada lima kali pengujian,
+MobileNetV2 memperoleh dua kali accuracy sebesar 100.0000%, dua kali accuracy
+sebesar 99.2647%, dan satu kali accuracy sebesar 97.7941%. Sementara itu,
+MobileViT menunjukkan variasi hasil yang lebih lebar, yaitu mulai dari 96.3235%
+hingga 100.0000%. Temuan ini menunjukkan bahwa meskipun MobileViT mampu
+42
+mencapai performa sangat tinggi pada kondisi tertentu, kestabilannya terhadap
+perubahan komposisi data masih berada di bawah MobileNetV2. Untuk
+memperjelas perbandingan tersebut, ringkasan statistik hasil Repeated Stratified
+Validation disajikan pada Tabel 4.4.
+Tabel 4. 4 Ringkasan Statistik Hasil Repeated Stratified Validation
+Mean Mean
+Mean Std Min Max
+Model Macro Weighted
+Accuracy Accuracy Accuracy Accuracy
+F1 F1
+99.17
+MobileNet 99.26% 0.9006 97.79% 100 % 99.26%
+%
+97.97
+MobileViT 98.67 % 1.4144 96.32 % 100 % 98.68 %
+%
+Berdasarkan Tabel 4.4, MobileNetV2 memiliki rata-rata accuracy sebesar
+99.2647%, sedangkan MobileViT memiliki rata-rata accuracy sebesar 98.6765%.
+Dari sisi kestabilan, MobileNetV2 juga menunjukkan simpangan baku accuracy
+yang lebih rendah, yaitu 0.9006, dibandingkan MobileViT sebesar 1.4144. Hasil ini
+mengindikasikan bahwa MobileNetV2 tidak hanya unggul dari sisi rata-rata
+performa, tetapi juga lebih stabil terhadap perubahan pembagian data. Pola yang
+sama juga terlihat pada metrik macro F1-score dan weighted F1-score, di mana
+MobileNetV2 tetap berada di atas MobileViT.
+Gambar 4. 4 Grafik Garis Akurasi Model Kandidat terhadap Variasi Seed
+43
+Pada Gambar 4.4 terlihat bahwa kurva MobileNetV2 cenderung berada di
+atas kurva MobileViT pada sebagian besar seed dan menunjukkan fluktuasi yang
+relatif lebih kecil. MobileNetV2 mempertahankan accuracy di atas 99% pada
+hampir seluruh percobaan, dengan penurunan paling rendah terjadi pada seed 3407.
+Di sisi lain, MobileViT menunjukkan pola perubahan yang lebih fluktuatif,
+terutama pada seed 2025, di mana accuracy mengalami penurunan yang lebih jelas
+dibandingkan seed lainnya. Meskipun MobileViT mampu mencapai accuracy
+100.0000% pada seed 3407, hasil tersebut tidak muncul secara konsisten pada seed
+lain. Oleh karena itu, visualisasi pada Gambar 4.4 memperkuat temuan sebelumnya
+bahwa MobileNetV2 memiliki kestabilan performa yang lebih baik dibandingkan
+MobileViT.
+Berdasarkan seluruh hasil Repeated Stratified Validation, MobileNetV2
+ditetapkan sebagai model terbaik pada penelitian ini. Pemilihan tersebut didasarkan
+pada tiga pertimbangan utama, yaitu performa rata-rata yang lebih tinggi, kestabilan
+hasil yang lebih baik, dan karakteristik arsitektur yang lebih ringan untuk
+diimplementasikan pada aplikasi mobile berbasis Flutter. Dengan demikian,
+MobileNetV2 dipilih sebagai model yang akan digunakan pada tahap implementasi
+sistem, sedangkan MobileViT tetap diposisikan sebagai pembanding yang
+menunjukkan performa kompetitif namun kurang stabil dibandingkan
+MobileNetV2.
+Hasil pada subbab ini juga memperkuat bahwa nilai accuracy 100.0000%
+yang diperoleh pada komparasi awal tidak dapat langsung dijadikan dasar tunggal
+dalam menentukan model terbaik. Setelah dilakukan evaluasi berulang, terlihat
+bahwa pendekatan yang lebih kuat dalam pemilihan model adalah
+mempertimbangkan rata-rata performa dan kestabilan antarpercobaan. Oleh karena
+itu, repeated stratified validation pada penelitian ini berperan penting dalam
+menghasilkan keputusan pemilihan model yang lebih valid dan dapat
+dipertanggungjawabkan secara ilmiah.
+44
+4.4 ANALISIS HASIL EKSPERIMEN
+Hasil eksperimen pada penelitian ini menunjukkan bahwa performa model
+klasifikasi tidak hanya ditentukan oleh tingkat kompleksitas arsitektur, tetapi juga
+oleh kesesuaian model terhadap karakteristik data dan kebutuhan implementasi
+sistem. Berdasarkan komparasi awal pada Subbab 4.2, ketiga model yang diuji,
+yaitu MobileNetV2, MobileViT, dan Swin Transformer, sama-sama mampu
+memberikan performa yang tinggi pada tugas klasifikasi cacat permukaan baja.
+Namun demikian, setelah dilakukan repeated stratified validation pada Subbab 4.3,
+terlihat bahwa model yang paling layak dipilih bukan hanya model dengan capaian
+tertinggi pada satu kali pengujian, melainkan model yang mampu mempertahankan
+performa tinggi secara konsisten pada beberapa skenario pembagian data.
+Gambar 4. 5 Perbandingan Rata-Rata Performa Model Kandidat
+Berdasarkan Gambar 4.5, MobileNetV2 menunjukkan rata-rata performa
+yang lebih tinggi dibandingkan MobileViT pada seluruh metrik evaluasi, baik
+accuracy, macro F1-score, maupun weighted F1-score. Temuan ini memperkuat
+hasil pada Subbab 4.3 bahwa MobileNetV2 tidak hanya unggul pada hasil
+pengujian tertentu, tetapi juga secara umum memberikan performa yang lebih baik
+ketika dievaluasi berulang pada beberapa seed. Perbedaan rata-rata tersebut
+45
+memang tidak terlalu jauh, tetapi cukup konsisten untuk menunjukkan bahwa
+MobileNetV2 lebih andal sebagai model kandidat utama.
+MobileNetV2 menunjukkan performa terbaik secara keseluruhan pada
+penelitian ini. Keunggulan tersebut terlihat baik pada tahap komparasi awal maupun
+pada repeated stratified validation. Dari sisi rata-rata accuracy, MobileNetV2
+berada di atas MobileViT, dan dari sisi kestabilan hasil, MobileNetV2 juga
+menunjukkan simpangan performa yang lebih kecil sebagaimana terlihat pada
+visualisasi pada Subbab 4.3. Hal ini menunjukkan bahwa MobileNetV2 memiliki
+kemampuan generalisasi yang lebih baik terhadap perubahan komposisi data.
+Dengan kata lain, performa tinggi yang ditunjukkan oleh MobileNetV2 tidak hanya
+muncul pada satu kondisi pengujian tertentu, tetapi cenderung tetap terjaga pada
+beberapa skenario evaluasi yang berbeda.
+Salah satu faktor yang dapat menjelaskan keunggulan MobileNetV2 adalah
+karakteristik dataset yang digunakan pada penelitian ini. Citra cacat permukaan baja
+umumnya memiliki pola visual yang cukup kuat pada level lokal, seperti goresan,
+perubahan warna, bercak, maupun tekstur permukaan yang tidak normal.
+Karakteristik semacam ini sangat sesuai untuk ditangkap oleh operasi convolution,
+karena convolution bekerja efektif dalam mengekstraksi fitur spasial lokal secara
+bertahap. Oleh sebab itu, arsitektur convolutional yang ringan seperti MobileNetV2
+tetap mampu memberikan hasil yang sangat baik meskipun secara struktur lebih
+sederhana dibandingkan model berbasis Transformer.
+Di sisi lain, MobileViT juga menunjukkan performa yang sangat kompetitif.
+Hal ini menunjukkan bahwa pendekatan hibrida antara convolution dan
+Transformer memiliki kemampuan yang baik dalam menangani tugas klasifikasi
+citra pada penelitian ini. Namun demikian, hasil repeated stratified validation
+memperlihatkan bahwa MobileViT memiliki variasi performa yang lebih besar
+dibandingkan MobileNetV2. Pada beberapa seed, MobileViT mampu mencapai
+performa yang sangat tinggi, bahkan menyentuh accuracy 100.0000%. Akan tetapi,
+pada seed lain performanya mengalami penurunan yang lebih jelas. Kondisi ini
+menunjukkan bahwa MobileViT memiliki sensitivitas yang lebih tinggi terhadap
+46
+perubahan komposisi data, sehingga kestabilannya masih berada di bawah
+MobileNetV2.
+Adapun Swin Transformer menunjukkan performa yang lebih rendah
+dibandingkan dua model lainnya pada tahap komparasi awal, sehingga tidak
+dilanjutkan ke tahap repeated stratified validation. Hasil ini tidak serta-merta
+menunjukkan bahwa Swin Transformer merupakan model yang buruk, melainkan
+menunjukkan bahwa arsitektur yang lebih kompleks tidak selalu memberikan hasil
+terbaik pada setiap konteks penelitian. Model berbasis Transformer pada umumnya
+memiliki keunggulan ketika didukung oleh jumlah data yang lebih besar dan variasi
+data yang lebih luas. Pada penelitian ini, jumlah data yang tersedia masih relatif
+terbatas, sehingga keunggulan tersebut belum dapat dimanfaatkan secara optimal.
+Dalam kondisi demikian, model convolutional ringan justru menunjukkan efisiensi
+dan efektivitas yang lebih baik.
+Hasil repeated stratified validation juga memberikan pembelajaran
+metodologis yang penting. Jika pemilihan model hanya didasarkan pada hasil
+komparasi awal, maka penentuan model terbaik berisiko terlalu bergantung pada
+satu skenario pembagian data. Padahal, pada eksperimen klasifikasi citra,
+komposisi data pada split tertentu dapat memengaruhi hasil secara signifikan.
+Dengan menerapkan repeated stratified validation, penelitian ini dapat menilai tidak
+hanya seberapa tinggi performa model, tetapi juga seberapa stabil performa tersebut
+ketika komposisi data berubah. Oleh karena itu, repeated stratified validation pada
+penelitian ini berfungsi sebagai mekanisme penguatan validitas evaluasi, sehingga
+keputusan pemilihan model menjadi lebih kuat secara ilmiah.
+Dari sudut pandang implementasi sistem, pemilihan model terbaik pada
+penelitian ini tidak hanya mempertimbangkan aspek akurasi, tetapi juga efisiensi
+komputasi dan kesesuaian terhadap platform target. Model yang dipilih pada
+penelitian ini akan diintegrasikan langsung ke dalam aplikasi mobile berbasis
+Flutter. Konsekuensinya, model harus memiliki ukuran yang relatif ringan, waktu
+inferensi yang efisien, dan tetap mampu memberikan performa tinggi pada
+perangkat dengan sumber daya terbatas. Dalam konteks tersebut, MobileNetV2
+memiliki keunggulan yang sangat relevan. Arsitektur ini memang dirancang untuk
+47
+kebutuhan komputasi ringan, sehingga secara praktis lebih sesuai untuk
+implementasi on-device dibandingkan MobileViT maupun Swin Transformer.
+Jika dianalisis secara menyeluruh, hasil penelitian ini menunjukkan bahwa
+model terbaik bukanlah model yang paling kompleks, melainkan model yang paling
+sesuai dengan kebutuhan permasalahan. MobileNetV2 menjadi pilihan terbaik
+karena mampu memenuhi tiga aspek utama secara bersamaan, yaitu performa
+tinggi, kestabilan hasil, dan efisiensi implementasi. Sementara itu, MobileViT tetap
+menunjukkan potensi yang baik dan dapat dipertimbangkan sebagai alternatif pada
+penelitian lanjutan, terutama apabila jumlah data diperbesar atau skenario
+implementasi tidak terlalu dibatasi oleh sumber daya perangkat. Adapun Swin
+Transformer memberikan pembelajaran bahwa penggunaan model yang lebih
+kompleks perlu dipertimbangkan secara proporsional terhadap ketersediaan data
+dan tujuan implementasi.
+Berdasarkan seluruh hasil analisis tersebut, dapat disimpulkan bahwa
+MobileNetV2 merupakan model yang paling sesuai untuk diterapkan pada sistem
+klasifikasi cacat permukaan baja dalam penelitian ini. Keputusan tersebut
+didasarkan pada performa yang tinggi, kestabilan hasil evaluasi pada repeated
+stratified validation, serta kesesuaian model terhadap kebutuhan implementasi
+langsung pada aplikasi mobile berbasis Flutter. Dengan demikian, hasil eksperimen
+pada penelitian ini tidak hanya menghasilkan model dengan akurasi yang baik,
+tetapi juga menghasilkan keputusan pemilihan model yang lebih rasional, terukur,
+dan sesuai dengan konteks sistem yang dikembangkan.
+4.5 IMPLEMENTASI DAN PENGUJIAN MODEL TERPILIH PADA
+APLIKASI FLUTTER
+Setelah model terbaik ditentukan berdasarkan hasil komparasi awal,
+repeated stratified validation, dan analisis eksperimen pada subbab sebelumnya,
+tahap selanjutnya dalam penelitian ini adalah merealisasikan model tersebut ke
+dalam sistem yang dikembangkan. Tahap ini menjadi penting karena keberhasilan
+model pada lingkungan eksperimen belum sepenuhnya menunjukkan bahwa model
+tersebut siap digunakan pada aplikasi nyata. Oleh karena itu, penelitian ini
+48
+melanjutkan proses ke tahap implementasi model terpilih pada aplikasi mobile
+berbasis Flutter serta pengujian internal untuk memastikan bahwa model tetap dapat
+bekerja dengan baik setelah dipindahkan dari lingkungan pelatihan ke lingkungan
+implementasi. Dengan demikian, Subbab 4.5 membahas dua aspek utama, yaitu
+proses integrasi model ke dalam aplikasi dan verifikasi internal terhadap hasil
+inferensi model pada sistem yang telah dibangun.
+4.5.1 INTEGRASI MODEL TERPILIH PADA APLIKASI FLUTTER
+Berdasarkan hasil evaluasi pada subbab sebelumnya, MobileNetV2 dipilih
+sebagai model final karena menunjukkan performa yang tinggi, kestabilan yang
+baik, serta karakteristik arsitektur yang ringan sehingga lebih sesuai untuk
+dijalankan pada perangkat mobile. Pemilihan model ini juga mempertimbangkan
+kebutuhan implementasi pada aplikasi Flutter, di mana proses inferensi harus dapat
+dilakukan secara efisien pada perangkat dengan sumber daya yang terbatas.
+Pada penelitian ini, inferensi model diterapkan secara langsung pada
+aplikasi Flutter. Dengan pendekatan ini, model ditanamkan ke dalam aplikasi
+sehingga proses klasifikasi dapat dilakukan secara on-device pada perangkat
+pengguna. Pemilihan pendekatan ini didasarkan pada pertimbangan efisiensi
+sistem, pengurangan latensi, serta pengurangan ketergantungan terhadap koneksi
+internet. Selain itu, inferensi secara langsung pada perangkat juga membuat alur
+sistem menjadi lebih sederhana karena proses klasifikasi tidak memerlukan
+komunikasi tambahan dengan server pada saat prediksi dilakukan. Alur kerja
+aplikasi yang menjadi dasar implementasi prototipe telah dijelaskan pada Bab 3,
+sedangkan pada subbab ini difokuskan pada realisasi implementasi model dan hasil
+pengujiannya pada aplikasi.
+Secara umum, proses implementasi dimulai ketika pengguna memilih citra
+permukaan baja melalui antarmuka aplikasi. Citra tersebut kemudian diproses
+melalui tahapan praproses yang disesuaikan dengan proses saat pelatihan model,
+seperti pengubahan ukuran citra, normalisasi nilai piksel, dan penyusunan data
+input sesuai format yang dibutuhkan model. Setelah itu, citra diteruskan ke model
+49
+MobileNetV2 yang telah diintegrasikan pada aplikasi. Model kemudian
+menghasilkan keluaran berupa skor probabilitas untuk setiap kelas, yang
+selanjutnya diproses untuk menentukan label prediksi akhir. Hasil prediksi tersebut
+ditampilkan kepada pengguna melalui antarmuka aplikasi.
+Gambar 4. 6 Tampilan Halaman Input Citra pada Aplikasi Flutter
+Halaman input citra berfungsi sebagai titik awal interaksi pengguna dengan
+sistem. Pada halaman ini, pengguna dapat memilih citra yang akan dianalisis.
+Setelah citra berhasil dimuat, aplikasi menjalankan tahapan praproses secara
+internal sebelum meneruskan data tersebut ke model untuk inferensi. Dengan
+demikian, aplikasi tidak hanya berfungsi sebagai antarmuka visual, tetapi juga
+sebagai lingkungan eksekusi model klasifikasi.
+50
+Setelah inferensi selesai dilakukan, aplikasi menampilkan hasil klasifikasi
+berupa label kelas prediksi. Apabila diimplementasikan, aplikasi juga dapat
+menampilkan nilai keyakinan prediksi untuk memberikan informasi tambahan
+kepada pengguna mengenai hasil klasifikasi yang dihasilkan model.
+Gambar 4. 7 Tampilan Hasil Klasifikasi pada Aplikasi Flutter
+51
+Melalui tahap integrasi ini, model MobileNetV2 berhasil dijalankan secara
+langsung pada aplikasi Flutter. Hasil ini menunjukkan bahwa model yang diperoleh
+dari proses pelatihan dan evaluasi dapat dipindahkan ke dalam bentuk implementasi
+nyata pada perangkat mobile. Dengan demikian, penelitian ini tidak hanya berhenti
+pada tahap pengembangan model, tetapi juga berhasil merealisasikan model
+tersebut ke dalam sistem yang dapat digunakan secara langsung.
+4.5.2 PENGGUNAAN DATA EKSTERNAL UNTUK PENGUJIAN
+TAMBAHAN
+Selain menggunakan data uji internal yang berasal dari proses pembagian
+dataset penelitian, penelitian ini juga memanfaatkan data eksternal sebagai
+pengujian tambahan terhadap model terpilih. Penggunaan data eksternal ini
+bertujuan untuk memberikan gambaran awal mengenai kemampuan model ketika
+dihadapkan pada citra dari sumber data yang berbeda dengan data yang digunakan
+pada proses pelatihan dan evaluasi utama. Dengan demikian, pengujian tambahan
+ini dapat melengkapi hasil evaluasi sebelumnya, khususnya dalam melihat
+konsistensi model setelah diimplementasikan pada aplikasi Flutter.
+Data eksternal yang digunakan pada penelitian ini berasal dari dataset
+FSSD-12. Dataset tersebut dipilih karena memuat citra cacat permukaan baja yang
+relevan dengan ruang lingkup penelitian ini. Meskipun demikian, dataset FSSD-12
+memiliki jumlah kelas yang lebih banyak dibandingkan jumlah kelas yang
+digunakan pada penelitian ini. Oleh karena itu, tidak seluruh kelas pada FSSD-12
+digunakan dalam pengujian tambahan, melainkan hanya kelas-kelas yang memiliki
+kesesuaian dengan kelas cacat yang menjadi fokus pada penelitian ini.
+Penggunaan FSSD-12 pada penelitian ini tidak ditujukan untuk proses
+pelatihan, validasi, maupun pemilihan model. Dataset ini hanya digunakan sebagai
+data uji tambahan pada tahap implementasi model terpilih. Dengan demikian,
+keberadaan data eksternal ini tidak memengaruhi hasil eksperimen utama yang
+telah dibahas pada subbab sebelumnya, melainkan berfungsi sebagai pendukung
+untuk melihat bagaimana model bekerja pada data di luar split internal penelitian.
+Sebelum digunakan pada proses pengujian, dilakukan pemilihan kelas dari
+FSSD-12 yang sesuai dengan label pada penelitian ini. Proses ini penting karena
+52
+perbedaan definisi kelas antar-dataset dapat menyebabkan ketidaksesuaian
+interpretasi hasil apabila seluruh data digunakan secara langsung tanpa pemetaan.
+Oleh sebab itu, hanya citra yang memiliki keterkaitan semantik dengan kelas
+penelitian yang diikutkan dalam pengujian tambahan.
+Berdasarkan proses pemetaan yang telah dilakukan, diperoleh lima kelas
+pada dataset FSSD-12 yang dinilai memiliki kesesuaian yang cukup kuat dengan
+kelas pada dataset penelitian. Adapun dua kelas pada dataset penelitian, yaitu slag
+inclusion dan Oxide Scale of Temperature System, tidak digunakan dalam
+pengujian eksternal karena tidak ditemukan padanan yang cukup meyakinkan pada
+FSSD-12, baik dari sisi penamaan maupun karakter visual cacat. Keputusan ini
+diambil untuk menjaga validitas interpretasi hasil pengujian eksternal.
+Tabel 4. 5 Pemetaan Kelas Dataset Penelitian dengan Dataset FSSD-12
+Kelas
+Kelas pada Dataset
+No pada Status Keterangan
+Penelitian
+FSSD-12
+Memiliki
+kesesuaian nama
+1 Finishing Roll Printing Steel_Rp Digunakan
+dan pola visual yang
+kuat
+Memiliki
+kesesuaian nama
+2 Iron Sheet Ash Steel_La Digunakan
+dan pola visual yang
+kuat
+Memiliki
+Oxide Scale of Plate kesesuaian nama
+3 Steel_Op Digunakan
+System dan pola visual yang
+kuat
+Memiliki
+4 Red Iron Steel_Ri Digunakan kesesuaian yang
+sangat kuat
+Memiliki
+5 Surface Scratch Steel_Sc Digunakan
+kesesuaian nama
+53
+Kelas
+Kelas pada Dataset
+No pada Status Keterangan
+Penelitian
+FSSD-12
+dan pola visual yang
+kuat
+Oxide Scale of -
+6 - -
+Temperature System
+7 Slag Inclusion - - -
+Berdasarkan tabel tersebut, dapat diketahui bahwa tidak seluruh kelas pada
+dataset utama penelitian dapat direpresentasikan oleh dataset FSSD-12. Oleh
+karena itu, pengujian eksternal pada penelitian ini hanya dilakukan pada kelas-kelas
+yang telah memiliki pemetaan yang jelas dan dapat dipertanggungjawabkan.
+Pendekatan ini dipandang lebih tepat dibandingkan memaksakan seluruh kelas
+untuk diuji, karena penggunaan pasangan kelas yang lemah justru berpotensi
+menurunkan validitas analisis.
+Dengan adanya proses pemetaan ini, penggunaan dataset FSSD-12 pada
+tahap pengujian eksternal menjadi lebih terarah dan metodologis. Data eksternal
+yang digunakan tidak lagi diperlakukan sebagai kumpulan citra tambahan secara
+umum, melainkan sebagai data uji terpilih yang telah disesuaikan dengan ruang
+lingkup klasifikasi pada penelitian ini. Selanjutnya, hasil pengujian model terpilih
+menggunakan data eksternal yang telah dipetakan tersebut dibahas pada Subbab.
+4.5.3 PENGUJIAN MODEL TERPILIH
+Setelah dilakukan pemetaan antara kelas pada dataset penelitian dan kelas
+pada dataset FSSD-12, tahap berikutnya adalah melaksanakan uji eksternal
+terhadap model terpilih. Uji eksternal ini dilakukan untuk memberikan gambaran
+tambahan mengenai kemampuan model dalam mengenali cacat permukaan baja
+pada data yang berasal dari sumber yang berbeda dengan dataset utama penelitian.
+Dengan demikian, pengujian tidak hanya terbatas pada data internal hasil
+pembagian dataset, tetapi juga diperluas pada data eksternal yang telah dipetakan
+54
+terlebih dahulu agar tetap sesuai dengan ruang lingkup klasifikasi pada penelitian
+ini.
+Pada penelitian ini, uji eksternal dilakukan menggunakan data dari dataset
+FSSD-12 yang telah melalui proses seleksi kelas sebagaimana dijelaskan pada
+Subbab 4.5.2. Hanya kelas-kelas yang memiliki kesesuaian semantik dan visual
+yang cukup kuat dengan kelas pada dataset penelitian yang digunakan dalam tahap
+ini. Oleh karena itu, pengujian eksternal tidak mencakup seluruh kelas pada dataset
+utama penelitian, melainkan hanya lima kelas yang telah berhasil dipetakan, yaitu
+finishing roll printing, iron sheet ash, oxide scale of plate system, red iron, dan
+surface scratch. Sementara itu, kelas slag inclusion dan oxide scale of temperature
+system tidak diikutsertakan pada pengujian eksternal karena tidak ditemukan
+padanan yang cukup meyakinkan pada dataset FSSD-12.
+Pelaksanaan uji eksternal bertujuan untuk melihat apakah model terpilih
+tetap mampu memberikan prediksi yang relevan ketika menerima citra dari
+distribusi data yang berbeda. Hal ini penting karena model yang menunjukkan
+performa tinggi pada data internal belum tentu memiliki perilaku yang sama pada
+data eksternal. Oleh sebab itu, uji eksternal pada penelitian ini digunakan sebagai
+bentuk evaluasi tambahan untuk melihat konsistensi awal model terhadap variasi
+data di luar dataset utama. Secara umum, proses uji eksternal dilakukan dengan
+memasukkan citra dari dataset FSSD-12 yang telah dipetakan ke dalam alur
+inferensi model terpilih. Setiap citra diproses menggunakan tahapan praproses yang
+sama seperti pada saat pelatihan dan implementasi model, sehingga tidak terjadi
+perbedaan perlakuan input yang dapat memengaruhi hasil prediksi. Selanjutnya,
+model menghasilkan label prediksi untuk setiap citra, dan hasil tersebut
+dibandingkan dengan label referensi yang telah ditetapkan berdasarkan hasil
+pemetaan kelas.Hasil uji eksternal model terpilih disajikan pada Tabel 4.6.
+Tabel 4. 6 Hasil Pengujian Eksternal Model Terpilih
+Jumlah Prediksi Prediksi Akurasi
+No Kelas Uji
+Sampel Benar Salah Kelas
+1 finishing roll printing 50 49 1 98.0 %
+2 iron sheet ash 50 48 2 96.0 %
+55
+Jumlah Prediksi Prediksi Akurasi
+No Kelas Uji
+Sampel Benar Salah Kelas
+3 oxide scale of plate system 50 50 0 100 %
+4 red iron 50 50 0 100 %
+5 surface scratch 50 1 49 2 %
+Berdasarkan Tabel 4.6, model terpilih menunjukkan performa yang sangat
+baik pada empat kelas uji, yaitu finishing roll printing, iron sheet ash, oxide scale
+of plate system, dan red iron. Kelas finishing roll printing memperoleh akurasi
+sebesar 98,0%, sedangkan iron sheet ash memperoleh akurasi sebesar 96,0%.
+Sementara itu, kelas oxide scale of plate system dan red iron masing-masing
+mencapai akurasi 100,0%, yang menunjukkan bahwa seluruh sampel pada kedua
+kelas tersebut berhasil dikenali dengan benar oleh model. Hasil ini menunjukkan
+bahwa model memiliki kemampuan generalisasi eksternal yang baik pada sebagian
+besar kelas yang diuji.
+Namun demikian, performa model menurun secara signifikan pada kelas
+surface scratch. Dari 50 sampel yang diuji, model hanya mampu
+mengklasifikasikan 1 sampel dengan benar, sehingga akurasi kelas ini hanya
+mencapai 2,0%. Kondisi ini menunjukkan bahwa kemampuan generalisasi model
+pada kelas surface scratch masih sangat terbatas jika dibandingkan dengan kelas-
+kelas lainnya. Dengan demikian, hasil uji eksternal pada penelitian ini
+memperlihatkan bahwa kelemahan model tidak terjadi secara merata pada seluruh
+kelas, melainkan sangat terfokus pada satu kelas tertentu.
+Analisis lebih lanjut terhadap hasil prediksi menunjukkan bahwa sebagian
+besar sampel surface scratch salah diklasifikasikan sebagai slag inclusion. Pola
+kesalahan ini mengindikasikan adanya kemiripan karakteristik visual antara surface
+scratch pada dataset eksternal dengan pola yang selama proses pelatihan lebih
+banyak diasosiasikan model sebagai slag inclusion. Selain itu, kemungkinan juga
+terdapat perbedaan distribusi data antara dataset penelitian dan dataset eksternal,
+khususnya pada representasi visual surface scratch. Perbedaan tersebut dapat
+berasal dari variasi tekstur goresan, pencahayaan citra, kondisi permukaan baja,
+56
+maupun karakteristik visual lain yang tidak sepenuhnya terwakili pada data
+pelatihan.
+Secara keseluruhan, model memperoleh akurasi eksternal sebesar 79,2%.
+Nilai ini menunjukkan bahwa model masih mampu mempertahankan performa
+yang cukup baik pada data dari sumber yang berbeda, meskipun belum konsisten
+pada seluruh kelas. Oleh karena itu, dapat disimpulkan bahwa model terpilih
+memiliki kemampuan generalisasi eksternal yang baik untuk beberapa kelas cacat,
+tetapi masih memerlukan perbaikan lebih lanjut agar mampu mengenali kelas
+surface scratch secara lebih robust. Temuan ini juga menegaskan bahwa evaluasi
+model tidak cukup hanya dilihat dari akurasi total, tetapi perlu mempertimbangkan
+performa pada setiap kelas secara terpisah.
+57
+(Halaman ini sengaja dikosongkan)
+58

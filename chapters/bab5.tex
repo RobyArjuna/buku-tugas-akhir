@@ -3,17 +3,57 @@
 %============================================================
 \chapter{PENUTUP}
 
-Bab 5 memuat penjelasan ringkas dari apa yang telah ditulis dari Bab 1 sampai Bab 4.
-Bab Penutup ini memuat 2 bagian penting, yaitu (1) Kesimpulan, dan (2) Saran.
-
 \section{KESIMPULAN}
 
-Berikan kesimpulan terhadap: (1) \textit{Problem} dan tingkat urgensi, (2) solusi yang
-penulis tawarkan, (3) orisinalitas pada proyek akhir ini, (4) desain sistem, serta
-(5) eksperimen dan kinerja sistem terhadap permasalahan.
+Berdasarkan seluruh rangkaian penelitian yang telah dilakukan, dapat
+disimpulkan bahwa penelitian ini berhasil merancang, membangun, dan
+mengimplementasikan sistem klasifikasi cacat permukaan baja berbasis \textit{deep
+learning} pada aplikasi \textit{mobile}. Penelitian dimulai dari penyusunan dataset, tahap
+praproses data, pelatihan beberapa model, evaluasi performa, pemilihan model
+terbaik, hingga integrasi model ke dalam aplikasi Flutter. Dengan demikian,
+penelitian ini tidak hanya berhenti pada tahap eksperimen model, tetapi juga
+berhasil merealisasikan hasilnya ke dalam bentuk prototipe aplikasi yang dapat
+digunakan secara langsung.
+
+Berdasarkan hasil komparasi model, penelitian ini menunjukkan bahwa
+pemilihan model terbaik tidak dapat ditentukan hanya berdasarkan satu kali hasil
+pengujian. Meskipun setiap model memiliki performa yang tinggi pada evaluasi
+awal, proses \textit{repeated stratified validation} memberikan gambaran yang lebih kuat
+mengenai kestabilan performa model pada beberapa pembagian data yang berbeda.
+Dari keseluruhan hasil tersebut, MobileNetV2 dipilih sebagai model \textit{final} karena
+menunjukkan keseimbangan yang paling baik antara performa klasifikasi,
+kestabilan hasil evaluasi, dan efisiensi arsitektur untuk kebutuhan implementasi
+pada perangkat \textit{mobile}.
+
+Penelitian ini juga berhasil mengintegrasikan model terpilih ke dalam
+aplikasi Flutter dengan mekanisme inferensi yang berjalan secara langsung pada
+perangkat. Hasil ini menunjukkan bahwa model yang diperoleh dari proses
+pelatihan dapat diimplementasikan secara nyata dalam sistem aplikasi \textit{mobile} tanpa
+bergantung pada proses inferensi melalui server eksternal. Dengan demikian, tujuan
+penelitian untuk membangun prototipe klasifikasi cacat permukaan baja yang dapat
+digunakan pada perangkat bergerak telah tercapai.
+
+Selain itu, hasil pengujian eksternal menunjukkan bahwa model terpilih
+memiliki kemampuan generalisasi yang cukup baik pada beberapa kelas cacat
+ketika diuji menggunakan data dari sumber yang berbeda. Namun demikian,
+penelitian ini juga menunjukkan bahwa performa model belum merata pada seluruh
+kelas. Kelas \textit{surface scratch} masih menjadi kelemahan utama karena tingkat
+kesalahan prediksinya relatif tinggi dibandingkan kelas lain. Temuan ini
+menegaskan bahwa evaluasi model tidak cukup hanya dilihat dari akurasi total,
+tetapi juga perlu memperhatikan performa tiap kelas secara lebih rinci. Secara
+keseluruhan, penelitian ini berhasil menunjukkan bahwa pendekatan \textit{deep learning},
+khususnya menggunakan MobileNetV2, layak diterapkan untuk klasifikasi cacat
+permukaan baja pada aplikasi \textit{mobile}, meskipun masih terdapat ruang
+pengembangan lebih lanjut pada beberapa kelas tertentu.
 
 \section{SARAN}
 
-Solusi yang penulis tawarkan pasti mempunyai sisi-sisi keterbatasan. Berikan suatu
-saran terhadap keterbatasan tersebut untuk pengembangan dan peningkatan solusi dalam
-menjawab permasalahan di masa mendatang.
+Berdasarkan hasil penelitian yang telah diperoleh, pengembangan
+selanjutnya disarankan untuk difokuskan pada peningkatan performa model pada
+kelas-kelas yang masih sering mengalami kesalahan prediksi, terutama \textit{surface
+scratch}. Perbaikan tersebut dapat dilakukan melalui penambahan data yang lebih
+representatif, peningkatan variasi sampel pada kelas yang lemah, peninjauan ulang
+kualitas pelabelan, serta penerapan strategi augmentasi yang lebih spesifik terhadap
+karakteristik visual kelas tersebut. Dengan langkah tersebut, diharapkan model pada
+penelitian selanjutnya dapat memiliki performa yang lebih merata dan lebih \textit{robust}
+pada seluruh kelas cacat yang menjadi ruang lingkup penelitian.

@@ -24,6 +24,8 @@ Edit only that file to update identity data across the whole document.
 | `\NIPPembimbingSatu`  | Supervisor 1 NIP                            |
 | `\NamaPembimbingDua`  | Supervisor 2 full name with academic titles |
 | `\NIPPembimbingDua`   | Supervisor 2 NIP                            |
+| `\NamaPembimbingTiga`  | Supervisor 3 full name with academic titles |
+| `\NIPPembimbingTiga`   | Supervisor 3 NIP                            |
 
 ## Examiners
 
@@ -33,6 +35,8 @@ Edit only that file to update identity data across the whole document.
 | `\NIPPengujiSatu`  | Examiner 1 NIP                            |
 | `\NamaPengujiDua`  | Examiner 2 full name with academic titles |
 | `\NIPPengujiDua`   | Examiner 2 NIP                            |
+| `\NamaPengujiTiga`  | Examiner 3 full name with academic titles |
+| `\NIPPengujiTiga`   | Examiner 3 NIP                            |
 
 ## Program Head
 

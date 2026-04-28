@@ -1,0 +1,121 @@
+BAB 5
+PENUTUP
+5.1 KESIMPULAN
+Berdasarkan seluruh rangkaian penelitian yang telah dilakukan, dapat
+disimpulkan bahwa penelitian ini berhasil merancang, membangun, dan
+mengimplementasikan sistem klasifikasi cacat permukaan baja berbasis deep
+learning pada aplikasi mobile. Penelitian dimulai dari penyusunan dataset, tahap
+praproses data, pelatihan beberapa model, evaluasi performa, pemilihan model
+terbaik, hingga integrasi model ke dalam aplikasi Flutter. Dengan demikian,
+penelitian ini tidak hanya berhenti pada tahap eksperimen model, tetapi juga
+berhasil merealisasikan hasilnya ke dalam bentuk prototipe aplikasi yang dapat
+digunakan secara langsung.
+Berdasarkan hasil komparasi model, penelitian ini menunjukkan bahwa
+pemilihan model terbaik tidak dapat ditentukan hanya berdasarkan satu kali hasil
+pengujian. Meskipun setiap model memiliki performa yang tinggi pada evaluasi
+awal, proses repeated stratified validation memberikan gambaran yang lebih kuat
+mengenai kestabilan performa model pada beberapa pembagian data yang berbeda.
+Dari keseluruhan hasil tersebut, MobileNetV2 dipilih sebagai model final karena
+menunjukkan keseimbangan yang paling baik antara performa klasifikasi,
+kestabilan hasil evaluasi, dan efisiensi arsitektur untuk kebutuhan implementasi
+pada perangkat mobile.
+Penelitian ini juga berhasil mengintegrasikan model terpilih ke dalam
+aplikasi Flutter dengan mekanisme inferensi yang berjalan secara langsung pada
+perangkat. Hasil ini menunjukkan bahwa model yang diperoleh dari proses
+pelatihan dapat diimplementasikan secara nyata dalam sistem aplikasi mobile tanpa
+bergantung pada proses inferensi melalui server eksternal. Dengan demikian, tujuan
+penelitian untuk membangun prototipe klasifikasi cacat permukaan baja yang dapat
+digunakan pada perangkat bergerak telah tercapai.
+59
+Selain itu, hasil pengujian eksternal menunjukkan bahwa model terpilih
+memiliki kemampuan generalisasi yang cukup baik pada beberapa kelas cacat
+ketika diuji menggunakan data dari sumber yang berbeda. Namun demikian,
+penelitian ini juga menunjukkan bahwa performa model belum merata pada seluruh
+kelas. Kelas surface scratch masih menjadi kelemahan utama karena tingkat
+kesalahan prediksinya relatif tinggi dibandingkan kelas lain. Temuan ini
+menegaskan bahwa evaluasi model tidak cukup hanya dilihat dari akurasi total,
+tetapi juga perlu memperhatikan performa tiap kelas secara lebih rinci. Secara
+keseluruhan, penelitian ini berhasil menunjukkan bahwa pendekatan deep learning,
+khususnya menggunakan MobileNetV2, layak diterapkan untuk klasifikasi cacat
+permukaan baja pada aplikasi mobile, meskipun masih terdapat ruang
+pengembangan lebih lanjut pada beberapa kelas tertentu.
+5.2 SARAN
+Berdasarkan hasil penelitian yang telah diperoleh, pengembangan
+selanjutnya disarankan untuk difokuskan pada peningkatan performa model pada
+kelas-kelas yang masih sering mengalami kesalahan prediksi, terutama surface
+scratch. Perbaikan tersebut dapat dilakukan melalui penambahan data yang lebih
+representatif, peningkatan variasi sampel pada kelas yang lemah, peninjauan ulang
+kualitas pelabelan, serta penerapan strategi augmentasi yang lebih spesifik terhadap
+karakteristik visual kelas tersebut. Dengan langkah tersebut, diharapkan model pada
+penelitian selanjutnya dapat memiliki performa yang lebih merata dan lebih robust
+pada seluruh kelas cacat yang menjadi ruang lingkup penelitian.
+60
+DAFTAR PUSTAKA
+[1] S. Mittal, M. A. Khan, D. Romero, and T. Wuest, "Smart manufacturing:
+Characteristics, technologies and enabling factors," Proc. Inst. Mech. Eng., Part B:
+J. Eng. Manuf., vol. 233, no. 5, pp. 1342-1361, Apr. 2019.
+[2] D. Tabernik, S. Šela, J. Skvarč, and D. Skočaj, "Segmentation-based deep-
+learning approach for surface-defect detection," J. Intell. Manuf., vol. 31, no. 3, pp.
+759-776, Mar. 2020.
+[3] X. Gao, "Research on automated defect detection system based on computer
+vision," in Proc. 2nd Int. Conf. Mach. Learn. Autom., 2024, pp. 192-197.
+[4] A. G. Howard et al., "MobileNets: Efficient convolutional neural networks for
+mobile vision applications," arXiv preprint arXiv:1704.04861, 2017.
+[5] S. Mehta and M. Rastegari, "MobileViT: Light-weight, general-purpose, and
+mobile-friendly vision transformer," arXiv preprint arXiv:2110.02178, 2021.
+[6] Z. Liu et al., "Swin Transformer: Hierarchical Vision Transformer using Shifted
+Windows," in Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV), 2021, pp. 9992-
+10002.
+[7] S. Li, C. Wu, and N. Xiong, "Hybrid Architecture Based on CNN and
+Transformer for Strip Steel Surface Defect Classification," Electronics, vol. 11, no.
+8, p. 1200, Apr. 2022.
+[8] Y. Shen, H. Sun, X. Xu, and J. Zhou, "Detection and Positioning of Surface
+Defects on Galvanized Sheet Based on Improved MobileNet v2," in Proc. 38th
+Chinese Control Conference, Guangzhou, China, 2019, pp. 8451-8454.
+[9] M. S. M. Talib et al., "Performance Comparison of Convolutional and
+Transformer Neural Networks in Defect Classification for Industrial Images," in
+Proc. 21st Int. Conf. Electr. Eng./Electron., Comput., Telecommun. Inf. Technol.
+(ECTI-CON), 2024.
+[10] Y. Dharaskar, A. Parikh, K. Aloni, and V. Rajput, "Enhanced Cognitive
+Quality Inspection in Manufacturing through Siamese Few-Shot Learning," in
+Proc. 2024 IEEE Pune Section Int. Conf. (PuneCon), 2024.
+61
+[11] W. Wang, G. Wen, and Z. Zheng, "Design of Deep Learning Mixed Language
+Short Text Sentiment Classification System Based on CNN Algorithm," in Proc.
+2022 IEEE 2nd Int. Conf. Mobile Networks Wireless Commun. (ICMNWC), 2022.
+[12] Y. M. Alsakar, N. Elazab, N. Nader, W. Mohamed, M. Ezzat, and M. Elmogy,
+"Multi-label dental disorder diagnosis based on MobileNetV2 and swin transformer
+using bagging ensemble classifier," Scientific Reports, vol. 14, no. 1, p. 25193, Oct.
+2024.
+[13] D. Hu et al., "A lightweight vision transformer with embedded hybrid attention
+for quick response code defect classification," Engineering Applications of
+Artificial Intelligence, vol. 150, p. 110575, 2025.
+[14] Kohler, M., & Langer, S. (2025). Statistical theory for image classification
+using deep convolutional neural network with cross-entropy loss under the
+hierarchical max-pooling model. Journal of Statistical Planning and Inference,
+234, 106188.
+[15] X. Jia, X. Feng, H. Yong, and D. Meng, "Weight Decay With Tailored Adam
+on Scale-Invariant Weights for Better Generalization," IEEE Trans. Neural Netw.
+Learn. Syst., vol. 35, no. 5, pp. 6936–6947, May 2024. doi:
+10.1109/TNNLS.2022.3213536.
+[16] F. A. Croitoru, N. C. Ristea, R. T. Ionescu, and N. Sebe, "Learning Rate
+Curriculum," Int. J. Comput. Vis., vol. 133, pp. 291-314, 2025, doi:
+10.1007/s11263-024-02186-5.
+[17] J. Choi, H. Y. Yeom, and Y. Kim, "Improving Oversubscribed GPU Memory
+Performance in the PyTorch Framework," Cluster Comput., vol. 26, pp. 2835–
+2850, 2023, doi: 10.1007/s10586-022-03805-x.
+[18] S. K. Bussa, N. K. Boppana, and B. Deka, "A performance-driven evaluation
+of deep learning for concrete crack detection with varying dataset sizes and training
+epochs: real-world implications for infrastructure monitoring," Asian J. Civ. Eng.,
+vol. 26, pp. 3063–3081, 2025, doi: 10.1007/s42107-025-01361-4.
+62
+[19] K. Song and Y. Yan, "X-SDD: A New Benchmark for Steel Surface Defect
+Detection," GitHub, 2023. [Online]. Available:
+https://github.com/Fighter20092392/X-SDD-A-New-benchmark. [Accessed: 24
+Juni 2025].
+[20] B. Eryılmaz, O. A. Koraş, J. Schlötterer, and C. Seifert, “Investigating the
+Impact of Randomness on Reproducibility in Computer Vision: A Study on
+Applications in Civil Engineering and Medicine,” in 2024 IEEE 6th International
+Conference on Cognitive Machine Intelligence (CogMI), 2024, doi:
+10.1109/CogMI62246.2024.00042.
+63

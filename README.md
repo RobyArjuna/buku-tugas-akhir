@@ -138,3 +138,4 @@ Sesuai Panduan Buku PA Sarjana Terapan A4 Rev05:
   (contoh: Gambar 3.1, Tabel 4.2, Persamaan (3.1)).
 - Untuk kutipan langsung panjang (lebih dari 2 baris), gunakan lingkungan
   `\begin{kutipanpanjang}...\end{kutipanpanjang}` yang sudah disediakan.
+`

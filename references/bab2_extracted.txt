@@ -1,0 +1,357 @@
+BAB 2
+KAJIAN PUSTAKA
+Bab ini menguraikan landasan teoretis dan tinjauan penelitian yang menjadi
+dasar bagi proyek akhir ini. Pembahasan diawali dengan deskripsi mendalam
+mengenai permasalahan klasifikasi cacat permukaan pada baja canai panas. Setelah
+itu, penjelasan tersebut diiringi dengan teori-teori penunjang yang mencakup
+computer vision, deep learning, arsitektur Convolutional Neural Network (CNN),
+serta penjelasan spesifik mengenai MobileNet, MobileViT, dan Swin Transformer.
+Bab ini diakhiri dengan tinjauan terhadap penelitian-penelitian terkait untuk
+menunjukkan orisinalitas dan posisi penelitian ini dalam bidang inspeksi visual
+industri.
+2.1 DESKRIPSI PERMASALAHAN
+Proses manufaktur baja canai panas (hot-rolled steel) merupakan proses
+industri berskala besar yang mengubah material baja menjadi lembaran atau
+gulungan melalui paparan suhu tinggi dan tekanan mekanis yang besar. Dalam
+proses tersebut, berbagai ketidaksempurnaan dapat muncul pada permukaan
+material. Cacat permukaan ini tidak hanya menurunkan kualitas visual produk,
+tetapi juga berpotensi memengaruhi integritas material, performa penggunaan, serta
+nilai ekonomis produk akhir. Oleh karena itu, proses deteksi dan klasifikasi cacat
+permukaan menjadi aspek yang sangat penting dalam pengendalian mutu industri
+baja.
+Pada praktik konvensional, inspeksi cacat permukaan masih banyak
+mengandalkan pengamatan manual oleh operator. Pendekatan ini memiliki
+beberapa keterbatasan, seperti ketergantungan pada pengalaman pengamat, potensi
+inkonsistensi hasil, kelelahan visual, serta rendahnya efisiensi ketika volume
+produksi sangat besar. Dalam konteks industri modern, keterbatasan tersebut
+mendorong kebutuhan akan sistem inspeksi visual otomatis yang mampu bekerja
+secara cepat, konsisten, dan akurat.
+Penelitian ini menggunakan dataset publik X-SDD (X-Steel Surface
+Defect), yaitu dataset yang berisi citra cacat permukaan baja dari tujuh kelas cacat.
+5
+Dataset tersebut merepresentasikan kondisi nyata dalam klasifikasi cacat industri,
+karena setiap kelas memiliki karakteristik tekstur, pola, dan bentuk visual yang
+berbeda. Di sisi lain, terdapat pula tantangan berupa kemiripan visual antar kelas
+tertentu dan ketidakseimbangan jumlah data pada masing-masing kelas. Kondisi
+tersebut menjadikan tugas klasifikasi cacat permukaan bukan sekadar masalah
+pengenalan citra biasa, melainkan persoalan klasifikasi multikelas yang menuntut
+model mampu menangkap fitur lokal sekaligus konteks global. Rincian masing-
+masing kelas cacat yang digunakan dalam penelitian ini disajikan pada Tabel 2.1.
+Tabel 2. 1 Deskripsi Singkat pada Dataset X-SDD
+Nama Nama
+Cacat Cacat Jumlah Deskripsi Singkat
+No
+(Bahasa (Bahasa Gambar Penyebab/Tampilan
+Inggris) Indonesia)
+1. Slag Inklusi 238 Material non-logam (terak) yang
+inclusion Terak terjebak di permukaan baja,
+seringkali tampak sebagai noda
+gelap atau bercak tidak beraturan.
+2. Red iron Lembaran 397 Cacat akibat oksidasi berlebih
+sheet besi merah yang menyebabkan sebagian area
+permukaan tampak berwarna
+kemerahan atau kecoklatan.
+3. Iron sheet ash Abu 122 Partikel abu atau kotoran dari
+lembaran lingkungan produksi yang
+besi menempel dan menyatu dengan
+permukaan baja saat proses
+pemanasan.
+4. Surface Goresan 134 Cacat berbentuk linier (garis) yang
+scratches Permukaan disebabkan oleh gesekan mekanis
+dengan peralatan selama proses
+produksi atau penanganan.
+6
+Nama Nama
+Cacat Cacat Jumlah Deskripsi Singkat
+No
+(Bahasa (Bahasa Gambar Penyebab/Tampilan
+Inggris) Indonesia)
+5. Oxide scale Kerak 63 Lapisan kerak tebal dan kasar yang
+of plate Oksida terbentuk karena proses oksidasi
+system Sistem Pelat yang tidak terkontrol pada sistem
+pelat baja.
+6. Finishing roll Cetakan rol 203 Pola atau tekstur berulang dan
+printing akhir tidak diinginkan yang tercetak di
+permukaan baja, biasanya berasal
+dari permukaan rol finishing yang
+rusak atau kotor.
+7. Oxide scale Kerak 203 Kerak yang terbentuk akibat
+of oksida fluktuasi atau kontrol suhu yang
+temperature sistem suhu tidak tepat selama proses,
+system seringkali tampak sebagai bercak
+gelap.
+a b c d
+g e f
+Gambar 2. 1 Contoh citra representatif dari tujuh kelas cacat pada dataset Xsteel: (a)Finishing Roll, (b) Iron
+sheet ash, (c) oxide scale of plate system, (d) Red Iron, (e) Slag Inclusion, (f) Surface scratch, dan (g) Oxide
+scale of temperature system.
+7
+Tantangan utama dalam mengklasifikasikan cacat-cacat ini terletak pada
+beberapa faktor visual yang kompleks. Pertama, adanya kemiripan antarkelas yang
+tinggi. Fenomena ini terjadi ketika dua atau lebih jenis cacat yang berbeda memiliki
+karakteristik visual yang tumpang tindih, sehingga sulit dibedakan. Contoh yang
+jelas dapat dilihat pada Gambar 2.2, di mana cacat Surface scratch yang disebabkan
+oleh gesekan memiliki bentuk linier yang dapat terlihat sangat mirip dengan cacat
+Slag inclusion yang juga berbentuk pola linier.
+a. Surface Scratch b. Slag Inclusion
+Gambar 2. 2 Contoh Kemiripan Antar-Kelas
+Tantangan kedua adalah variasi intra-kelas yang signifikan. Ini berarti
+bahwa bahkan dalam satu kategori cacat yang sama, penampilannya bisa sangat
+beragam dalam hal ukuran, bentuk, orientasi, dan intensitas. Sebagai contoh, Slag
+inclusion dapat muncul sebagai titik kecil yang samar di satu gambar, namun bisa
+juga tampak sebagai bercak besar yang jelas di gambar lain, seperti diilustrasikan
+pada Gambar 2.3. Model klasifikasi harus cukup tangguh (robust) untuk dapat
+mengenali semua variasi ini sebagai kelas yang sama.
+a. Slag Inclusion
+Gambar 2. 3 Contoh Variasi Intra-Kelas
+Kedua tantangan visual ini merupakan inti dari permasalahan yang harus
+dipecahkan oleh model deep learning dalam penelitian ini.
+8
+2.2 LANDASAN TEORI
+Pada penelitian ini, berbagai teori dan konsep dasar yang berkaitan dengan
+bidang computer vision dan deep learning digunakan sebagai landasan dalam
+merancang sistem klasifikasi cacat permukaan baja. Teori-teori tersebut mencakup
+prinsip dasar computer vision untuk inspeksi visual, arsitektur deep learning
+berbasis Convolutional Neural Network (CNN), serta pengembangan arsitektur
+modern seperti MobileNet, MobileViT, dan Swin Transformer. Selain itu, teori
+mengenai metrik evaluasi model klasifikasi juga dibahas untuk memastikan hasil
+yang diperoleh dapat diukur secara kuantitatif dan objektif. Pemaparan teori-teori
+ini bertujuan untuk memberikan pemahaman menyeluruh tentang teknologi dan
+pendekatan yang diterapkan dalam penelitian ini.
+2.2.1 Computer Vision
+Computer vision adalah bidang ilmu kecerdasan buatan (AI) yang bertujuan
+untuk memungkinkan mesin "melihat" dan menginterpretasikan dunia visual
+seperti manusia. Dalam konteks industri, computer vision diaplikasikan secara luas
+untuk otomatisasi pada sistem inspeksi kualitas otomatis (Automated Visual
+Inspection) [3]. Penelitian ini berfokus pada salah satu tugas fundamental dalam
+computer vision, yaitu klasifikasi citra, di mana tujuannya adalah untuk
+memberikan label kategori yang benar (jenis cacat) pada sebuah gambar input.
+Gambar 2. 4 Computer Vision
+9
+2.2.2 Deep Learning dan Convolutional Neural Network (CNN)
+Metode berbasis deep learning, khususnya Convolutional Neural Network
+(CNN), telah menunjukkan keberhasilan yang luar biasa untuk tugas klasifikasi
+citra [7]. CNN memiliki kemampuan karakterisasi yang kuat dan telah
+menunjukkan kinerja yang sangat baik dalam mengenali berbagai cacat permukaan
+baja [7]. Secara struktural, CNN merupakan mekanisme pemrosesan end-to-end
+yang umumnya mencakup convolutional layer, pooling layer, dan fully connected
+layer [7].
+Meskipun demikian, terdapat batasan dan tantangan tertentu ketika
+menggunakan CNN murni sebagai pengekstraksi fitur untuk gambar cacat pada
+permukaan baja [11]. Tantangan ini muncul karena setiap operasi konvolusional
+hanya menghubungkan piksel dalam area lokal yang terbatas, sehingga membatasi
+kemampuan CNN dalam pemodelan hubungan global antar piksel [7].
+Gambar 2. 5 Deep Learning
+10
+Gambar 2. 6 Diagram Arsitektur CNN
+2.2.3 MobileNet
+MobileNet adalah keluarga arsitektur CNN yang dirancang oleh Google
+dengan tujuan utama efisiensi komputasi, sehingga cocok untuk aplikasi pada
+perangkat dengan sumber daya terbatas seperti ponsel atau sistem embedded [4].
+Inovasi kunci dari MobileNet adalah penggunaan depthwise separable
+convolutions. Arsitektur ini memisahkan operasi konvolusi standar menjadi dua
+tahap: (1) Depthwise Convolution yang menerapkan satu filter per kanal input untuk
+pemfilteran spasial, dan (2) Pointwise Convolution (konvolusi 1x1) yang
+menggabungkan hasil dari tahap sebelumnya. Pendekatan ini secara drastis
+mengurangi jumlah parameter dan beban komputasi dibandingkan dengan
+konvolusi standar.
+11
+Gambar 2. 7 Diagram Arsitektur MobileNet
+2.2.4 MobileViT
+MobileViT (Mobile Vision Transformer) adalah arsitektur hibrida baru yang
+menggabungkan keunggulan CNN dan Vision Transformer (ViT) untuk
+menghasilkan model yang ringan namun kuat [5]. Inovasi utamanya adalah
+MobileViT block, yang secara cerdas mengintegrasikan kedua pendekatan. Blok ini
+menggunakan konvolusi standar untuk mempelajari representasi fitur lokal,
+kemudian memproses fitur tersebut menggunakan Transformer untuk memodelkan
+hubungan spasial global antar fitur. Kemampuan untuk memahami konteks lokal
+dan global secara bersamaan menjadikan MobileViT kandidat yang kuat untuk tugas
+klasifikasi yang menantang secara visual.
+Gambar 2. 8 Diagram Arsitektur MobileVit
+12
+2.2.5 Swin Transformer
+Swin Transformer adalah arsitektur Vision Transformer modern yang
+dirancang untuk meningkatkan efisiensi komputasi dari arsitektur ViT standar [6].
+Inovasi utamanya adalah mekanisme jendela perhatian bergeser (shifted windows),
+di mana self-attention tidak dihitung secara global di seluruh gambar, melainkan di
+dalam jendela-jendela lokal yang lebih kecil. Jendela-jendela ini kemudian digeser
+pada lapisan-lapisan berikutnya untuk memungkinkan interaksi dan pertukaran
+informasi antar jendela. Pendekatan ini membuat Swin Transformer mampu
+menangkap konteks global dengan cara yang jauh lebih efisien, menjadikannya
+perwakilan arsitektur berbasis Transformer murni yang kuat namun tetap efisien
+secara komputasi.
+Gambar 2. 9 Diagram Arsitektur Swin Transformer
+2.2.6 Metrik Evaluasi
+Untuk mengevaluasi kinerja model klasifikasi secara komprehensif,
+beberapa metrik akan digunakan, yang semuanya diturunkan dari Confusion
+Matrix. Confusion Matrix adalah tabel yang merangkum prediksi model terhadap
+label aktual, terdiri dari True Positive (TP), True Negative (TN), False Positive
+(FP), dan False Negative (FN).
+• Akurasi: Proporsi prediksi yang benar dari total prediksi.
+𝑻𝑷 + 𝑻𝑵
+𝐴𝑘𝑢𝑟𝑎𝑠𝑖 = (2. 1)
+𝑻𝑷 + 𝑻𝑵 + 𝑭𝑷 + 𝑭𝑵
+13
+• Presisi (Precision): Dari semua yang diprediksi sebagai kelas positif, berapa
+persen yang benar-benar positif.
+𝑻𝑷
+𝑃𝑟𝑒𝑠𝑖𝑠𝑖 = (2. 2)
+𝑻𝑷 + 𝑭𝑷
+• Recall (Sensitivity): Dari semua kelas positif yang sebenarnya ada, berapa
+persen yang berhasil terdeteksi oleh model.
+𝑻𝑷
+𝑹𝒆𝒄𝒂𝒍𝒍 = (2. 3)
+𝑻𝑷 + 𝑭𝑵
+• F1-Score: Rata-rata harmonik dari Presisi dan Recall, memberikan
+keseimbangan antara keduanya.
+𝑷𝒓𝒆𝒔𝒊𝒔𝒊 ∗ 𝑹𝒆𝒄𝒂𝒍𝒍
+𝑭𝟏 −𝑺𝒄𝒐𝒓𝒆 = 𝟐 ∗ (2. 4)
+𝑷𝒓𝒆𝒔𝒊𝒔𝒊 + 𝑹𝒆𝒄𝒂𝒍𝒍
+2.3 PENELITIAN TERKAIT
+Tinjauan terhadap beberapa penelitian terkini yang relevan menunjukkan
+berbagai pendekatan yang telah dilakukan untuk klasifikasi cacat permukaan baja.
+Analisis terhadap penelitian-penelitian ini menyoroti celah yang menjadi dasar
+orisinalitas dari tugas akhir ini. Berikut adalah pembahasan dari beberapa penelitian
+kunci tersebut:
+• Penelitian oleh Li, Wu, & Xiong (2022) [7]
+Penelitian ini mengusulkan arsitektur hibrida kustom (CNN-T) yang
+menggabungkan CNN dengan Transformer. Hasilnya terbukti mampu
+mengungguli arsitektur CNN murni seperti MobileNet v2.
+Celah Penelitian: Arsitektur hibrida yang digunakan bersifat kustom dan
+dirancang khusus. Penelitian ini tidak melakukan perbandingan dengan
+arsitektur hibrida standar lain yang sudah dikenal luas seperti MobileViT.
+• Penelitian oleh Shen et al. (2019) (2024) [8]
+Penelitian ini berfokus pada peningkatan arsitektur MobileNet v2 untuk
+deteksi dan lokalisasi cacat pada lembaran galvanis.
+14
+Celah Penelitian: Analisisnya hanya berfokus pada modifikasi satu arsitektur
+CNN dan tidak membandingkannya dengan pendekatan arsitektur lain seperti
+model hibrida atau Transformer murni.
+• Penelitian oleh Talib et al. (2024) [9]
+Penelitian ini melakukan studi perbandingan yang sangat relevan, menguji
+MobileNet-v2 melawan arsitektur hibrida CCT pada dataset industri dengan
+data terbatas. Mereka menemukan bahwa MobileNet-v2 unggul dalam
+kecepatan dan memiliki akurasi yang sangat kompetitif.
+Celah Penelitian: Meskipun telah membandingkan arsitektur CNN dan
+Hibrida, penelitian ini tidak menyertakan arsitektur Transformer murni yang
+modern seperti Swin Transformer sebagai titik perbandingan ketiga, yang akan
+melengkapi analisis pendekatan yang ada.
+• Penelitian oleh Dharaskar et al. (2024) [10]
+Penelitian ini memanfaatkan kekuatan Swin Transformer sebagai backbone
+dalam kerangka kerja Siamese Network untuk deteksi cacat dengan data yang
+terbatas (few-shot learning).
+Celah Penelitian: Pendekatan mereka sangat inovatif untuk skenario data
+terbatas, namun fokusnya bukan pada perbandingan performa mentah antara
+arsitektur dasar. Penelitian ini tidak membandingkan secara langsung performa
+Swin Transformer dengan arsitektur CNN efisien seperti MobileNet atau
+hibrida seperti MobileViT dalam kondisi dataset yang lebih standar.
+• Penelitian oleh Alsakar et al. (2024) [12]
+Penelitian ini mengusulkan model hibrida yang menggabungkan MobileNetV2
+untuk fitur lokal dan Swin Transformer untuk konteks global dalam diagnosis
+penyakit gigi.
+Celah Penelitian: Fokusnya pada domain medis dan penggabungan model,
+bukan perbandingan model secara terpisah pada domain industri manufaktur.
+15
+• Penelitian oleh Hu et al. (2025) [13]
+Penelitian ini merancang arsitektur Vision Transformer lightweight kustom
+(VIT-EHA) dengan atensi hibrida untuk deteksi cacat QR code.
+Celah Penelitian: Fokusnya pada pengembangan arsitektur kustom baru, bukan
+melakukan studi perbandingan (benchmark) antara arsitektur-arsitektur standar
+yang umum digunakan.
+Tabel 2. 2 Penelitian Terkait
+Peneliti Metode yang
+No Dataset Hasil Utama
+& Tahun Digunakan
+CNN-T
+Li et al. Akurasi 99.17%,
+1. (Hibrida CNN- NEU-CLS
+(2022) mengungguli MobileNet v2
+Transformer)
+Improved
+MobileNet v2
+Dataset privat Akurasi deteksi 98.81%,
+dengan
+cacat mengungguli MobileNet v2
+penambahan
+permukaan standar (95.3%) dan
+2. Shen et al. kanal input
+lembaran menunjukkan kemampuan
+spasial dan
+galvanis (1413 lokalisasi cacat yang lebih
+algoritma CAM
+gambar) baik
+untuk lokalisasi
+cacat
+MobileNet-v2
+Perbandingan
+direkomendasikan karena
+MobileNet-v2, LED & PCB
+Talib et mencapai akurasi tinggi
+3. ResNet50, dan (Industri
+al. (2024) (hingga 99.87%) dengan
+CCT (Hibrida Semikonduktor)
+kecepatan inferensi
+Transformer)
+terbaik.
+Swin
+Akurasi hingga 98.24%
+Transformer MVTEC AD &
+pada dataset MVTEC dan
+Dharaskar dalam Siamese Produk baru
+4. 91.80% pada produk baru
+et al. Network (untuk (tablet Seacal
+yang belum pernah dilihat
+Few-Shot D)
+sebelumnya.
+Learning)
+16
+Peneliti Metode yang
+No Dataset Hasil Utama
+& Tahun Digunakan
+Model hibrida
+(dual-stream)
+yang
+menggabungkan
+MobileNetV2 Dataset publik
+dan Swin rontgen gigi Mencapai akurasi 95.6%
+Alsakar et
+5. Transformer, (Total 4023 dalam mendiagnosis
+al.
+dengan citra setelah berbagai kelainan gigi.
+klasifikasi akhir diproses).
+menggunakan
+bagging
+ensemble
+classifier.
+Vision
+Transformer
+Code-10 (cacat
+lightweight Akurasi 99.00% pada
+QR code,
+kustom dataset Code10 dan
+6. Hu et al. buatan sendiri)
+(VITEHA) 98.33% pada dataset cacat
+dan NEU-CLS
+dengan modul baja NEU-CLS.
+(cacat baja).
+atensi hibrida
+(HA).
+MobileVit, Performa diukur dengan
+Penelitian
+7. MobileNet, Dataset Xsteel Confusion Matrix berbasis
+Usulan
+SwinT mobile
+17
+Dari tinjauan terhadap berbagai penelitian tersebut, dapat ditarik sebuah
+benang merah yang jelas. Meskipun banyak penelitian telah berhasil menerapkan dan
+bahkan memodifikasi arsitektur baik dari keluarga CNN maupun Transformer untuk
+tugas deteksi cacat, analisisnya seringkali terbatas pada satu paradigma arsitektur saja.
+Beberapa penelitian telah membandingkan CNN dengan hibrida, atau CNN dengan
+CNN lainnya, namun studi komparatif yang secara sistematis menguji tiga pendekatan
+modern arsitektur CNN efisien (MobileNet), arsitektur hibrida (MobileViT), dan
+arsitektur Transformer murni (Swin Transformer) secara bersamaan pada dataset
+industri yang sama masih belum banyak dilakukan. Oleh karena itu, penelitian usulan
+akan mengisi celah tersebut dengan melakukan analisis perbandingan kuantitatif.
+Metodologi dan desain eksperimen yang akan digunakan untuk mencapai tujuan
+tersebut akan diuraikan secara rinci pada Bab 3.
+18
