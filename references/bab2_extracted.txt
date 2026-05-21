@@ -205,7 +205,7 @@ persen yang berhasil terdeteksi oleh model.
 • F1-Score: Rata-rata harmonik dari Presisi dan Recall, memberikan
 keseimbangan antara keduanya.
 𝑷𝒓𝒆𝒔𝒊𝒔𝒊 ∗ 𝑹𝒆𝒄𝒂𝒍𝒍
-𝑭𝟏 −𝑺𝒄𝒐𝒓𝒆 = 𝟐 ∗ (2. 4)
+𝑭𝟏 − 𝑺𝒄𝒐𝒓𝒆 = 𝟐 ∗ (2. 4)
 𝑷𝒓𝒆𝒔𝒊𝒔𝒊 + 𝑹𝒆𝒄𝒂𝒍𝒍
 2.3 PENELITIAN TERKAIT
 Tinjauan terhadap beberapa penelitian terkini yang relevan menunjukkan

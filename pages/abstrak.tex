@@ -1,26 +1,14 @@
 %============================================================
 % HALAMAN ABSTRAK  (halaman iii)
-% Tulis abstrak dalam Bahasa Indonesia, 300-500 kata.
-% Isi: latar belakang (~1 kalimat), permasalahan (1-2 kalimat),
-%      solusi (~5 kalimat), kinerja (~2 kalimat).
 %============================================================
 \cleardoublepage
 \chapter*{ABSTRAK}
 \addcontentsline{toc}{chapter}{ABSTRAK}
 \thispagestyle{fancy}
 
-Abstrak adalah versi ringkas dari proyek akhir yang dituliskan dengan sistematis.
-Abstrak seharusnya memberikan gambaran ringkas dari konten-konten yang penting dari
-proyek akhir. Kata-kata yang ada pada abstrak seharusnya dipilih dengan cermat dan
-disusun dengan jelas untuk mendeskripsikan isi proyek akhir. Abstrak memuat pembahasan
-berikut: Latar belakang permasalahan (sekitar 1 kalimat), Permasalahan (1-2 kalimat),
-Solusi yang ditawarkan (sekitar 5 kalimat), dan Kinerja (sekitar 2 kalimat). Latar
-belakang permasalahan diambil dari \textit{problem domain} pada penelitian proyek akhir.
-Permasalahan menjelaskan tingkat urgensi dari \textit{problem} pada penelitian proyek
-akhir. Solusi mendiskusikan tujuan utama pada proyek akhir, klaim orisinalitas
-penelitian, skala penelitian, dan mendiskusikan metodologi penyelesaian masalah. Kinerja
-membahas ringkasan eksperimen, hasil ujicoba dan analisis kinerja. Abstrak ditulis dalam
-300-500 kata.
+Penjaminan kualitas permukaan produk manufaktur, khususnya pada baja canai panas (\textit{hot-rolled steel strips}), memegang peranan vital dalam menjaga integritas struktural dan nilai ekonomis produk akhir. Namun, ketergantungan pada inspeksi visual manual oleh operator manusia seringkali menimbulkan masalah dalam hal konsistensi dan kecepatan akibat kelelahan visual serta subjektivitas penilaian. Penelitian ini bertujuan untuk melakukan studi komparatif secara sistematis terhadap tiga arsitektur \textit{deep learning} dengan karakteristik yang berbeda, yaitu MobileNetV2 sebagai representasi CNN efisien, MobileViT sebagai arsitektur hibrida, dan Swin Transformer sebagai representasi arsitektur berbasis transformer murni. Pengujian dilakukan menggunakan dataset publik X-SDD yang mencakup tujuh kategori cacat permukaan baja. Metodologi penelitian dirancang secara ketat melalui proses pra-pemrosesan citra, normalisasi, dan evaluasi performa menggunakan teknik \textit{Repeated Stratified Validation} (RSV) dengan lima nilai \textit{seed} yang berbeda (42, 123, 777, 2025, dan 3407) untuk mengukur kestabilan model terhadap faktor \textit{randomness}.
+
+Hasil eksperimen menunjukkan bahwa MobileNetV2 dan Swin Transformer mampu mencapai performa yang sangat kompetitif dengan nilai rata-rata akurasi yang identik sebesar 99,26\% pada tahap validasi berulang. Meskipun demikian, analisis mendalam terhadap metrik keseimbangan klasifikasi menunjukkan bahwa MobileNetV2 memiliki keunggulan pada rata-rata \textit{Macro F1-Score} sebesar 99,17\% dibandingkan Swin Transformer yang memperoleh 98,63\%. MobileNetV2 dipilih sebagai model \textit{final} untuk implementasi karena tidak hanya menawarkan akurasi yang tinggi, tetapi juga efisiensi parameter yang lebih baik untuk lingkungan perangkat \textit{mobile}. Pada tahap pelatihan akhir dengan proporsi dataset 72:18:10, model MobileNetV2 mencapai akurasi sempurna 100\% pada data uji internal. Uji generalisasi menggunakan dataset eksternal FSSD-12 menunjukkan bahwa model tetap mampu mempertahankan kinerja yang baik dengan akurasi 79,2\%, meskipun terdapat tantangan kemiripan visual pada kelas \textit{surface scratch}. Model terbaik yang dihasilkan kemudian dikonversi ke format ONNX dan diintegrasikan ke dalam aplikasi prototipe berbasis Flutter. Implementasi ini memungkinkan proses inferensi dilakukan secara lokal (\textit{on-device}) pada perangkat \textit{mobile}, yang secara signifikan mengurangi latensi dan ketergantungan pada konektivitas server. Hasil penelitian ini memberikan referensi bagi industri dalam memilih arsitektur \textit{deep learning} yang optimal untuk sistem inspeksi visual otomatis yang akurat dan efisien.
 
 \vspace{1cm}
-\noindent\textbf{Kata Kunci:} kata1, kata2, kata3, kata4, kata5
+\noindent\textbf{Kata Kunci:} Cacat Permukaan Baja, \textit{Deep Learning}, MobileNetV2, Swin Transformer, Flutter, \textit{Repeated Stratified Validation}.

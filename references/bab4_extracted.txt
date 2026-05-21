@@ -25,7 +25,7 @@ citra diproses dengan ukuran input yang sama, yaitu 224 × 224 piksel, agar tida
 terjadi perbedaan perlakuan antararsitektur.
 Konfigurasi parameter eksperimen yang digunakan pada penelitian ini disajikan
 pada Tabel 4.1.
-35
+36
 Tabel 4. 1 Konfigurasi Parameter Eksperimen
 Komponen Konfigurasi
 Dataset X-SDD
@@ -52,7 +52,7 @@ ini bertujuan untuk memperoleh gambaran awal mengenai performa relatif dari
 masing-masing arsitektur. Namun, karena hasil pada satu kali split berpotensi
 dipengaruhi oleh komposisi data tertentu, penelitian ini tidak berhenti pada
 pengujian awal saja.
-36
+37
 Untuk memperoleh hasil yang lebih kuat, evaluasi lanjutan dilakukan
 menggunakan Repeated Stratified Validation pada beberapa nilai seed, yaitu 42,
 123, 777, 2025, dan 3407. Melalui pendekatan ini, performa model tidak dinilai
@@ -78,7 +78,7 @@ F1-score digunakan untuk menilai kemampuan model dalam mengenali seluruh
 kelas secara lebih adil. Weighted F1-score digunakan sebagai pelengkap karena
 mempertimbangkan distribusi jumlah data pada masing-masing kelas. Hasil
 Komparasi awal dari ketiga model disajikan pada Tabel 4.2
-37
+38
 Tabel 4. 2 Hasil Komparasi Awal Tiga Model
 Macro F-1 Weighted F1-
 Model Accuracy
@@ -109,7 +109,7 @@ memiliki kemampuan klasifikasi yang baik. Namun demikian, nilai accuracy
 berbasis dataset citra, hasil yang sangat tinggi pada satu kali pembagian data belum
 cukup untuk langsung dijadikan dasar penetapan model terbaik. Hal ini disebabkan
 oleh kemungkinan adanya pengaruh karakteristik split data tertentu, sehingga
-38
+39
 evaluasi tambahan tetap diperlukan untuk memastikan bahwa performa model
 benar-benar stabil dan tidak hanya muncul pada satu skenario pengujian.
 Berdasarkan hasil komparasi awal ini, dua model dengan performa paling
@@ -121,10 +121,10 @@ Dengan demikian, tahap komparasi awal pada subbab ini berfungsi sebagai proses
 penyaringan awal sebelum dilakukan evaluasi yang lebih mendalam pada model-
 model kandidat terbaik.
 Gambar 4. 1 Confusion Matrix MobileNet
-39
+40
 Gambar 4. 2 Confusion Matrix MobileViT
 Gambar 4. 3 Confusion Matrix Swin Transformer
-40
+41
 Meskipun hasil komparasi menunjukan performa yang sangat tinggi,
 khususnya pada model MobileNet, interpretasi terhadap hasil tersebut perlu
 dilakukan secara hati hati. Sebagai Langkah verifikasi internal, pemisahan data
@@ -156,7 +156,7 @@ klasifikasi citra, hasil evaluasi sangat mungkin dipengaruhi oleh komposisi data
 pada satu kali split. Dengan melakukan pengujian berulang menggunakan beberapa
 nilai seed, performa model dapat diamati secara lebih komprehensif, baik dari sisi
 rata-rata capaian maupun kestabilannya antarpercobaan.
-41
+42
 Pada penelitian ini, Repeated Stratified Validation dilakukan menggunakan
 lima nilai seed, yaitu 42, 123, 777, 2025, dan 3407. Untuk setiap seed, dataset dibagi
 kembali secara stratified ke dalam data latih, validasi, dan uji dengan proporsi yang
@@ -186,7 +186,7 @@ MobileNetV2 memperoleh dua kali accuracy sebesar 100.0000%, dua kali accuracy
 sebesar 99.2647%, dan satu kali accuracy sebesar 97.7941%. Sementara itu,
 MobileViT menunjukkan variasi hasil yang lebih lebar, yaitu mulai dari 96.3235%
 hingga 100.0000%. Temuan ini menunjukkan bahwa meskipun MobileViT mampu
-42
+43
 mencapai performa sangat tinggi pada kondisi tertentu, kestabilannya terhadap
 perubahan komposisi data masih berada di bawah MobileNetV2. Untuk
 memperjelas perbandingan tersebut, ringkasan statistik hasil Repeated Stratified
@@ -212,7 +212,7 @@ performa, tetapi juga lebih stabil terhadap perubahan pembagian data. Pola yang
 sama juga terlihat pada metrik macro F1-score dan weighted F1-score, di mana
 MobileNetV2 tetap berada di atas MobileViT.
 Gambar 4. 4 Grafik Garis Akurasi Model Kandidat terhadap Variasi Seed
-43
+44
 Pada Gambar 4.4 terlihat bahwa kurva MobileNetV2 cenderung berada di
 atas kurva MobileViT pada sebagian besar seed dan menunjukkan fluktuasi yang
 relatif lebih kecil. MobileNetV2 mempertahankan accuracy di atas 99% pada
@@ -241,7 +241,7 @@ mempertimbangkan rata-rata performa dan kestabilan antarpercobaan. Oleh karena
 itu, repeated stratified validation pada penelitian ini berperan penting dalam
 menghasilkan keputusan pemilihan model yang lebih valid dan dapat
 dipertanggungjawabkan secara ilmiah.
-44
+45
 4.4 ANALISIS HASIL EKSPERIMEN
 Hasil eksperimen pada penelitian ini menunjukkan bahwa performa model
 klasifikasi tidak hanya ditentukan oleh tingkat kompleksitas arsitektur, tetapi juga
@@ -260,7 +260,7 @@ accuracy, macro F1-score, maupun weighted F1-score. Temuan ini memperkuat
 hasil pada Subbab 4.3 bahwa MobileNetV2 tidak hanya unggul pada hasil
 pengujian tertentu, tetapi juga secara umum memberikan performa yang lebih baik
 ketika dievaluasi berulang pada beberapa seed. Perbedaan rata-rata tersebut
-45
+46
 memang tidak terlalu jauh, tetapi cukup konsisten untuk menunjukkan bahwa
 MobileNetV2 lebih andal sebagai model kandidat utama.
 MobileNetV2 menunjukkan performa terbaik secara keseluruhan pada
@@ -291,7 +291,7 @@ dibandingkan MobileNetV2. Pada beberapa seed, MobileViT mampu mencapai
 performa yang sangat tinggi, bahkan menyentuh accuracy 100.0000%. Akan tetapi,
 pada seed lain performanya mengalami penurunan yang lebih jelas. Kondisi ini
 menunjukkan bahwa MobileViT memiliki sensitivitas yang lebih tinggi terhadap
-46
+47
 perubahan komposisi data, sehingga kestabilannya masih berada di bawah
 MobileNetV2.
 Adapun Swin Transformer menunjukkan performa yang lebih rendah
@@ -323,7 +323,7 @@ Flutter. Konsekuensinya, model harus memiliki ukuran yang relatif ringan, waktu
 inferensi yang efisien, dan tetap mampu memberikan performa tinggi pada
 perangkat dengan sumber daya terbatas. Dalam konteks tersebut, MobileNetV2
 memiliki keunggulan yang sangat relevan. Arsitektur ini memang dirancang untuk
-47
+48
 kebutuhan komputasi ringan, sehingga secara praktis lebih sesuai untuk
 implementasi on-device dibandingkan MobileViT maupun Swin Transformer.
 Jika dianalisis secara menyeluruh, hasil penelitian ini menunjukkan bahwa
@@ -354,7 +354,7 @@ tahap selanjutnya dalam penelitian ini adalah merealisasikan model tersebut ke
 dalam sistem yang dikembangkan. Tahap ini menjadi penting karena keberhasilan
 model pada lingkungan eksperimen belum sepenuhnya menunjukkan bahwa model
 tersebut siap digunakan pada aplikasi nyata. Oleh karena itu, penelitian ini
-48
+49
 melanjutkan proses ke tahap implementasi model terpilih pada aplikasi mobile
 berbasis Flutter serta pengujian internal untuk memastikan bahwa model tetap dapat
 bekerja dengan baik setelah dipindahkan dari lingkungan pelatihan ke lingkungan
@@ -384,7 +384,7 @@ permukaan baja melalui antarmuka aplikasi. Citra tersebut kemudian diproses
 melalui tahapan praproses yang disesuaikan dengan proses saat pelatihan model,
 seperti pengubahan ukuran citra, normalisasi nilai piksel, dan penyusunan data
 input sesuai format yang dibutuhkan model. Setelah itu, citra diteruskan ke model
-49
+50
 MobileNetV2 yang telah diintegrasikan pada aplikasi. Model kemudian
 menghasilkan keluaran berupa skor probabilitas untuk setiap kelas, yang
 selanjutnya diproses untuk menentukan label prediksi akhir. Hasil prediksi tersebut
@@ -396,13 +396,13 @@ Setelah citra berhasil dimuat, aplikasi menjalankan tahapan praproses secara
 internal sebelum meneruskan data tersebut ke model untuk inferensi. Dengan
 demikian, aplikasi tidak hanya berfungsi sebagai antarmuka visual, tetapi juga
 sebagai lingkungan eksekusi model klasifikasi.
-50
+51
 Setelah inferensi selesai dilakukan, aplikasi menampilkan hasil klasifikasi
 berupa label kelas prediksi. Apabila diimplementasikan, aplikasi juga dapat
 menampilkan nilai keyakinan prediksi untuk memberikan informasi tambahan
 kepada pengguna mengenai hasil klasifikasi yang dihasilkan model.
 Gambar 4. 7 Tampilan Hasil Klasifikasi pada Aplikasi Flutter
-51
+52
 Melalui tahap integrasi ini, model MobileNetV2 berhasil dijalankan secara
 langsung pada aplikasi Flutter. Hasil ini menunjukkan bahwa model yang diperoleh
 dari proses pelatihan dan evaluasi dapat dipindahkan ke dalam bentuk implementasi
@@ -434,7 +434,7 @@ telah dibahas pada subbab sebelumnya, melainkan berfungsi sebagai pendukung
 untuk melihat bagaimana model bekerja pada data di luar split internal penelitian.
 Sebelum digunakan pada proses pengujian, dilakukan pemilihan kelas dari
 FSSD-12 yang sesuai dengan label pada penelitian ini. Proses ini penting karena
-52
+53
 perbedaan definisi kelas antar-dataset dapat menyebabkan ketidaksesuaian
 interpretasi hasil apabila seluruh data digunakan secara langsung tanpa pemetaan.
 Oleh sebab itu, hanya citra yang memiliki keterkaitan semantik dengan kelas
@@ -473,7 +473,7 @@ sangat kuat
 Memiliki
 5 Surface Scratch Steel_Sc Digunakan
 kesesuaian nama
-53
+54
 Kelas
 Kelas pada Dataset
 No pada Status Keterangan
@@ -506,7 +506,7 @@ tambahan mengenai kemampuan model dalam mengenali cacat permukaan baja
 pada data yang berasal dari sumber yang berbeda dengan dataset utama penelitian.
 Dengan demikian, pengujian tidak hanya terbatas pada data internal hasil
 pembagian dataset, tetapi juga diperluas pada data eksternal yang telah dipetakan
-54
+55
 terlebih dahulu agar tetap sesuai dengan ruang lingkup klasifikasi pada penelitian
 ini.
 Pada penelitian ini, uji eksternal dilakukan menggunakan data dari dataset
@@ -539,7 +539,7 @@ No Kelas Uji
 Sampel Benar Salah Kelas
 1 finishing roll printing 50 49 1 98.0 %
 2 iron sheet ash 50 48 2 96.0 %
-55
+56
 Jumlah Prediksi Prediksi Akurasi
 No Kelas Uji
 Sampel Benar Salah Kelas
@@ -571,7 +571,7 @@ banyak diasosiasikan model sebagai slag inclusion. Selain itu, kemungkinan juga
 terdapat perbedaan distribusi data antara dataset penelitian dan dataset eksternal,
 khususnya pada representasi visual surface scratch. Perbedaan tersebut dapat
 berasal dari variasi tekstur goresan, pencahayaan citra, kondisi permukaan baja,
-56
+57
 maupun karakteristik visual lain yang tidak sepenuhnya terwakili pada data
 pelatihan.
 Secara keseluruhan, model memperoleh akurasi eksternal sebesar 79,2%.
@@ -583,6 +583,6 @@ tetapi masih memerlukan perbaikan lebih lanjut agar mampu mengenali kelas
 surface scratch secara lebih robust. Temuan ini juga menegaskan bahwa evaluasi
 model tidak cukup hanya dilihat dari akurasi total, tetapi perlu mempertimbangkan
 performa pada setiap kelas secara terpisah.
-57
-(Halaman ini sengaja dikosongkan)
 58
+(Halaman ini sengaja dikosongkan)
+59

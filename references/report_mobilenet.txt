@@ -1,0 +1,18 @@
+Model: mobilenet
+Akurasi: 100.0000%
+Macro F1: 1.0000
+Weighted F1: 1.0000
+============================================================
+                                   precision    recall  f1-score   support
+
+          finishing roll printing     1.0000    1.0000    1.0000        21
+                   iron sheet ash     1.0000    1.0000    1.0000        12
+      oxide scale of plate system     1.0000    1.0000    1.0000         6
+oxide scale of temperature system     1.0000    1.0000    1.0000        20
+                         red iron     1.0000    1.0000    1.0000        39
+                   slag inclusion     1.0000    1.0000    1.0000        24
+                  surface scratch     1.0000    1.0000    1.0000        14
+
+                         accuracy                         1.0000       136
+                        macro avg     1.0000    1.0000    1.0000       136
+                     weighted avg     1.0000    1.0000    1.0000       136

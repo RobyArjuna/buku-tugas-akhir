@@ -62,25 +62,32 @@ menghasilkan kandidat model yang kemudian dievaluasi secara kuantitatif. Hasil
 evaluasi tersebut menjadi dasar dalam pemilihan model terbaik, yang selanjutnya
 digunakan pada tahap implementasi aplikasi prototipe.
 
-Diagram pada Gambar~\ref{fig:diagram-alur} menunjukkan bahwa alur kerja penelitian ini terbagi
-menjadi empat tahap utama yang berurutan. Tahap pertama adalah Akuisisi dan
-Pra-pemrosesan Data, yang berfokus pada persiapan dataset Xsteel agar siap
-digunakan untuk eksperimen. Tahap kedua adalah Perancangan Eksperimen dan
-Pelatihan Model, di mana ketiga arsitektur (MobileNet, MobileViT, dan Swin
-Transformer) dikonfigurasi, dilatih, dan dioptimalkan dalam lingkungan yang
-terkontrol. Tahap ketiga adalah Evaluasi Kinerja, merupakan fase analisis
-mendalam di mana hasil dari eksperimen diukur secara kuantitatif untuk memilih
-model terbaik. Pada tahap keempat, model terbaik hasil eksperimen tidak
-ditempatkan pada server inferensi, melainkan dikonversi ke format yang
-kompatibel dengan perangkat \textit{mobile} dan diintegrasikan langsung ke dalam aplikasi
-Flutter. Dengan pendekatan tersebut, sistem prototipe mampu melakukan
-klasifikasi citra secara mandiri pada perangkat pengguna.
+Diagram pada Gambar~\ref{fig:diagram-alur} menunjukkan bahwa alur kerja penelitian ini
+disusun ke dalam empat tahap utama yang saling berurutan. Tahap pertama adalah
+akuisisi dan pra-pemrosesan data, yang berfokus pada persiapan dataset X-SDD
+melalui penyeragaman format citra, normalisasi, augmentasi pada data latih, serta
+pembagian data secara berstratifikasi agar proporsi kelas tetap terjaga. Tahap kedua
+adalah perancangan eksperimen dan pelatihan model, yang mencakup komparasi
+awal tiga arsitektur, yaitu MobileNetV2, MobileViT, dan Swin Transformer, pada
+lima skenario eksperimen, dilanjutkan dengan validasi akhir menggunakan
+\textit{repeated stratified validation}, pemilihan model terbaik, serta pelatihan akhir model
+terpilih menggunakan konfigurasi pembagian data baku 72\% data latih, 18\% data
+validasi, dan 10\% data uji untuk kebutuhan implementasi. Tahap ketiga adalah
+evaluasi kinerja, yaitu proses pengukuran performa model menggunakan metrik
+\textit{accuracy}, \textit{precision}, \textit{recall}, \textit{F1-score}, dan \textit{confusion matrix} untuk menilai
+kemampuan model dalam mengklasifikasikan tujuh kelas cacat permukaan baja.
+Tahap keempat adalah implementasi aplikasi prototipe, di mana model terbaik yang
+telah dilatih sebagai model implementasi dikonversi ke format yang kompatibel
+dengan perangkat \textit{mobile} dan diintegrasikan langsung ke dalam aplikasi Flutter,
+sehingga proses klasifikasi citra dapat dilakukan secara lokal pada perangkat
+pengguna tanpa bergantung pada server eksternal.
 
-Pemisahan ini secara logis membedakan antara fase penelitian dan
-eksperimen (Tahap 1, 2, dan 3) dengan fase rekayasa dan pengembangan produk
-(Tahap 4). Dengan kata lain, hasil dari tiga tahap pertama, yaitu sebuah model
-unggulan yang telah teruji, menjadi input langsung bagi tahap pengembangan
-aplikasi. Setiap tahap akan diuraikan secara mendalam pada sub-bagian berikut.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{images/gambar_3.1.png}
+  \caption{Diagram Alur Penelitian}
+  \label{fig:diagram-alur}
+\end{figure}
 
 \subsection{Akuisisi dan Pra-pemrosesan Data}
 
@@ -145,18 +152,32 @@ untuk implementasi. Pemisahan ini dilakukan agar penelitian tidak hanya
 menghasilkan model dengan performa tinggi pada satu kondisi eksperimen tertentu,
 tetapi juga mampu menunjukkan kestabilan performa pada beberapa pembagian
 data yang berbeda, serta menyediakan satu model akhir yang dilatih secara khusus
-untuk kebutuhan implementasi. Lima skenario komparasi awal yang digunakan
-ditunjukkan pada Tabel~\ref{tab:skenario}.
+untuk kebutuhan implementasi.
+
+Tahap pertama merupakan komparasi awal terhadap ketiga model pada lima
+skenario eksperimen. Tahap ini bertujuan untuk memperoleh gambaran awal
+mengenai sensitivitas performa model terhadap perubahan konfigurasi pelatihan,
+khususnya pada aspek pembagian data, ukuran \textit{batch}, dan jumlah \textit{epoch}. Dengan
+menggunakan beberapa skenario sejak awal, penelitian ini tidak hanya
+membandingkan model pada satu kondisi tunggal, tetapi juga mengamati
+bagaimana kecenderungan performa masing-masing model berubah ketika
+konfigurasi eksperimen dimodifikasi.
+
+Pada tahap ini, setiap model dilatih dan dievaluasi pada lima skenario yang
+sama sehingga perbandingan antar model dapat dilakukan secara adil. Lima
+skenario komparasi awal yang digunakan pada penelitian ini ditunjukkan pada
+Tabel~\ref{tab:skenario}.
 
 \begin{table}[H]
-  \centering
+  \centering\small
   \caption{Skenario Komparasi Awal Tiga Model}
   \label{tab:skenario}
   \begin{tblr}{
-    colspec={c c c c X},
+    width=\linewidth,
+    colspec={c c c c X[1,l]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
   }
     Skenario & Pembagian Data (Train:Val:Test) & Batch Size & Epoch & Tujuan Pengamatan \\
     S01 & 80:10:10 & 16 & 30 & Skenario dasar sebagai acuan awal \\
@@ -167,10 +188,12 @@ ditunjukkan pada Tabel~\ref{tab:skenario}.
   \end{tblr}
 \end{table}
 
-Tahap pertama merupakan komparasi awal terhadap ketiga model pada lima
-skenario eksperimen. Tahap ini bertujuan untuk memperoleh gambaran awal
-mengenai sensitivitas performa model terhadap perubahan konfigurasi pelatihan,
-khususnya pada aspek pembagian data, ukuran \textit{batch}, dan jumlah \textit{epoch}.
+Hasil dari tahap komparasi awal digunakan untuk memperoleh gambaran
+awal mengenai model yang paling menjanjikan. Selain itu, tahap ini juga berfungsi
+untuk mengidentifikasi apakah perubahan \textit{batch size}, jumlah \textit{epoch}, dan proporsi
+pembagian data memberikan pengaruh yang konsisten terhadap hasil klasifikasi.
+Dengan demikian, tahap pertama tidak dimaksudkan sebagai dasar penentuan
+model \textit{final} secara tunggal, melainkan sebagai fondasi awal dalam proses seleksi model.
 
 Tahap kedua merupakan validasi akhir menggunakan \textit{repeated stratified
 validation}. Pada tahap ini, ketiga model kembali diuji untuk memperoleh gambaran
@@ -179,33 +202,46 @@ Untuk meningkatkan keandalan evaluasi, pengulangan tersebut dilakukan
 menggunakan lima nilai \textit{seed} tetap, yaitu 42, 123, 777, 2025, dan 3407.
 Penggunaan beberapa \textit{seed} diperlukan karena performa model \textit{deep learning} tidak
 hanya ditentukan oleh arsitektur dan \textit{hyperparameter}, tetapi juga dipengaruhi oleh
-faktor \textit{randomness} selama proses pelatihan \cite{ref20}.
+faktor \textit{randomness} selama proses pelatihan. Literatur menunjukkan bahwa
+konfigurasi \textit{seed} yang berbeda dapat menghasilkan variasi performa dan variansi
+yang berbeda pula, sehingga evaluasi pada beberapa \textit{seed} diperlukan agar pemilihan
+model tidak bias terhadap satu kondisi acak tertentu. Dengan demikian, penggunaan
+lima \textit{seed} pada penelitian ini ditujukan untuk memperoleh estimasi performa yang
+lebih stabil, adil, dan reproduktif \cite{ref20}.
 
 Tahap ketiga adalah pelatihan akhir model terbaik untuk kebutuhan
 implementasi. Setelah model terbaik ditentukan berdasarkan hasil komparasi awal
 dan validasi akhir, model tersebut dilatih kembali menggunakan konfigurasi
 pembagian data baku sebesar 72\% data latih, 18\% data validasi, dan 10\% data uji.
-Distribusi data per kelas ditunjukkan pada Tabel~\ref{tab:distribusi-data}.
+Tahap ini tidak lagi ditujukan untuk membandingkan arsitektur, melainkan untuk
+menghasilkan satu model akhir yang siap digunakan pada tahap implementasi sistem.
+
+Pemisahan tahap ketiga dari dua tahap sebelumnya penting untuk menjaga
+kejelasan metodologi. Komparasi awal dan validasi akhir berfungsi sebagai dasar
+seleksi model, sedangkan pelatihan akhir berfungsi untuk membangun model
+implementasi dengan konfigurasi data yang tetap dan terdokumentasi. Distribusi
+data per kelas ditunjukkan pada Tabel~\ref{tab:distribusi-data}.
 
 \begin{table}[H]
-  \centering
+  \centering\small
   \caption{Distribusi Data per Kelas pada Pembagian Baku 72:18:10}
   \label{tab:distribusi-data}
   \begin{tblr}{
-    colspec={X c c c c},
+    width=\linewidth,
+    colspec={X[1.5,l] X[0.8,c] X[0.8,c] X[0.8,c] X[0.8,c]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
   }
     Nama Cacat & Total Gambar & Data Latih (72\%) & Data Validasi (18\%) & Data Uji (10\%) \\
-    Slag inclusion         & 238 & 171 & 43 & 24 \\
-    Red iron sheet         & 397 & 286 & 71 & 40 \\
-    Iron sheet ash         & 122 &  88 & 22 & 12 \\
-    Surface scratches      & 134 &  97 & 24 & 13 \\
+    Slag inclusion          & 238 & 171 & 43 & 24 \\
+    Red iron sheet          & 397 & 286 & 71 & 40 \\
+    Iron sheet ash          & 122 &  88 & 22 & 12 \\
+    Surface scratches       & 134 &  97 & 24 & 13 \\
     Oxide scale of plate system & 63 & 46 & 11 &  6 \\
     Finishing roll printing & 203 & 146 & 37 & 20 \\
     Oxide scale of temperature system & 203 & 146 & 37 & 20 \\
-    \textbf{Total}         & \textbf{1360} & \textbf{980} & \textbf{245} & \textbf{135} \\
+    \textbf{Total}          & \textbf{1360} & \textbf{980} & \textbf{245} & \textbf{135} \\
   \end{tblr}
 \end{table}
 
@@ -218,7 +254,18 @@ mampu menjaga proses pembaruan bobot tetap stabil sekaligus mengatasi
 regularisasi bobot secara lebih baik dibandingkan Adam standar. Untuk mengatur
 laju pembelajaran selama pelatihan, digunakan \textit{cosine annealing scheduler},
 sehingga \textit{learning rate} dapat diturunkan secara bertahap seiring bertambahnya
-\textit{epoch}.
+\textit{epoch}. Pendekatan ini dipilih untuk membantu model mencapai konvergensi yang
+lebih stabil dan mengurangi risiko terjebak pada solusi lokal yang kurang baik.
+
+Secara umum, alur pelatihan pada penelitian ini dimulai dari pembacaan
+data citra dan label, pembentukan \textit{data loader} sesuai skenario eksperimen, pelatihan
+model pada data latih, evaluasi pada data validasi di setiap \textit{epoch}, serta
+penyimpanan bobot model terbaik berdasarkan hasil validasi. Model terbaik dari
+masing-masing arsitektur kemudian dibandingkan kembali pada tahap \textit{repeated
+random split} untuk menilai konsistensi performanya. Dengan rancangan ini, proses
+pemilihan model tidak hanya didasarkan pada satu hasil eksperimen tunggal,
+melainkan pada kombinasi antara komparasi awal dan pengujian berulang yang
+lebih representatif.
 
 \subsection{Evaluasi Kinerja}
 
@@ -248,29 +295,41 @@ kelas dengan pendekatan \textit{one-vs-rest}. Untuk memperoleh ukuran yang
 menyeimbangkan \textit{precision} dan \textit{recall}, digunakan \textit{F1-score} yang dihitung menggunakan
 Persamaan~(\ref{eq:f1score}).
 
-Dalam penelitian ini, \textit{macro F1-score} digunakan sebagai salah satu metrik
-utama karena lebih peka dalam menggambarkan performa model pada seluruh kelas
-secara merata, termasuk kelas yang jumlah datanya relatif lebih sedikit. Sementara
-itu, \textit{weighted F1-score} tetap digunakan sebagai pelengkap untuk menunjukkan
-performa model dengan mempertimbangkan distribusi data aktual.
+Karena penelitian ini melibatkan tujuh kelas cacat, maka agregasi performa
+antarkelas menjadi penting. Oleh sebab itu, penelitian ini menggunakan \textit{macro F1-score}
+dan \textit{weighted F1-score}. Dalam penelitian ini, \textit{macro F1-score} digunakan
+sebagai salah satu metrik utama karena lebih peka dalam menggambarkan performa
+model pada seluruh kelas secara merata, termasuk kelas yang jumlah datanya relatif
+lebih sedikit. Sementara itu, \textit{weighted F1-score} tetap digunakan sebagai pelengkap
+untuk menunjukkan performa model dengan mempertimbangkan distribusi data
+aktual. Dengan demikian, evaluasi tidak hanya berorientasi pada kelas mayoritas,
+tetapi juga tetap memperhatikan kemampuan model pada kelas minoritas.
 
 Selain metrik berbasis angka, penelitian ini juga menggunakan \textit{confusion
 matrix} untuk menganalisis pola kesalahan klasifikasi. \textit{Confusion matrix}
 memberikan informasi mengenai jumlah prediksi benar dan salah untuk setiap
 kelas, sehingga dapat digunakan untuk melihat pasangan kelas mana yang paling
-sering tertukar.
+sering tertukar. Analisis ini penting karena pada kasus cacat permukaan baja
+terdapat beberapa kelas yang memiliki kemiripan visual, sehingga kesalahan
+klasifikasi tertentu dapat memberikan petunjuk mengenai keterbatasan model
+dalam membedakan tekstur atau pola cacat yang serupa.
 
 Strategi evaluasi pada penelitian ini juga disusun secara bertahap. Pada
 komparasi awal, nilai \textit{accuracy}, \textit{macro F1-score}, \textit{weighted F1-score}, dan \textit{confusion
 matrix} digunakan untuk membandingkan performa ketiga model pada lima skenario
 eksperimen. Setelah itu, pada tahap \textit{repeated random split} berstratifikasi, ketiga
 model dievaluasi kembali berdasarkan rata-rata dan kestabilan nilai metrik pada
-beberapa pengulangan.
+beberapa pengulangan. Dengan pendekatan ini, model terbaik tidak dipilih hanya
+berdasarkan satu hasil tertinggi, tetapi berdasarkan sintesis dua tahap evaluasi, yaitu
+hasil komparasi awal dan hasil evaluasi berulang.
 
 Berdasarkan rancangan tersebut, model yang dipilih sebagai model akhir
-adalah model yang menunjukkan performa tinggi sekaligus konsisten. Setelah
-model terbaik diperoleh, model tersebut selanjutnya diuji pada \textit{hold-out test set}
-sebesar 10\% yang tidak dilibatkan dalam proses pemilihan parameter.
+adalah model yang menunjukkan performa yang paling tinggi sekaligus konsisten
+pada tahap komparasi awal dan validasi akhir. Setelah model terbaik diperoleh,
+model tersebut dilatih kembali menggunakan konfigurasi pembagian data baku
+sebesar 72\% data latih, 18\% data validasi, dan 10\% data uji. Tahap ini tidak lagi
+ditujukan untuk membandingkan arsitektur model, melainkan untuk menghasilkan
+model akhir yang siap diimplementasikan pada aplikasi prototipe.
 
 \subsection{Implementasi Aplikasi Prototipe}
 
@@ -282,7 +341,8 @@ eksperimental, tetapi dapat diterapkan dalam bentuk sistem yang dapat digunakan
 untuk melakukan klasifikasi citra secara langsung.
 
 Aplikasi prototipe pada penelitian ini dibangun untuk mendemonstrasikan
-alur penggunaan model klasifikasi dalam skenario penggunaan nyata. Secara
+alur penggunaan model klasifikasi dalam skenario penggunaan nyata. Alur kerja
+aplikasi secara keseluruhan ditunjukkan pada Gambar~\ref{fig:alur-aplikasi}. Secara
 umum, pengguna memberikan masukan berupa citra permukaan baja, kemudian
 aplikasi menjalankan proses inferensi menggunakan model yang telah dilatih, dan
 selanjutnya menampilkan hasil klasifikasi sesuai kategori cacat yang terdeteksi.
@@ -294,7 +354,28 @@ Implementasi model ke dalam aplikasi prototipe juga menjadi sarana untuk
 menilai kelayakan penggunaan model pada lingkungan yang lebih praktis. Pada
 tahap ini, fokus pembahasan tidak lagi berada pada perbandingan antar model,
 melainkan pada bagaimana model terpilih dapat digunakan secara fungsional dalam
-aplikasi.
+aplikasi. Oleh karena itu, subbab ini menegaskan bahwa penelitian tidak hanya
+menghasilkan temuan komparatif mengenai performa model, tetapi juga
+menghasilkan prototipe aplikasi yang merepresentasikan penggunaan model dalam
+konteks nyata. Tampilan antarmuka aplikasi prototipe ditunjukkan pada Gambar~\ref{fig:mockup-aplikasi}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/gambar_3.2.jpg}
+  \caption{Diagram Alur Kerja Aplikasi Klasifikasi Cacat Permukaan Baja}
+  \label{fig:alur-aplikasi}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=5.5cm,keepaspectratio]{images/gambar_3.3(1).jpg}\quad
+  \includegraphics[height=5.5cm,keepaspectratio]{images/gambar_3.3(2).jpg}\\
+  \vspace{6pt}
+  \includegraphics[height=5.5cm,keepaspectratio]{images/gambar_3.3(3).jpg}\quad
+  \includegraphics[height=5.5cm,keepaspectratio]{images/gambar_3.3(4).jpg}
+  \caption{Mockup Design Aplikasi Klasifikasi Cacat Permukaan Baja}
+  \label{fig:mockup-aplikasi}
+\end{figure}
 
 \section{PENUTUP BAB}
 

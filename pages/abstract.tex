@@ -1,18 +1,14 @@
 %============================================================
-% HALAMAN ABSTRACT  (halaman iv)
-% Terjemahan abstrak ke dalam Bahasa Inggris, ditulis miring.
-% Isi sama dengan abstrak.tex: 300-500 kata.
+% ABSTRACT PAGE (page iv)
 %============================================================
 \cleardoublepage
 \chapter*{ABSTRACT}
 \addcontentsline{toc}{chapter}{ABSTRACT}
 \thispagestyle{fancy}
 
-\textit{The abstract is written in English as a translation of the Indonesian abstract
-  above. It should be written in italic format and contain the same structure: background
-  (approx.\ 1 sentence), problem statement (1--2 sentences), proposed solution (approx.\
-  5 sentences), and performance evaluation (approx.\ 2 sentences). The abstract should be
-300--500 words.}
+Quality assurance of manufactured product surfaces, specifically on hot-rolled steel strips, plays a vital role in maintaining the structural integrity and economic value of the final product. However, reliance on manual visual inspection by human operators often leads to consistency and speed issues due to visual fatigue and subjective assessment. This study aims to conduct a systematic comparative study of three deep learning architectures with different characteristics: MobileNetV2 as an efficient CNN representation, MobileViT as a hybrid architecture, and Swin Transformer as a pure transformer-based representation. Testing was conducted using the public X-SDD dataset covering seven categories of steel surface defects. The research methodology was strictly designed through image pre-processing, normalization, and performance evaluation using the Repeated Stratified Validation (RSV) technique with five different seed values (42, 123, 777, 2025, and 3407) to measure model stability against randomness.
+
+Experimental results show that MobileNetV2 and Swin Transformer achieved highly competitive performance with an identical mean accuracy of 99.26\% during the repeated validation phase. Nevertheless, in-depth analysis of classification balance metrics reveals that MobileNetV2 has an advantage in the mean Macro F1-Score of 99.17\% compared to Swin Transformer, which obtained 98.63\%. MobileNetV2 was selected as the final model for implementation as it offers not only high accuracy but also better parameter efficiency for mobile device environments. In the final training phase with a dataset proportion of 72:18:10, the MobileNetV2 model reached a perfect 100\% accuracy on internal test data. Generalization testing using the external FSSD-12 dataset demonstrated that the model maintained good performance with an accuracy of 79.2\%, despite visual similarity challenges in the surface scratch class. The resulting best model was subsequently converted to the ONNX format and integrated into a Flutter-based prototype application. This implementation enables the inference process to be performed locally (on-device) on mobile devices, significantly reducing latency and dependence on server connectivity. The results of this study provide a reference for industries in selecting the optimal deep learning architecture for accurate and efficient automated visual inspection systems.
 
 \vspace{1cm}
-\noindent\textbf{Keywords:} keyword1, keyword2, keyword3, keyword4, keyword5
+\noindent\textbf{Keywords:} Steel Surface Defects, Deep Learning, MobileNetV2, Swin Transformer, Flutter, Repeated Stratified Validation.

@@ -38,7 +38,8 @@ HALAMAN PENGESAHAN
 JUDUL KLASIFIKASI CACAT PERMUKAAN
 PRODUK MANUFAKTUR MENGGUNAKAN
 CNN
-Oleh:
+Oleh
+:
 Roby Arjuna Wijaya
 NRP. 3122600058
 Proyek Akhir ini digunakan sebagai salah satu syarat untuk
@@ -156,26 +157,26 @@ BAB 3 DESKRIPSI SISTEM .........................................................
 3.2 DESAIN SISTEM ..................................................................................... 20
 3.2.1 Akuisisi dan Pra-pemrosesan Data..................................................... 22
 3.2.2 Perancangan Eksperimen dan Pelatihan Model ................................. 23
-3.2.3 Evaluasi Kinerja ................................................................................. 28
-3.2.4 Implementasi Aplikasi Prototipe ........................................................ 30
-3.3 PENUTUP BAB ....................................................................................... 33
-BAB 4 EKSPERIMEN DAN ANALISIS ...................................................... 35
-4.1 PARAMETER EKSPERIMEN ................................................................ 35
-4.2 HASIL KOMPARASI AWAL TIGA MODEL ........................................ 37
+3.2.3 Evaluasi Kinerja ................................................................................. 29
+3.2.4 Implementasi Aplikasi Prototipe ........................................................ 31
+3.3 PENUTUP BAB ....................................................................................... 34
+BAB 4 EKSPERIMEN DAN ANALISIS ...................................................... 36
+4.1 PARAMETER EKSPERIMEN ................................................................ 36
+4.2 HASIL KOMPARASI AWAL TIGA MODEL ........................................ 38
 4.3 REPEATED STRATIFIED VALIDATION PADA MODEL KANDIDAT
-41
-4.4 ANALISIS HASIL EKSPERIMEN .......................................................... 45
+42
+4.4 ANALISIS HASIL EKSPERIMEN .......................................................... 46
 4.5 IMPLEMENTASI DAN PENGUJIAN MODEL TERPILIH PADA
-APLIKASI FLUTTER ....................................................................................... 48
-4.5.1 INTEGRASI MODEL TERPILIH PADA APLIKASI FLUTTER ... 49
+APLIKASI FLUTTER ....................................................................................... 49
+4.5.1 INTEGRASI MODEL TERPILIH PADA APLIKASI FLUTTER ... 50
 4.5.2 PENGGUNAAN DATA EKSTERNAL UNTUK PENGUJIAN
-TAMBAHAN .................................................................................................. 52
-4.5.3 PENGUJIAN MODEL TERPILIH .................................................... 54
-BAB 5 PENUTUP ............................................................................................ 59
-5.1 KESIMPULAN ......................................................................................... 59
+TAMBAHAN .................................................................................................. 53
+4.5.3 PENGUJIAN MODEL TERPILIH .................................................... 55
+BAB 5 PENUTUP ............................................................................................ 60
+5.1 KESIMPULAN ......................................................................................... 60
 5.2 BAGIAN YANG BELUM DIKERJAKAN DAN RENCANA
 PENGEMBANGAN ........................................... Error! Bookmark not defined.
-DAFTAR PUSTAKA .......................................................................................... 61
+DAFTAR PUSTAKA .......................................................................................... 62
 vii
 DAFTAR GAMBAR
 Gambar 2. 1 Contoh citra representatif dari tujuh kelas cacat pada dataset Xsteel:
@@ -191,26 +192,26 @@ Gambar 2. 7 Diagram Arsitektur MobileNet .......................................
 Gambar 2. 8 Diagram Arsitektur MobileVit ......................................................... 12
 Gambar 2. 9 Diagram Arsitektur Swin Transformer ............................................. 13
 Gambar 3. 1 Diagram Alur Penelitian ................................................................... 21
-Gambar 3. 2 Diagram Alur Kerja Aplikasi Klasifikasi Cacat Permukaan Baja .... 31
-Gambar 3. 3 Mockup Design Aplikasi .................................................................. 32
-Gambar 4. 1 Confusion Matrix MobileNet ........................................................... 39
-Gambar 4. 2 Confusion Matrix MobileViT ........................................................... 40
-Gambar 4. 3 Confusion Matrix Swin Transformer................................................ 40
-Gambar 4. 4 Grafik Garis Akurasi Model Kandidat terhadap Variasi Seed ......... 43
-Gambar 4. 5 Perbandingan Rata-Rata Performa Model Kandidat ........................ 45
-Gambar 4. 6 Tampilan Halaman Input Citra pada Aplikasi Flutter ...................... 50
-Gambar 4. 7 Tampilan Hasil Klasifikasi pada Aplikasi Flutter ............................ 51
+Gambar 3. 2 Diagram Alur Kerja Aplikasi Klasifikasi Cacat Permukaan Baja .... 32
+Gambar 3. 3 Mockup Design Aplikasi .................................................................. 33
+Gambar 4. 1 Confusion Matrix MobileNet ........................................................... 40
+Gambar 4. 2 Confusion Matrix MobileViT ........................................................... 41
+Gambar 4. 3 Confusion Matrix Swin Transformer................................................ 41
+Gambar 4. 4 Grafik Garis Akurasi Model Kandidat terhadap Variasi Seed ......... 44
+Gambar 4. 5 Perbandingan Rata-Rata Performa Model Kandidat ........................ 46
+Gambar 4. 6 Tampilan Halaman Input Citra pada Aplikasi Flutter ...................... 51
+Gambar 4. 7 Tampilan Hasil Klasifikasi pada Aplikasi Flutter ............................ 52
 viii
 DAFTAR TABEL
 Tabel 2. 1 Deskripsi Singkat pada Dataset X-SDD ................................................ 6
 Tabel 2. 2 Penelitian Terkait ................................................................................. 16
 Tabel 3. 1 Pembagian Data Splitting ..................... Error! Bookmark not defined.
-Tabel 4. 1 Konfigurasi Parameter Eksperimen ..................................................... 36
-Tabel 4. 2 Hasil Komparasi Awal Tiga Model ..................................................... 38
-Tabel 4. 3 Hasil Repeated Stratified Validation pada Model Kandidat ................ 42
-Tabel 4. 4 Ringkasan Statistik Hasil Repeated Stratified Validation.................... 43
-Tabel 4. 5 Pemetaan Kelas Dataset Penelitian dengan Dataset FSSD-12 ............ 53
-Tabel 4. 6 Hasil Pengujian Eksternal Model Terpilih ........................................... 55
+Tabel 4. 1 Konfigurasi Parameter Eksperimen ..................................................... 37
+Tabel 4. 2 Hasil Komparasi Awal Tiga Model ..................................................... 39
+Tabel 4. 3 Hasil Repeated Stratified Validation pada Model Kandidat ................ 43
+Tabel 4. 4 Ringkasan Statistik Hasil Repeated Stratified Validation.................... 44
+Tabel 4. 5 Pemetaan Kelas Dataset Penelitian dengan Dataset FSSD-12 ............ 54
+Tabel 4. 6 Hasil Pengujian Eksternal Model Terpilih ........................................... 56
 ix
 (Halaman ini sengaja dikosongkan)
 x
@@ -533,7 +534,7 @@ persen yang berhasil terdeteksi oleh model.
 • F1-Score: Rata-rata harmonik dari Presisi dan Recall, memberikan
 keseimbangan antara keduanya.
 𝑷𝒓𝒆𝒔𝒊𝒔𝒊 ∗ 𝑹𝒆𝒄𝒂𝒍𝒍
-𝑭𝟏 −𝑺𝒄𝒐𝒓𝒆 = 𝟐 ∗ (2. 4)
+𝑭𝟏 − 𝑺𝒄𝒐𝒓𝒆 = 𝟐 ∗ (2. 4)
 𝑷𝒓𝒆𝒔𝒊𝒔𝒊 + 𝑹𝒆𝒄𝒂𝒍𝒍
 2.3 PENELITIAN TERKAIT
 Tinjauan terhadap beberapa penelitian terkini yang relevan menunjukkan
@@ -739,25 +740,26 @@ evaluasi tersebut menjadi dasar dalam pemilihan model terbaik, yang selanjutnya
 digunakan pada tahap implementasi aplikasi prototipe.
 20
 Gambar 3. 1 Diagram Alur Penelitian
-Diagram pada Gambar menunjukkan bahwa alur kerja penelitian ini terbagi
-menjadi empat tahap utama yang berurutan. Tahap pertama adalah Akuisisi dan
-Pra-pemrosesan Data, yang berfokus pada persiapan dataset Xsteel agar siap
-digunakan untuk eksperimen. Tahap kedua adalah Perancangan Eksperimen dan
-Pelatihan Model, di mana ketiga arsitektur (MobileNet, MobileViT, dan Swin
-Transformer) dikonfigurasi, dilatih, dan dioptimalkan dalam lingkungan yang
-terkontrol. Tahap ketiga adalah Evaluasi Kinerja, merupakan fase analisis
-mendalam di mana hasil dari eksperimen diukur secara kuantitatif untuk memilih
+Diagram pada Gambar 3.1 menunjukkan bahwa alur kerja penelitian ini
+disusun ke dalam empat tahap utama yang saling berurutan. Tahap pertama adalah
+akuisisi dan pra-pemrosesan data, yang berfokus pada persiapan dataset X-SDD
+melalui penyeragaman format citra, normalisasi, augmentasi pada data latih, serta
+pembagian data secara berstratifikasi agar proporsi kelas tetap terjaga. Tahap kedua
 21
-model terbaik. Pada tahap keempat, model terbaik hasil eksperimen tidak
-ditempatkan pada server inferensi, melainkan dikonversi ke format yang
-kompatibel dengan perangkat mobile dan diintegrasikan langsung ke dalam aplikasi
-Flutter. Dengan pendekatan tersebut, sistem prototipe mampu melakukan
-klasifikasi citra secara mandiri pada perangkat pengguna. Commented [RA1]: Belum selesai
-Pemisahan ini secara logis membedakan antara fase penelitian dan
-eksperimen (Tahap 1, 2, dan 3) dengan fase rekayasa dan pengembangan produk
-(Tahap 4). Dengan kata lain, hasil dari tiga tahap pertama, yaitu sebuah model
-unggulan yang telah teruji, menjadi input langsung bagi tahap pengembangan
-aplikasi. Setiap tahap akan diuraikan secara mendalam pada sub-bagian berikut.
+adalah perancangan eksperimen dan pelatihan model, yang mencakup komparasi
+awal tiga arsitektur, yaitu MobileNetV2, MobileViT, dan Swin Transformer, pada
+lima skenario eksperimen, dilanjutkan dengan validasi akhir menggunakan
+repeated stratified validation, pemilihan model terbaik, serta pelatihan akhir model
+terpilih menggunakan konfigurasi pembagian data baku 72% data latih, 18% data
+validasi, dan 10% data uji untuk kebutuhan implementasi. Tahap ketiga adalah
+evaluasi kinerja, yaitu proses pengukuran performa model menggunakan metrik
+accuracy, precision, recall, F1-score, dan confusion matrix untuk menilai
+kemampuan model dalam mengklasifikasikan tujuh kelas cacat permukaan baja.
+Tahap keempat adalah implementasi aplikasi prototipe, di mana model terbaik yang
+telah dilatih sebagai model implementasi dikonversi ke format yang kompatibel
+dengan perangkat mobile dan diintegrasikan langsung ke dalam aplikasi Flutter,
+sehingga proses klasifikasi citra dapat dilakukan secara lokal pada perangkat
+pengguna tanpa bergantung pada server eksternal.
 3.2.1 Akuisisi dan Pra-pemrosesan Data
 Data yang digunakan pada penelitian ini berasal dari dataset X-SDD yang
 berisi citra cacat permukaan baja dengan beberapa kategori cacat yang berbeda.
@@ -775,11 +777,11 @@ data validasi, atau data uji. Hal ini dapat menyebabkan model cenderung belajar
 lebih baik pada kelas mayoritas, tetapi lemah dalam mengenali kelas minor. Oleh
 karena itu, pada penelitian ini digunakan pendekatan stratified split agar proporsi
 masing-masing kelas tetap terjaga pada setiap himpunan data.
+22
 Sebelum digunakan pada proses pelatihan, seluruh citra terlebih dahulu
 melalui tahap pra-pemrosesan. Tahap ini mencakup penyeragaman ukuran citra
 agar sesuai dengan masukan model, normalisasi nilai piksel untuk menjaga
 kestabilan proses pembelajaran, serta augmentasi data pada data latih untuk
-22
 meningkatkan keragaman sampel pelatihan. Augmentasi diterapkan hanya pada
 data latih agar model memperoleh paparan variasi visual yang lebih luas tanpa
 mengubah karakteristik data validasi dan data uji sebagai data evaluasi.
@@ -807,12 +809,12 @@ Selain itu, seluruh model juga diinisialisasi menggunakan bobot pralatih dari
 ImageNet-1K [19] untuk mempercepat proses konvergensi dan memanfaatkan
 representasi visual umum yang telah dipelajari sebelumnya. Dengan demikian,
 perbedaan hasil yang diperoleh lebih merefleksikan karakteristik arsitektur model
+23
 dan rancangan eksperimen, bukan perbedaan sumber data atau perlakuan awal
 terhadap citra.
 Secara umum, rangkaian eksperimen pada penelitian ini disusun ke dalam
 tiga tahap, yaitu komparasi awal, validasi akhir, dan pelatihan akhir model terpilih
 untuk implementasi. Pemisahan ini dilakukan agar penelitian tidak hanya
-23
 menghasilkan model dengan performa tinggi pada satu kondisi eksperimen tertentu,
 tetapi juga mampu menunjukkan kestabilan performa pada beberapa pembagian
 data yang berbeda, serta menyediakan satu model akhir yang dilatih secara khusus
@@ -839,12 +841,12 @@ baku 72:18:10 sistem
 Tahap pertama merupakan komparasi awal terhadap ketiga model pada lima
 skenario eksperimen. Tahap ini bertujuan untuk memperoleh gambaran awal
 mengenai sensitivitas performa model terhadap perubahan konfigurasi pelatihan,
+24
 khususnya pada aspek pembagian data, ukuran batch, dan jumlah epoch. Dengan
 menggunakan beberapa skenario sejak awal, penelitian ini tidak hanya
 membandingkan model pada satu kondisi tunggal, tetapi juga mengamati
 bagaimana kecenderungan performa masing-masing model berubah ketika
 konfigurasi eksperimen dimodifikasi.
-24
 Pada tahap ini, setiap model dilatih dan dievaluasi pada lima skenario yang
 sama sehingga perbandingan antar model dapat dilakukan secara adil. Keberadaan
 data uji pada setiap skenario berfungsi sebagai dasar evaluasi awal yang seragam
@@ -870,13 +872,13 @@ awal mengenai model yang paling menjanjikan. Selain itu, tahap ini juga berfungs
 untuk mengidentifikasi apakah perubahan batch size, jumlah epoch, dan proporsi
 pembagian data memberikan pengaruh yang konsisten terhadap hasil klasifikasi.
 Dengan demikian, tahap pertama tidak dimaksudkan sebagai dasar penentuan
+25
 model final secara tunggal, melainkan sebagai fondasi awal dalam proses seleksi
 model.
 Tahap kedua merupakan validasi akhir menggunakan repeated stratified
 validation. Pada tahap ini, ketiga model kembali diuji untuk memperoleh gambaran
 performa yang lebih stabil dan tidak bergantung pada satu pembagian data saja.
 Berbeda dengan tahap komparasi awal yang menggunakan skenario pembagian
-25
 data tertentu sebagai dasar perbandingan yang adil antar model, pada tahap validasi
 akhir seluruh dataset dibagi ulang secara acak dan berstratifikasi pada beberapa
 pengulangan menjadi data latih, validasi, dan uji sesuai proporsi yang telah
@@ -904,6 +906,7 @@ implementasi dengan konfigurasi data yang tetap dan terdokumentasi. Dengan cara
 ini, proses pemilihan model tetap bersifat objektif, sementara model yang
 diimplementasikan tetap dibangun menggunakan pembagian data yang konsisten.
 26
+27
 Total Data Latih Data Validasi Data Uji
 Nama Cacat
 Gambar (72%) (18%) (10%)
@@ -934,7 +937,7 @@ data citra dan label, pembentukan data loader sesuai skenario eksperimen, pelati
 model pada data latih, evaluasi pada data validasi di setiap epoch, serta
 penyimpanan bobot model terbaik berdasarkan hasil validasi. Model terbaik dari
 masing-masing arsitektur kemudian dibandingkan kembali pada tahap repeated
-27
+28
 random split untuk menilai konsistensi performanya. Dengan rancangan ini, proses
 pemilihan model tidak hanya didasarkan pada satu hasil eksperimen tunggal,
 melainkan pada kombinasi antara komparasi awal dan pengujian berulang yang
@@ -967,7 +970,7 @@ Karena penelitian ini melibatkan tujuh kelas cacat, maka agregasi performa
 antarkelas menjadi penting. Oleh sebab itu, penelitian ini menggunakan macro F1-
 score dan weighted F1-score. Dalam penelitian ini, macro F1-score digunakan
 sebagai salah satu metrik utama karena lebih peka dalam menggambarkan performa
-28
+29
 model pada seluruh kelas secara merata, termasuk kelas yang jumlah datanya relatif
 lebih sedikit. Sementara itu, weighted F1-score tetap digunakan sebagai pelengkap
 untuk menunjukkan performa model dengan mempertimbangkan distribusi data
@@ -990,13 +993,17 @@ beberapa pengulangan. Dengan pendekatan ini, model terbaik tidak dipilih hanya
 berdasarkan satu hasil tertinggi, tetapi berdasarkan sintesis dua tahap evaluasi, yaitu
 hasil komparasi awal dan hasil evaluasi berulang.
 Berdasarkan rancangan tersebut, model yang dipilih sebagai model akhir
-adalah model yang menunjukkan performa tinggi sekaligus konsisten. Setelah
-model terbaik diperoleh, model tersebut selanjutnya diuji pada hold-out test set
-sebesar 10% yang tidak dilibatkan dalam proses pemilihan parameter. Tahap ini
-dilakukan agar performa akhir model dapat merepresentasikan kemampuan
-generalisasi model terhadap data yang benar-benar tidak terlihat selama proses
-pelatihan dan validasi.
-29
+adalah model yang menunjukkan performa yang paling tinggi sekaligus konsisten
+pada tahap komparasi awal dan validasi akhir. Setelah model terbaik diperoleh,
+model tersebut dilatih kembali menggunakan konfigurasi pembagian data baku
+sebesar 72% data latih, 18% data validasi, dan 10% data uji. Tahap ini tidak lagi
+ditujukan untuk membandingkan arsitektur model, melainkan untuk menghasilkan
+model akhir yang siap diimplementasikan pada aplikasi prototipe. Pada konfigurasi
+ini, data latih digunakan untuk proses pembelajaran model, data validasi digunakan
+untuk memantau performa selama pelatihan dan memilih bobot terbaik, sedangkan
+data uji digunakan untuk mengevaluasi performa akhir model implementasi pada
+data yang tidak digunakan dalam proses pelatihan.
+30
 3.2.4 Implementasi Aplikasi Prototipe
 Setelah model terbaik diperoleh melalui rangkaian komparasi awal dan
 validasi akhir, model tersebut kemudian diintegrasikan ke dalam aplikasi prototipe
@@ -1024,12 +1031,12 @@ konteks nyata.
 Setelah model terbaik diperoleh dari tahap evaluasi, model tersebut
 diintegrasikan ke dalam aplikasi prototipe. Alur kerja aplikasi secara rinci
 ditunjukkan pada Gambar 3.2.
-30
-Gambar 3. 2 Diagram Alur Kerja Aplikasi Klasifikasi Cacat Permukaan Baja
 31
+Gambar 3. 2 Diagram Alur Kerja Aplikasi Klasifikasi Cacat Permukaan Baja
+32
 2. Mockup Aplikasi
 Gambar 3. 3 Mockup Design Aplikasi
-32
+33
 3.3 PENUTUP BAB
 Bab ini telah menjelaskan rancangan metodologi penelitian yang digunakan
 untuk menyelesaikan permasalahan klasifikasi cacat permukaan baja. Pembahasan
@@ -1048,9 +1055,9 @@ beberapa pengulangan, sebelum akhirnya dilatih kembali sebagai model
 implementasi. Bab selanjutnya akan membahas hasil dari setiap tahap tersebut,
 mulai dari parameter eksperimen, hasil komparasi awal, hasil validasi akhir, hingga
 implementasi model pada aplikasi prototipe.
-33
-(Halaman ini sengaja dikosongkan)
 34
+(Halaman ini sengaja dikosongkan)
+35
 BAB 4
 EKSPERIMEN DAN ANALISIS
 Bab ini membahas pelaksanaan eksperimen, hasil pengujian, serta analisis
@@ -1078,7 +1085,7 @@ citra diproses dengan ukuran input yang sama, yaitu 224 × 224 piksel, agar tida
 terjadi perbedaan perlakuan antararsitektur.
 Konfigurasi parameter eksperimen yang digunakan pada penelitian ini disajikan
 pada Tabel 4.1.
-35
+36
 Tabel 4. 1 Konfigurasi Parameter Eksperimen
 Komponen Konfigurasi
 Dataset X-SDD
@@ -1105,7 +1112,7 @@ ini bertujuan untuk memperoleh gambaran awal mengenai performa relatif dari
 masing-masing arsitektur. Namun, karena hasil pada satu kali split berpotensi
 dipengaruhi oleh komposisi data tertentu, penelitian ini tidak berhenti pada
 pengujian awal saja.
-36
+37
 Untuk memperoleh hasil yang lebih kuat, evaluasi lanjutan dilakukan
 menggunakan Repeated Stratified Validation pada beberapa nilai seed, yaitu 42,
 123, 777, 2025, dan 3407. Melalui pendekatan ini, performa model tidak dinilai
@@ -1131,7 +1138,7 @@ F1-score digunakan untuk menilai kemampuan model dalam mengenali seluruh
 kelas secara lebih adil. Weighted F1-score digunakan sebagai pelengkap karena
 mempertimbangkan distribusi jumlah data pada masing-masing kelas. Hasil
 Komparasi awal dari ketiga model disajikan pada Tabel 4.2
-37
+38
 Tabel 4. 2 Hasil Komparasi Awal Tiga Model
 Macro F-1 Weighted F1-
 Model Accuracy
@@ -1162,7 +1169,7 @@ memiliki kemampuan klasifikasi yang baik. Namun demikian, nilai accuracy
 berbasis dataset citra, hasil yang sangat tinggi pada satu kali pembagian data belum
 cukup untuk langsung dijadikan dasar penetapan model terbaik. Hal ini disebabkan
 oleh kemungkinan adanya pengaruh karakteristik split data tertentu, sehingga
-38
+39
 evaluasi tambahan tetap diperlukan untuk memastikan bahwa performa model
 benar-benar stabil dan tidak hanya muncul pada satu skenario pengujian.
 Berdasarkan hasil komparasi awal ini, dua model dengan performa paling
@@ -1174,10 +1181,10 @@ Dengan demikian, tahap komparasi awal pada subbab ini berfungsi sebagai proses
 penyaringan awal sebelum dilakukan evaluasi yang lebih mendalam pada model-
 model kandidat terbaik.
 Gambar 4. 1 Confusion Matrix MobileNet
-39
+40
 Gambar 4. 2 Confusion Matrix MobileViT
 Gambar 4. 3 Confusion Matrix Swin Transformer
-40
+41
 Meskipun hasil komparasi menunjukan performa yang sangat tinggi,
 khususnya pada model MobileNet, interpretasi terhadap hasil tersebut perlu
 dilakukan secara hati hati. Sebagai Langkah verifikasi internal, pemisahan data
@@ -1209,7 +1216,7 @@ klasifikasi citra, hasil evaluasi sangat mungkin dipengaruhi oleh komposisi data
 pada satu kali split. Dengan melakukan pengujian berulang menggunakan beberapa
 nilai seed, performa model dapat diamati secara lebih komprehensif, baik dari sisi
 rata-rata capaian maupun kestabilannya antarpercobaan.
-41
+42
 Pada penelitian ini, Repeated Stratified Validation dilakukan menggunakan
 lima nilai seed, yaitu 42, 123, 777, 2025, dan 3407. Untuk setiap seed, dataset dibagi
 kembali secara stratified ke dalam data latih, validasi, dan uji dengan proporsi yang
@@ -1239,7 +1246,7 @@ MobileNetV2 memperoleh dua kali accuracy sebesar 100.0000%, dua kali accuracy
 sebesar 99.2647%, dan satu kali accuracy sebesar 97.7941%. Sementara itu,
 MobileViT menunjukkan variasi hasil yang lebih lebar, yaitu mulai dari 96.3235%
 hingga 100.0000%. Temuan ini menunjukkan bahwa meskipun MobileViT mampu
-42
+43
 mencapai performa sangat tinggi pada kondisi tertentu, kestabilannya terhadap
 perubahan komposisi data masih berada di bawah MobileNetV2. Untuk
 memperjelas perbandingan tersebut, ringkasan statistik hasil Repeated Stratified
@@ -1265,7 +1272,7 @@ performa, tetapi juga lebih stabil terhadap perubahan pembagian data. Pola yang
 sama juga terlihat pada metrik macro F1-score dan weighted F1-score, di mana
 MobileNetV2 tetap berada di atas MobileViT.
 Gambar 4. 4 Grafik Garis Akurasi Model Kandidat terhadap Variasi Seed
-43
+44
 Pada Gambar 4.4 terlihat bahwa kurva MobileNetV2 cenderung berada di
 atas kurva MobileViT pada sebagian besar seed dan menunjukkan fluktuasi yang
 relatif lebih kecil. MobileNetV2 mempertahankan accuracy di atas 99% pada
@@ -1294,7 +1301,7 @@ mempertimbangkan rata-rata performa dan kestabilan antarpercobaan. Oleh karena
 itu, repeated stratified validation pada penelitian ini berperan penting dalam
 menghasilkan keputusan pemilihan model yang lebih valid dan dapat
 dipertanggungjawabkan secara ilmiah.
-44
+45
 4.4 ANALISIS HASIL EKSPERIMEN
 Hasil eksperimen pada penelitian ini menunjukkan bahwa performa model
 klasifikasi tidak hanya ditentukan oleh tingkat kompleksitas arsitektur, tetapi juga
@@ -1313,7 +1320,7 @@ accuracy, macro F1-score, maupun weighted F1-score. Temuan ini memperkuat
 hasil pada Subbab 4.3 bahwa MobileNetV2 tidak hanya unggul pada hasil
 pengujian tertentu, tetapi juga secara umum memberikan performa yang lebih baik
 ketika dievaluasi berulang pada beberapa seed. Perbedaan rata-rata tersebut
-45
+46
 memang tidak terlalu jauh, tetapi cukup konsisten untuk menunjukkan bahwa
 MobileNetV2 lebih andal sebagai model kandidat utama.
 MobileNetV2 menunjukkan performa terbaik secara keseluruhan pada
@@ -1344,7 +1351,7 @@ dibandingkan MobileNetV2. Pada beberapa seed, MobileViT mampu mencapai
 performa yang sangat tinggi, bahkan menyentuh accuracy 100.0000%. Akan tetapi,
 pada seed lain performanya mengalami penurunan yang lebih jelas. Kondisi ini
 menunjukkan bahwa MobileViT memiliki sensitivitas yang lebih tinggi terhadap
-46
+47
 perubahan komposisi data, sehingga kestabilannya masih berada di bawah
 MobileNetV2.
 Adapun Swin Transformer menunjukkan performa yang lebih rendah
@@ -1376,7 +1383,7 @@ Flutter. Konsekuensinya, model harus memiliki ukuran yang relatif ringan, waktu
 inferensi yang efisien, dan tetap mampu memberikan performa tinggi pada
 perangkat dengan sumber daya terbatas. Dalam konteks tersebut, MobileNetV2
 memiliki keunggulan yang sangat relevan. Arsitektur ini memang dirancang untuk
-47
+48
 kebutuhan komputasi ringan, sehingga secara praktis lebih sesuai untuk
 implementasi on-device dibandingkan MobileViT maupun Swin Transformer.
 Jika dianalisis secara menyeluruh, hasil penelitian ini menunjukkan bahwa
@@ -1407,7 +1414,7 @@ tahap selanjutnya dalam penelitian ini adalah merealisasikan model tersebut ke
 dalam sistem yang dikembangkan. Tahap ini menjadi penting karena keberhasilan
 model pada lingkungan eksperimen belum sepenuhnya menunjukkan bahwa model
 tersebut siap digunakan pada aplikasi nyata. Oleh karena itu, penelitian ini
-48
+49
 melanjutkan proses ke tahap implementasi model terpilih pada aplikasi mobile
 berbasis Flutter serta pengujian internal untuk memastikan bahwa model tetap dapat
 bekerja dengan baik setelah dipindahkan dari lingkungan pelatihan ke lingkungan
@@ -1437,7 +1444,7 @@ permukaan baja melalui antarmuka aplikasi. Citra tersebut kemudian diproses
 melalui tahapan praproses yang disesuaikan dengan proses saat pelatihan model,
 seperti pengubahan ukuran citra, normalisasi nilai piksel, dan penyusunan data
 input sesuai format yang dibutuhkan model. Setelah itu, citra diteruskan ke model
-49
+50
 MobileNetV2 yang telah diintegrasikan pada aplikasi. Model kemudian
 menghasilkan keluaran berupa skor probabilitas untuk setiap kelas, yang
 selanjutnya diproses untuk menentukan label prediksi akhir. Hasil prediksi tersebut
@@ -1449,13 +1456,13 @@ Setelah citra berhasil dimuat, aplikasi menjalankan tahapan praproses secara
 internal sebelum meneruskan data tersebut ke model untuk inferensi. Dengan
 demikian, aplikasi tidak hanya berfungsi sebagai antarmuka visual, tetapi juga
 sebagai lingkungan eksekusi model klasifikasi.
-50
+51
 Setelah inferensi selesai dilakukan, aplikasi menampilkan hasil klasifikasi
 berupa label kelas prediksi. Apabila diimplementasikan, aplikasi juga dapat
 menampilkan nilai keyakinan prediksi untuk memberikan informasi tambahan
 kepada pengguna mengenai hasil klasifikasi yang dihasilkan model.
 Gambar 4. 7 Tampilan Hasil Klasifikasi pada Aplikasi Flutter
-51
+52
 Melalui tahap integrasi ini, model MobileNetV2 berhasil dijalankan secara
 langsung pada aplikasi Flutter. Hasil ini menunjukkan bahwa model yang diperoleh
 dari proses pelatihan dan evaluasi dapat dipindahkan ke dalam bentuk implementasi
@@ -1487,7 +1494,7 @@ telah dibahas pada subbab sebelumnya, melainkan berfungsi sebagai pendukung
 untuk melihat bagaimana model bekerja pada data di luar split internal penelitian.
 Sebelum digunakan pada proses pengujian, dilakukan pemilihan kelas dari
 FSSD-12 yang sesuai dengan label pada penelitian ini. Proses ini penting karena
-52
+53
 perbedaan definisi kelas antar-dataset dapat menyebabkan ketidaksesuaian
 interpretasi hasil apabila seluruh data digunakan secara langsung tanpa pemetaan.
 Oleh sebab itu, hanya citra yang memiliki keterkaitan semantik dengan kelas
@@ -1526,7 +1533,7 @@ sangat kuat
 Memiliki
 5 Surface Scratch Steel_Sc Digunakan
 kesesuaian nama
-53
+54
 Kelas
 Kelas pada Dataset
 No pada Status Keterangan
@@ -1559,7 +1566,7 @@ tambahan mengenai kemampuan model dalam mengenali cacat permukaan baja
 pada data yang berasal dari sumber yang berbeda dengan dataset utama penelitian.
 Dengan demikian, pengujian tidak hanya terbatas pada data internal hasil
 pembagian dataset, tetapi juga diperluas pada data eksternal yang telah dipetakan
-54
+55
 terlebih dahulu agar tetap sesuai dengan ruang lingkup klasifikasi pada penelitian
 ini.
 Pada penelitian ini, uji eksternal dilakukan menggunakan data dari dataset
@@ -1592,7 +1599,7 @@ No Kelas Uji
 Sampel Benar Salah Kelas
 1 finishing roll printing 50 49 1 98.0 %
 2 iron sheet ash 50 48 2 96.0 %
-55
+56
 Jumlah Prediksi Prediksi Akurasi
 No Kelas Uji
 Sampel Benar Salah Kelas
@@ -1624,7 +1631,7 @@ banyak diasosiasikan model sebagai slag inclusion. Selain itu, kemungkinan juga
 terdapat perbedaan distribusi data antara dataset penelitian dan dataset eksternal,
 khususnya pada representasi visual surface scratch. Perbedaan tersebut dapat
 berasal dari variasi tekstur goresan, pencahayaan citra, kondisi permukaan baja,
-56
+57
 maupun karakteristik visual lain yang tidak sepenuhnya terwakili pada data
 pelatihan.
 Secara keseluruhan, model memperoleh akurasi eksternal sebesar 79,2%.
@@ -1636,9 +1643,9 @@ tetapi masih memerlukan perbaikan lebih lanjut agar mampu mengenali kelas
 surface scratch secara lebih robust. Temuan ini juga menegaskan bahwa evaluasi
 model tidak cukup hanya dilihat dari akurasi total, tetapi perlu mempertimbangkan
 performa pada setiap kelas secara terpisah.
-57
-(Halaman ini sengaja dikosongkan)
 58
+(Halaman ini sengaja dikosongkan)
+59
 BAB 5
 PENUTUP
 5.1 KESIMPULAN
@@ -1667,7 +1674,7 @@ pelatihan dapat diimplementasikan secara nyata dalam sistem aplikasi mobile tanp
 bergantung pada proses inferensi melalui server eksternal. Dengan demikian, tujuan
 penelitian untuk membangun prototipe klasifikasi cacat permukaan baja yang dapat
 digunakan pada perangkat bergerak telah tercapai.
-59
+60
 Selain itu, hasil pengujian eksternal menunjukkan bahwa model terpilih
 memiliki kemampuan generalisasi yang cukup baik pada beberapa kelas cacat
 ketika diuji menggunakan data dari sumber yang berbeda. Namun demikian,
@@ -1690,7 +1697,7 @@ kualitas pelabelan, serta penerapan strategi augmentasi yang lebih spesifik terh
 karakteristik visual kelas tersebut. Dengan langkah tersebut, diharapkan model pada
 penelitian selanjutnya dapat memiliki performa yang lebih merata dan lebih robust
 pada seluruh kelas cacat yang menjadi ruang lingkup penelitian.
-60
+61
 DAFTAR PUSTAKA
 [1] S. Mittal, M. A. Khan, D. Romero, and T. Wuest, "Smart manufacturing:
 Characteristics, technologies and enabling factors," Proc. Inst. Mech. Eng., Part B:
@@ -1720,7 +1727,7 @@ Proc. 21st Int. Conf. Electr. Eng./Electron., Comput., Telecommun. Inf. Technol.
 [10] Y. Dharaskar, A. Parikh, K. Aloni, and V. Rajput, "Enhanced Cognitive
 Quality Inspection in Manufacturing through Siamese Few-Shot Learning," in
 Proc. 2024 IEEE Pune Section Int. Conf. (PuneCon), 2024.
-61
+62
 [11] W. Wang, G. Wen, and Z. Zheng, "Design of Deep Learning Mixed Language
 Short Text Sentiment Classification System Based on CNN Algorithm," in Proc.
 2022 IEEE 2nd Int. Conf. Mobile Networks Wireless Commun. (ICMNWC), 2022.
@@ -1749,7 +1756,7 @@ Performance in the PyTorch Framework," Cluster Comput., vol. 26, pp. 2835–
 of deep learning for concrete crack detection with varying dataset sizes and training
 epochs: real-world implications for infrastructure monitoring," Asian J. Civ. Eng.,
 vol. 26, pp. 3063–3081, 2025, doi: 10.1007/s42107-025-01361-4.
-62
+63
 [19] K. Song and Y. Yan, "X-SDD: A New Benchmark for Steel Surface Defect
 Detection," GitHub, 2023. [Online]. Available:
 https://github.com/Fighter20092392/X-SDD-A-New-benchmark. [Accessed: 24
@@ -1759,4 +1766,4 @@ Impact of Randomness on Reproducibility in Computer Vision: A Study on
 Applications in Civil Engineering and Medicine,” in 2024 IEEE 6th International
 Conference on Cognitive Machine Intelligence (CogMI), 2024, doi:
 10.1109/CogMI62246.2024.00042.
-63
+64

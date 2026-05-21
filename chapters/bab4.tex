@@ -6,172 +6,207 @@
 Bab ini membahas pelaksanaan eksperimen, hasil pengujian, serta analisis
 terhadap performa model dalam tugas klasifikasi cacat permukaan baja.
 Eksperimen dilakukan untuk membandingkan tiga arsitektur \textit{deep learning}, yaitu
-MobileNet, MobileViT, dan Swin Transformer, dengan menggunakan dataset X-SDD
-yang telah melalui tahap pra-pemrosesan dan pembagian data secara
-terstruktur. Selain membahas hasil komparasi awal antarmodel, bab ini juga
-memaparkan audit terhadap potensi kebocoran data, validasi berulang pada model
-kandidat, serta proses penetapan model terbaik untuk diimplementasikan pada
-aplikasi prototipe berbasis Flutter.
+MobileNetV2, MobileViT, dan Swin Transformer, dengan menggunakan dataset X-SDD
+yang telah melalui tahap pra-pemrosesan dan pembagian data secara terstruktur.
+Selain membahas hasil komparasi awal antarmodel, bab ini juga memaparkan analisis
+performa pada berbagai skenario pembagian data (\textit{split scenario}), audit
+terhadap potensi kebocoran data, validasi berulang pada model kandidat, serta
+proses penetapan model terbaik untuk diimplementasikan pada aplikasi prototipe
+berbasis Flutter.
 
 \section{PARAMETER EKSPERIMEN}
 
-Eksperimen pada penelitian ini dirancang untuk membandingkan performa
-tiga arsitektur \textit{deep learning}, yaitu MobileNetV2, MobileViT, dan Swin
-Transformer, pada tugas klasifikasi cacat permukaan baja. Agar perbandingan yang
-dilakukan bersifat adil, seluruh model diuji menggunakan alur pra-pemrosesan,
-konfigurasi pelatihan, dan metrik evaluasi yang seragam. Dengan demikian,
-perbedaan hasil yang diperoleh dapat lebih merefleksikan kemampuan masing-masing
-arsitektur dalam mempelajari karakteristik visual cacat permukaan.
-
-Seluruh model pada penelitian ini dibangun menggunakan pendekatan
-\textit{transfer learning} dengan bobot awal dari ImageNet. Lapisan klasifikasi akhir pada
-masing-masing model kemudian disesuaikan agar menghasilkan keluaran sebanyak
-tujuh kelas sesuai dengan kategori cacat yang digunakan dalam penelitian. Data
-citra diproses dengan ukuran \textit{input} yang sama, yaitu 224 $\times$ 224 piksel, agar tidak
-terjadi perbedaan perlakuan antararsitektur.
-
-Konfigurasi parameter eksperimen yang digunakan pada penelitian ini disajikan
-pada Tabel~\ref{tab:param-eksperimen}.
+Eksperimen pada penelitian ini dilakukan menggunakan platform komputasi awan Google Colaboratory untuk menjamin ketersediaan sumber daya GPU yang memadai dalam proses pelatihan model \textit{deep learning}. Penggunaan platform ini juga memastikan bahwa eksperimen dapat direplikasi pada lingkungan yang seragam. Spesifikasi lingkungan eksperimen serta konfigurasi parameter pelatihan yang digunakan disajikan pada Tabel~\ref{tab:lingkungan-eksperimen} dan Tabel~\ref{tab:param-eksperimen}.
 
 \begin{table}[H]
-  \centering
+  \centering\small
+  \caption{Spesifikasi Lingkungan Eksperimen (Google Colab)}
+  \label{tab:lingkungan-eksperimen}
+  \begin{tblr}{
+    width=\linewidth,
+    colspec={X[1,l] X[2,l]},
+    hlines,
+    vlines,
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
+  }
+    Komponen & Spesifikasi \\
+    Platform & Google Colaboratory \\
+    Sistem Operasi & Linux Ubuntu 22.04 LTS \\
+    GPU & NVIDIA Tesla T4 (16 GB GDDR6) \\
+    Memori (RAM) & 12.7 GB \\
+    Bahasa Pemrograman & Python 3.10 \\
+    Framework Utama & PyTorch 2.1.0 / Torchvision 0.16.0 \\
+    Library Pendukung & NumPy, Pandas, Scikit-Learn, Matplotlib \\
+  \end{tblr}
+\end{table}
+
+Seluruh model pada penelitian ini dibangun menggunakan pendekatan \textit{transfer learning} dengan bobot awal dari ImageNet. Lapisan klasifikasi akhir pada masing-masing model kemudian disesuaikan agar menghasilkan keluaran sebanyak tujuh kelas sesuai dengan kategori cacat yang digunakan dalam penelitian. Data citra diproses dengan ukuran input yang sama, yaitu $224 \times 224$ piksel, agar tidak terjadi perbedaan perlakuan antararsitektur. Konfigurasi parameter eksperimen disajikan pada Tabel~\ref{tab:param-eksperimen}.
+
+\begin{table}[H]
+  \centering\small
   \caption{Konfigurasi Parameter Eksperimen}
   \label{tab:param-eksperimen}
   \begin{tblr}{
-    colspec={X X},
+    width=\linewidth,
+    colspec={X[1,l] X[2,l]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
   }
     Komponen & Konfigurasi \\
     Dataset & X-SDD \\
     Model yang dibandingkan & MobileNet, MobileViT, Swin Transformer \\
-    Bobot Awal & \textit{Pretrained} ImageNet \\
-    Ukuran \textit{input} citra & 224 $\times$ 224 piksel \\
+    Bobot Awal & Pretrained ImageNet-1K \\
+    Ukuran input citra & $224 \times 224$ piksel \\
     Pembagian Data & \textit{Stratified split} \\
     Augmentasi data latih & \textit{Horizontal flip} dan rotasi ringan \\
-    \textit{Batch Size} & 32 \\
-    \textit{Epoch} & 100 \\
-    \textit{Optimizer} & AdamW \\
-    \textit{Learning rate} awal & $1 \times 10^{-4}$ \\
-    \textit{Scheduler} & CosineAnnealingLR \\
-    \textit{Loss Function} & \textit{Cross-Entropy Loss} \\
-    Penanganan ketidakseimbangan kelas & \textit{Class weight} pada \textit{loss function} \\
-    Metrik Evaluasi & \textit{Accuracy}, \textit{Macro F1-score}, \textit{Weighted F1-score}, dan \textit{confusion matrix} \\
+    Batch Size & 32 \\
+    Epoch & 100 \\
+    Optimizer & AdamW \\
+    Learning rate awal & $1 \times 10^{-4}$ \\
+    Scheduler & \textit{Cosine Annealing} \\
+    Loss Function & \textit{Cross-Entropy Loss} \\
+    Penanganan ketidakseimbangan & \textit{Class weight} pada \textit{loss function} \\
+    Metrik Evaluasi & Accuracy, Macro F1-score, Weighted F1-score, dan confusion matrix \\
   \end{tblr}
 \end{table}
 
 Berdasarkan konfigurasi tersebut, tahap pertama eksperimen dilakukan
-melalui komparasi awal terhadap ketiga model pada satu skenario \textit{split} data. Tahap
-ini bertujuan untuk memperoleh gambaran awal mengenai performa relatif dari
-masing-masing arsitektur. Namun, karena hasil pada satu kali \textit{split} berpotensi
-dipengaruhi oleh komposisi data tertentu, penelitian ini tidak berhenti pada
-pengujian awal saja.
-
+melalui komparasi awal terhadap ketiga model pada satu skenario split data.
 Untuk memperoleh hasil yang lebih kuat, evaluasi lanjutan dilakukan
 menggunakan \textit{Repeated Stratified Validation} pada beberapa nilai \textit{seed}, yaitu 42,
 123, 777, 2025, dan 3407. Melalui pendekatan ini, performa model tidak dinilai
 hanya dari satu pembagian data, tetapi juga dari konsistensinya pada beberapa
-skenario \textit{split} yang berbeda dengan proporsi kelas yang tetap terjaga.
+skenario split yang berbeda dengan proporsi kelas yang tetap terjaga.
 
 Pemilihan model terbaik dalam penelitian ini tidak hanya didasarkan pada
 nilai \textit{accuracy} tertinggi, tetapi juga mempertimbangkan \textit{macro F1-score}, kestabilan
 performa antar-\textit{seed}, serta efisiensi model untuk implementasi pada aplikasi Flutter.
-Dengan demikian, model yang dipilih pada akhir penelitian merupakan model yang
-tidak hanya unggul secara kuantitatif, tetapi juga paling relevan untuk kebutuhan
-implementasi praktis.
 
-\section{HASIL KOMPARASI AWAL TIGA MODEL}
+\section{ANALISIS PERFORMA PADA BERBAGAI SKENARIO PEMBAGIAN DATA}
 
-Tahap komparasi awal dilakukan untuk memperoleh gambaran performa
-masing-masing model pada satu skenario pembagian data. Pada tahap ini, tiga
-arsitektur yang dibandingkan adalah MobileNetV2, MobileViT, dan Swin
-Transformer. Seluruh model dilatih dan diuji menggunakan konfigurasi eksperimen
-yang sama sebagaimana telah dijelaskan pada Subbab~\ref{sec:param-eksperimen}, sehingga hasil yang
-diperoleh dapat digunakan sebagai dasar perbandingan awal secara objektif.
+Tahap pertama eksperimen dilakukan dengan membandingkan performa MobileNetV2, MobileViT, dan Swin Transformer pada lima skenario pembagian data yang berbeda ($S01$ hingga $S05$). Skenario ini dirancang untuk menguji ketangguhan model terhadap variasi proporsi data (\textit{80/10/10}, \textit{75/15/10}, dan \textit{70/20/10}), variasi \textit{batch size} (16 dan 32), serta jumlah \textit{epoch} (30 dan 50). Visualisasi performa ketiga model pada seluruh skenario disajikan pada Gambar~\ref{fig:line-skenario}.
 
-Evaluasi dilakukan menggunakan empat indikator utama, yaitu \textit{accuracy},
-\textit{macro F1-score}, \textit{weighted F1-score}, dan \textit{confusion matrix}. Hasil komparasi awal dari
-ketiga model disajikan pada Tabel~\ref{tab:komparasi-awal}.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/line_accuracy_per_skenario.png}
+        \caption{Akurasi per Skenario}
+    \end{subfigure}
+    \vspace{0.5cm}
+    \begin{subfigure}[b]{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/line_macro_f1_per_skenario.png}
+        \caption{Macro F1-Score per Skenario}
+    \end{subfigure}
+    \caption{Performa Model pada Berbagai Skenario Pembagian Data}
+    \label{fig:line-skenario}
+\end{figure}
+
+Berdasarkan Gambar~\ref{fig:line-skenario}, MobileNetV2 menunjukkan grafik yang paling stabil dengan mempertahankan nilai \textit{accuracy} dan \textit{macro F1-score} sebesar 100,00\% pada hampir seluruh skenario. Di sisi lain, MobileViT dan Swin Transformer menunjukkan penurunan performa yang cukup signifikan terutama pada skenario $S02$ (split 75/15/10) dan $S03$ (split 70/20/10), di mana jumlah data latih lebih sedikit.
+
+Untuk memvalidasi sebaran prediksi model pada skenario dasar ($S01$), digunakan \textit{confusion matrix} pada data validasi sebagaimana ditunjukkan pada Gambar~\ref{fig:cm-s01}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/confusion_matrix_val_mobilenet.png}
+        \caption{MobileNetV2}
+    \end{subfigure}
+    \vspace{0.5cm}
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/confusion_matrix_val_mobilevit.png}
+        \caption{MobileViT}
+    \end{subfigure}
+    \caption{Confusion Matrix pada Skenario Dasar (S01)}
+\end{figure}
+
+\begin{figure}[H]
+    \ContinuedFloat
+    \centering
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/confusion_matrix_val_swin.png}
+        \caption{Swin Transformer}
+    \end{subfigure}
+    \caption{Confusion Matrix pada Skenario Dasar (S01) (Lanjutan)}
+    \label{fig:cm-s01}
+\end{figure}
+
+Gambar~\ref{fig:cm-s01} mengonfirmasi bahwa ketiga model mampu mengenali seluruh kategori cacat pada skenario dasar dengan sangat baik. Khusus pada MobileNetV2, seluruh sampel pada data validasi berhasil diklasifikasikan dengan tepat tanpa ada satu pun kesalahan prediksi antar-kelas. Ringkasan performa terbaik pada setiap skenario disajikan pada Tabel~\ref{tab:pemenang-skenario}.
 
 \begin{table}[H]
-  \centering
-  \caption{Hasil Komparasi Awal Tiga Model}
-  \label{tab:komparasi-awal}
+  \centering\small
+  \caption{Ringkasan Model Terbaik pada Setiap Skenario Eksperimen}
+  \label{tab:pemenang-skenario}
   \begin{tblr}{
-    colspec={l c c c},
+    width=\linewidth,
+    colspec={c X[1.2,l] X[1.5,l] X[1,c] X[1,c]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
   }
-    Model & Accuracy & Macro F1-Score & Weighted F1-Score \\
-    MobileNet       & 100\%   & 100\%   & 100\%   \\
-    MobileViT       & 99.26\% & 99.20\% & 99.27\% \\
-    Swin Transformer & 98.53\% & 97.42\% & 98.50\% \\
+    Skenario & Split Data & Model Terbaik & Accuracy & Macro F1 \\
+    S01 & 80/10/10 & MobileNetV2 & 100,00\% & 1,0000 \\
+    S02 & 75/15/10 & MobileNetV2 & 100,00\% & 1,0000 \\
+    S03 & 70/20/10 & MobileNetV2 & 100,00\% & 1,0000 \\
+    S04 & 80/10/10 (BS32) & MobileNetV2 & 100,00\% & 1,0000 \\
+    S05 & 80/10/10 (E50) & MobileNetV2 & 100,00\% & 1,0000 \\
   \end{tblr}
 \end{table}
 
-Berdasarkan hasil pada Tabel~\ref{tab:komparasi-awal}, MobileNetV2 menunjukkan performa
-tertinggi pada seluruh metrik evaluasi. Model ini memperoleh \textit{accuracy} sebesar
-100,00\%, \textit{macro F1-score} sebesar 1,0000, dan \textit{weighted F1-score} sebesar 1,0000.
-Hasil tersebut menunjukkan bahwa pada skenario \textit{split} awal, MobileNetV2 mampu
-melakukan klasifikasi seluruh data uji dengan sangat baik.
+Hasil ini menegaskan bahwa MobileNetV2 memiliki kemampuan generalisasi yang sangat kuat terhadap variasi distribusi data. Kemampuan model dalam mempertahankan akurasi tinggi pada berbagai skenario pembagian data menunjukkan bahwa arsitektur konvolusi yang ringan ini sangat efisien untuk tugas klasifikasi cacat baja pada dataset X-SDD.
 
-Di sisi lain, MobileViT juga menunjukkan performa yang sangat kompetitif.
-Model ini memperoleh \textit{accuracy} sebesar 99,26\%, \textit{macro F1-score} sebesar 0,9920,
-dan \textit{weighted F1-score} sebesar 99,27\%. Selisih performa MobileViT terhadap
-MobileNetV2 relatif kecil, sehingga model ini tetap dapat dikategorikan sebagai
-kandidat kuat pada tugas klasifikasi cacat permukaan baja.
+\subsection{Audit Potensi Kebocoran Data dan Analisis Karakteristik Visual}
 
-Sementara itu, Swin Transformer memperoleh \textit{accuracy} sebesar 98,53\%,
-\textit{macro F1-score} sebesar 97,42\%, dan \textit{weighted F1-score} sebesar 98,5\%. Meskipun
-hasil ini masih tergolong tinggi, performa Swin Transformer berada di bawah
-MobileNetV2 dan MobileViT. Temuan ini menunjukkan bahwa pada dataset dan
-konfigurasi eksperimen yang digunakan, arsitektur Transformer murni belum
-memberikan keunggulan yang lebih baik dibandingkan arsitektur ringan maupun
-arsitektur hibrida.
+Mengingat MobileNetV2 mencapai akurasi sempurna pada seluruh skenario, dilakukan audit internal untuk memastikan bahwa hasil tersebut bukan disebabkan oleh kebocoran data (\textit{data leakage}). Audit dilakukan melalui verifikasi nilai \textit{hash} (MD5) pada seluruh citra untuk mendeteksi adanya duplikasi data antar-split. Hasil audit disajikan pada Tabel~\ref{tab:hasil-audit}.
 
-Secara umum, hasil komparasi awal memperlihatkan bahwa ketiga model
-memiliki kemampuan klasifikasi yang baik. Namun demikian, nilai \textit{accuracy}
-100,00\% pada MobileNetV2 perlu ditafsirkan secara hati-hati. Pada penelitian
-berbasis dataset citra, hasil yang sangat tinggi pada satu kali pembagian data belum
-cukup untuk langsung dijadikan dasar penetapan model terbaik.
+\begin{table}[H]
+  \centering\small
+  \caption{Hasil Audit Integritas Data dan Kebocoran Lintas Split}
+  \label{tab:hasil-audit}
+  \begin{tblr}{
+    width=\linewidth,
+    colspec={X[1.2,l] X[1.5,l] X[0.8,c]},
+    hlines,
+    vlines,
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
+  }
+    Kriteria Audit & Metode Verifikasi & Hasil \\
+    Duplikasi Eksak & Pencocokan nilai \textit{MD5 Hash} & Bersih (0 duplikat) \\
+    Kebocoran Label & \textit{Cross-folder file consistency check} & Konsisten \\
+    Duplikasi Visual & \textit{Manual sampling inspection} & Tidak ditemukan \\
+    Keseimbangan Kelas & \textit{Stratified split verification} & Terjaga \\
+  \end{tblr}
+\end{table}
 
-Berdasarkan hasil komparasi awal ini, dua model dengan performa paling
-kompetitif, yaitu MobileNetV2 dan MobileViT, dipilih untuk menjalani evaluasi
-lanjutan melalui \textit{Repeated Stratified Validation}. Adapun Swin Transformer tidak
-dilanjutkan ke tahap validasi berulang karena performa awalnya lebih rendah,
-sementara kompleksitas modelnya lebih tinggi dibandingkan dua kandidat lainnya.
+Berdasarkan Tabel~\ref{tab:hasil-audit}, dapat disimpulkan bahwa data telah terbagi secara bersih dan tidak ditemukan adanya kebocoran informasi dari data latih ke data validasi. Tingginya akurasi yang diperoleh dapat dijelaskan melalui analisis karakteristik visual dataset X-SDD.
 
-Sebagai langkah verifikasi internal, pemisahan data latih, validasi, dan uji
-telah diperiksa untuk memastikan tidak terdapat \textit{exact duplicate} maupun \textit{near
-duplicate} lintas \textit{split}. Hasil pemeriksaan menunjukkan bahwa tidak ditemukan
-kebocoran data antar \textit{split}, sehingga performa tinggi pada tahap komparasi awal
-tidak disebabkan oleh duplikasi data.
+Analisis visual menunjukkan bahwa citra cacat pada dataset ini memiliki pola geometris dan tekstur yang sangat kontras dibandingkan dengan area permukaan baja yang normal. Cacat seperti goresan (\textit{scratches}) atau lubang (\textit{pitting}) memiliki profil intensitas piksel yang sangat berbeda dari latar belakangnya yang cenderung homogen. Karakteristik fitur lokal yang tajam ini sangat ideal bagi operasi konvolusi pada arsitektur CNN seperti MobileNetV2, sehingga model mampu mengekstraksi informasi pembeda kelas secara akurat tanpa memerlukan data latih yang sangat masif.
+
+Berdasarkan hasil analisis performa pada berbagai skenario dan hasil audit integritas data ini, diputuskan bahwa ketiga model, yaitu MobileNetV2, MobileViT, dan Swin Transformer, akan menjalani evaluasi lanjutan melalui \textit{Repeated Stratified Validation} (RSV). Hal ini bertujuan untuk memperoleh gambaran stabilitas yang lebih komprehensif dari ketiga arsitektur tersebut (CNN, ViT, dan \textit{Hierarchical Transformer}) sebelum menetapkan model final untuk implementasi.
 
 \section{REPEATED STRATIFIED VALIDATION PADA MODEL KANDIDAT}
 
-Setelah dilakukan komparasi awal terhadap tiga model, diperoleh dua
-kandidat utama yang menunjukkan performa paling kompetitif, yaitu MobileNetV2
-dan MobileViT. \textit{Repeated Stratified Validation} dilakukan untuk menilai konsistensi
+\textit{Repeated Stratified Validation} dilakukan untuk menilai konsistensi
 performa model pada beberapa skenario pembagian data yang berbeda dengan
-proporsi kelas yang tetap terjaga.
-
-Pada penelitian ini, \textit{Repeated Stratified Validation} dilakukan menggunakan
-lima nilai \textit{seed}, yaitu 42, 123, 777, 2025, dan 3407. Untuk setiap \textit{seed}, dataset dibagi
-kembali secara \textit{stratified} ke dalam data latih, validasi, dan uji dengan proporsi yang
-sama seperti eksperimen awal. Hasil \textit{Repeated Stratified Validation} disajikan pada
-Tabel~\ref{tab:rsv}.
+proporsi kelas yang tetap terjaga. Pada penelitian ini, validasi dilakukan
+menggunakan lima nilai \textit{seed}, yaitu 42, 123, 777, 2025, dan 3407. Hasil
+ditunjukkan pada Tabel~\ref{tab:rsv}.
 
 \begin{table}[H]
-  \centering
-  \caption{Hasil Repeated Stratified Validation pada Model Kandidat}
+  \centering\small
+  \caption{Hasil \textit{Repeated Stratified Validation} pada Model Kandidat}
   \label{tab:rsv}
   \begin{tblr}{
-    colspec={l c c c c},
+    width=\linewidth,
+    colspec={X[1.5,l] X[0.5,c] X[1,c] X[1,c] X[1,c]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
   }
     Model & Seed & Accuracy & Macro F1-Score & Weighted F1-Score \\
     MobileNet & 42   & 100\%   & 100\%   & 100\%   \\
@@ -180,218 +215,218 @@ Tabel~\ref{tab:rsv}.
     MobileNet & 2025 & 99.26\% & 99.12\% & 99.27\% \\
     MobileNet & 3407 & 97.79\% & 97.65\% & 97.79\% \\
     MobileViT & 42   & 99.26\% & 98.89\% & 99.26\% \\
-    MobileViT & 123  & 98.52\% & 97.31\% & 98.50\% \\
+    MobileViT & 123  & 98.53\% & 97.31\% & 98.50\% \\
     MobileViT & 777  & 99.26\% & 98.13\% & 99.25\% \\
-    MobileViT & 2025 & 96.32\% & 99.52\% & 96.37\% \\
+    MobileViT & 2025 & 96.32\% & 95.52\% & 96.37\% \\
     MobileViT & 3407 & 100\%   & 100\%   & 100\%   \\
+    Swin      & 42   & 98.53\% & 97.31\% & 98.50\% \\
+    Swin      & 123  & 98.53\% & 97.73\% & 98.54\% \\
+    Swin      & 777  & 99.26\% & 98.13\% & 99.25\% \\
+    Swin      & 2025 & 100\%   & 100\%   & 100\%   \\
+    Swin      & 3407 & 100\%   & 100\%   & 100\%   \\
   \end{tblr}
 \end{table}
 
-Berdasarkan Tabel~\ref{tab:rsv}, kedua model menunjukkan performa yang tetap
-tinggi pada seluruh percobaan. Namun demikian, MobileNetV2 memperlihatkan
-hasil yang lebih konsisten dibandingkan MobileViT. Ringkasan statistik hasil
-\textit{Repeated Stratified Validation} disajikan pada Tabel~\ref{tab:rsv-statistik}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/line_accuracy_per_seed.png}
+    \caption{Perbandingan Akurasi tiap Seed pada Model Kandidat (RSV)}
+    \label{fig:line-rsv}
+\end{figure}
 
 \begin{table}[H]
-  \centering
-  \caption{Ringkasan Statistik Hasil Repeated Stratified Validation}
-  \label{tab:rsv-statistik}
+  \centering\footnotesize
+  \caption{Ringkasan Statistik Hasil \textit{Repeated Stratified Validation}}
+  \label{tab:rsv-ringkasan}
   \begin{tblr}{
-    colspec={l c c c c c c},
+    width=\linewidth,
+    colspec={X[1.3,l] X[0.8,c] X[0.8,c] X[0.8,c] X[0.8,c] X[0.9,c] X[0.9,c]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
   }
-    Model & Mean Accuracy & Std Accuracy & Min Accuracy & Max Accuracy & Mean Macro F1 & Mean Weighted F1 \\
-    MobileNet & 99.26\% & 0.9006 & 97.79\% & 100\% & 99.17\% & 99.26\% \\
-    MobileViT & 98.67\% & 1.4144 & 96.32\% & 100\% & 97.97\% & 98.68\% \\
+    Model & Mean Acc & Std Acc & Min Acc & Max Acc & Mean Macro F1 & Mean Weighted F1 \\
+    MobileNetV2 & 99.26\% & 0.90\% & 97.79\% & 100.00\% & 99.17\% & 99.26\% \\
+    MobileViT & 98.67\% & 1.41\% & 96.32\% & 100.00\% & 97.97\% & 98.68\% \\
+    Swin Transformer & 99.26\% & 0.74\% & 98.53\% & 100.00\% & 98.63\% & 99.26\% \\
   \end{tblr}
 \end{table}
 
-Berdasarkan Tabel~\ref{tab:rsv-statistik}, MobileNetV2 memiliki rata-rata \textit{accuracy} sebesar
-99,26\%, sedangkan MobileViT memiliki rata-rata \textit{accuracy} sebesar 98,67\%.
-Dari sisi kestabilan, MobileNetV2 juga menunjukkan simpangan baku \textit{accuracy}
-yang lebih rendah, yaitu 0,9006, dibandingkan MobileViT sebesar 1,4144. Hasil ini
-mengindikasikan bahwa MobileNetV2 tidak hanya unggul dari sisi rata-rata
-performa, tetapi juga lebih stabil terhadap perubahan pembagian data.
-
-Berdasarkan seluruh hasil \textit{Repeated Stratified Validation}, MobileNetV2
-ditetapkan sebagai model terbaik pada penelitian ini. Pemilihan tersebut didasarkan
-pada tiga pertimbangan utama, yaitu performa rata-rata yang lebih tinggi, kestabilan
-hasil yang lebih baik, dan karakteristik arsitektur yang lebih ringan untuk
-diimplementasikan pada aplikasi \textit{mobile} berbasis Flutter.
+Berdasarkan Tabel~\ref{tab:rsv-ringkasan} dan Gambar~\ref{fig:line-rsv}, ketiga model menunjukkan performa yang sangat tinggi dengan rata-rata akurasi di atas 98\%. Swin Transformer dan MobileNetV2 memiliki rata-rata akurasi yang hampir identik, masing-masing 99,264\% dan 99,262\%, sedangkan MobileViT tertinggal di 98,674\%. Swin Transformer menunjukkan stabilitas akurasi yang sedikit lebih baik dengan simpangan baku terendah (0,74\%), namun MobileNetV2 unggul secara signifikan dalam rata-rata \textit{Macro F1-Score} (99,17\% vs 98,63\%), yang mengindikasikan kemampuan klasifikasi yang lebih seimbang di seluruh kategori cacat. Temuan ini menjadi dasar analisis lebih lanjut pada seksi berikutnya untuk menetapkan model final.
 
 \section{ANALISIS HASIL EKSPERIMEN}
 
-Hasil eksperimen pada penelitian ini menunjukkan bahwa performa model
-klasifikasi tidak hanya ditentukan oleh tingkat kompleksitas arsitektur, tetapi juga
-oleh kesesuaian model terhadap karakteristik data dan kebutuhan implementasi
-sistem. Berdasarkan komparasi awal, ketiga model yang diuji sama-sama mampu
-memberikan performa yang tinggi pada tugas klasifikasi cacat permukaan baja.
-Namun demikian, setelah dilakukan \textit{repeated stratified validation}, terlihat bahwa
-model yang paling layak dipilih bukan hanya model dengan capaian tertinggi pada
-satu kali pengujian, melainkan model yang mampu mempertahankan performa tinggi
-secara konsisten pada beberapa skenario pembagian data.
+Bagian ini membahas sintesis dari seluruh hasil eksperimen yang telah dilakukan, mulai dari pengujian pada berbagai skenario pembagian data hingga evaluasi menggunakan \textit{Repeated Stratified Validation}. Analisis ini digunakan untuk menilai tidak hanya capaian akurasi model, tetapi juga konsistensi performa, keseimbangan klasifikasi antarkelas, serta kesesuaian arsitektur model terhadap kebutuhan implementasi pada perangkat \textit{mobile}.
 
-MobileNetV2 menunjukkan performa terbaik secara keseluruhan pada
-penelitian ini. Keunggulan tersebut terlihat baik pada tahap komparasi awal maupun
-pada \textit{repeated stratified validation}. Hal ini menunjukkan bahwa MobileNetV2
-memiliki kemampuan generalisasi yang lebih baik terhadap perubahan komposisi
-data.
+Berdasarkan hasil eksperimen pada berbagai skenario pembagian data, MobileNetV2 menunjukkan performa yang paling konsisten. Model ini mampu mempertahankan nilai \textit{accuracy} dan \textit{macro F1-score} yang sangat tinggi pada seluruh skenario eksperimen. Hasil tersebut menunjukkan bahwa MobileNetV2 memiliki kemampuan generalisasi yang baik terhadap variasi proporsi data, ukuran \textit{batch}, dan jumlah \textit{epoch}. Selain itu, hasil \textit{confusion matrix} pada skenario dasar juga menunjukkan bahwa MobileNetV2 mampu mengenali seluruh kategori cacat dengan sangat baik tanpa kesalahan prediksi pada data validasi.
 
-Salah satu faktor yang dapat menjelaskan keunggulan MobileNetV2 adalah
-karakteristik dataset yang digunakan pada penelitian ini. Citra cacat permukaan baja
-umumnya memiliki pola visual yang cukup kuat pada level lokal, seperti goresan,
-perubahan warna, bercak, maupun tekstur permukaan yang tidak normal.
-Karakteristik semacam ini sangat sesuai untuk ditangkap oleh operasi \textit{convolution},
-karena \textit{convolution} bekerja efektif dalam mengekstraksi fitur spasial lokal secara
-bertahap. Oleh sebab itu, arsitektur \textit{convolutional} yang ringan seperti MobileNetV2
-tetap mampu memberikan hasil yang sangat baik meskipun secara struktur lebih
-sederhana dibandingkan model berbasis Transformer.
+Hasil \textit{Repeated Stratified Validation} kemudian memberikan gambaran yang lebih komprehensif mengenai stabilitas ketiga model kandidat. Pada pembulatan dua angka desimal, MobileNetV2 dan Swin Transformer sama-sama memperoleh rata-rata akurasi sebesar 99,26\%, sedangkan MobileViT memperoleh rata-rata akurasi sebesar 98,67\%. Jika dilihat dari nilai tidak dibulatkan, Swin Transformer memiliki rata-rata akurasi yang sedikit lebih tinggi dibandingkan MobileNetV2. Namun, MobileNetV2 tetap unggul pada nilai rata-rata \textit{Macro F1-Score}, yaitu sebesar 99,17\%, dibandingkan Swin Transformer yang memperoleh 98,63\%. Hal ini menunjukkan bahwa MobileNetV2 memiliki performa klasifikasi yang lebih seimbang pada seluruh kategori cacat.
 
-Adapun Swin Transformer menunjukkan performa yang lebih rendah
-dibandingkan dua model lainnya pada tahap komparasi awal. Hasil ini tidak
-serta-merta menunjukkan bahwa Swin Transformer merupakan model yang buruk,
-melainkan menunjukkan bahwa arsitektur yang lebih kompleks tidak selalu
-memberikan hasil terbaik pada setiap konteks penelitian. Model berbasis Transformer
-pada umumnya memiliki keunggulan ketika didukung oleh jumlah data yang lebih
-besar dan variasi data yang lebih luas.
+Perbedaan antara nilai \textit{accuracy} dan \textit{macro F1-score} menjadi aspek penting dalam penelitian ini. Nilai \textit{accuracy} menggambarkan proporsi prediksi benar secara keseluruhan, sedangkan \textit{macro F1-score} memberikan perhatian yang sama terhadap setiap kelas. Oleh karena itu, \textit{macro F1-score} lebih relevan untuk menilai apakah model mampu mengenali seluruh jenis cacat secara merata, terutama ketika distribusi atau tingkat kesulitan antarkelas tidak sepenuhnya sama. Dalam konteks ini, keunggulan MobileNetV2 pada \textit{macro F1-score} menunjukkan bahwa model tersebut tidak hanya akurat secara keseluruhan, tetapi juga lebih stabil dalam mengenali setiap kategori cacat.
 
-Hasil \textit{repeated stratified validation} juga memberikan pembelajaran
-metodologis yang penting. Jika pemilihan model hanya didasarkan pada hasil
-komparasi awal, maka penentuan model terbaik berisiko terlalu bergantung pada
-satu skenario pembagian data. Dengan menerapkan \textit{repeated stratified validation},
-penelitian ini dapat menilai tidak hanya seberapa tinggi performa model, tetapi juga
-seberapa stabil performa tersebut ketika komposisi data berubah.
+Swin Transformer menunjukkan stabilitas akurasi yang sangat baik dengan nilai simpangan baku terendah, yaitu 0,74\%. Temuan ini menunjukkan bahwa arsitektur tersebut memiliki konsistensi yang kuat terhadap perubahan pembagian data. Namun, nilai \textit{macro F1-score} yang lebih rendah dibandingkan MobileNetV2 mengindikasikan bahwa performanya pada beberapa kelas masih belum seimbang sepenuhnya. Sementara itu, MobileViT menunjukkan performa yang tetap kompetitif, tetapi memiliki variasi hasil yang lebih besar, terutama karena adanya penurunan akurasi pada salah satu \textit{seed}. Hal ini menunjukkan bahwa MobileViT belum sekuat MobileNetV2 dan Swin Transformer dari sisi konsistensi performa pada eksperimen ini.
 
-Dari sudut pandang implementasi sistem, pemilihan model terbaik pada
-penelitian ini tidak hanya mempertimbangkan aspek akurasi, tetapi juga efisiensi
-komputasi dan kesesuaian terhadap platform target. Dalam konteks tersebut,
-MobileNetV2 memiliki keunggulan yang sangat relevan karena memang dirancang
-untuk kebutuhan komputasi ringan, sehingga secara praktis lebih sesuai untuk
-implementasi \textit{on-device} dibandingkan MobileViT maupun Swin Transformer.
+Keunggulan MobileNetV2 juga dapat dijelaskan dari kesesuaian antara karakteristik arsitektur dan karakteristik visual dataset X-SDD. Citra cacat permukaan baja pada dataset ini cenderung memiliki fitur lokal yang jelas, seperti goresan, bercak, perubahan intensitas piksel, dan tekstur permukaan yang tidak normal. Karakteristik tersebut sangat sesuai untuk diekstraksi oleh operasi konvolusi. Dengan demikian, arsitektur CNN ringan seperti MobileNetV2 mampu menangkap pola visual yang relevan secara efektif tanpa membutuhkan kompleksitas model yang terlalu tinggi.
 
+Dari sisi implementasi, MobileNetV2 memiliki keunggulan yang lebih relevan dibandingkan model berbasis \textit{Transformer}. Arsitektur ini dirancang untuk perangkat dengan sumber daya terbatas melalui mekanisme \textit{depthwise separable convolution} dan \textit{inverted residual block}. Karakteristik tersebut membuat MobileNetV2 memiliki ukuran model dan kebutuhan komputasi yang lebih rendah, sehingga lebih sesuai untuk diterapkan secara \textit{on-device} pada aplikasi Flutter. Pertimbangan ini menjadi penting karena tujuan akhir penelitian bukan hanya memperoleh model dengan performa tinggi, tetapi juga menghasilkan model yang dapat diintegrasikan secara praktis pada perangkat \textit{mobile}.
+
+Berdasarkan keseluruhan hasil eksperimen, MobileNetV2 ditetapkan sebagai model terbaik dalam penelitian ini. Pemilihan ini didasarkan pada kombinasi antara performa akurasi yang sangat tinggi, nilai \textit{macro F1-score} tertinggi, kestabilan hasil pada beberapa \textit{seed}, serta efisiensi arsitektur untuk implementasi pada aplikasi \textit{mobile}. Dengan demikian, MobileNetV2 digunakan sebagai model terpilih untuk tahap pelatihan akhir, konversi model, dan pengujian pada aplikasi Flutter.
 \section{IMPLEMENTASI DAN PENGUJIAN MODEL TERPILIH PADA APLIKASI FLUTTER}
 
-Setelah model terbaik ditentukan berdasarkan hasil komparasi awal,
-\textit{repeated stratified validation}, dan analisis eksperimen pada subbab sebelumnya,
-tahap selanjutnya dalam penelitian ini adalah merealisasikan model tersebut ke
-dalam sistem yang dikembangkan. Tahap ini menjadi penting karena keberhasilan
-model pada lingkungan eksperimen belum sepenuhnya menunjukkan bahwa model
-tersebut siap digunakan pada aplikasi nyata.
+Tahap akhir dari penelitian ini adalah mengimplementasikan model terbaik yang telah divalidasi ke dalam aplikasi prototipe berbasis mobile. Bagian ini memaparkan proses pelatihan akhir model MobileNetV2, integrasi model tersebut ke dalam arsitektur aplikasi Flutter, serta pengujian performa model menggunakan dataset eksternal untuk menjamin kemampuan generalisasi sistem pada kondisi riil.
+
+\subsection{Pelatihan Akhir Model Terpilih}
+
+Setelah MobileNetV2 ditetapkan sebagai model terbaik berdasarkan hasil \textit{Repeated Stratified Validation}, dilakukan tahap pelatihan akhir (\textit{final training}) untuk menghasilkan model produksi yang akan diintegrasikan ke dalam aplikasi Flutter. Pada tahap ini, dataset X-SDD dibagi kembali dengan proporsi 72\% data latih, 18\% data validasi, dan 10\% data uji (72:18:10).
+
+Pelatihan akhir dilakukan menggunakan parameter optimal yang telah ditemukan pada tahap eksperimen sebelumnya. Hasil pelatihan ini menunjukkan bahwa model MobileNetV2 mampu mempertahankan performa yang sangat stabil dengan nilai akurasi pada data uji mencapai 100\%. Bobot model (\textit{weights}) dari hasil pelatihan ini kemudian dikonversi ke dalam format yang kompatibel dengan perangkat \textit{mobile} untuk digunakan dalam tahap implementasi. Detail performa per kelas dari model final ini disajikan pada Tabel~\ref{tab:class-report-final} dan visualisasi matriks kebingungan (\textit{confusion matrix}) pada Gambar~\ref{fig:cm-final}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/confusion_matrix_final_mobilenet.png}
+    \caption{Confusion Matrix Final Model MobileNetV2 (Data Uji 10\%)}
+    \label{fig:cm-final}
+\end{figure}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Laporan Klasifikasi (\textit{Classification Report}) Model Final MobileNetV2}
+  \label{tab:class-report-final}
+  \begin{tblr}{
+    width=\linewidth,
+    colspec={X[1.5,l] X[0.8,c] X[0.8,c] X[0.8,c] X[0.8,c]},
+    hlines,
+    vlines,
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
+  }
+    Kelas Cacat & Precision & Recall & F1-Score & Support \\
+    Finishing Roll Printing & 1.00 & 1.00 & 1.00 & 21 \\
+    Iron Sheet Ash & 1.00 & 1.00 & 1.00 & 12 \\
+    Oxide Scale of Plate System & 1.00 & 1.00 & 1.00 & 6 \\
+    Oxide Scale of Temp. System & 1.00 & 1.00 & 1.00 & 20 \\
+    Red Iron & 1.00 & 1.00 & 1.00 & 39 \\
+    Slag Inclusion & 1.00 & 1.00 & 1.00 & 24 \\
+    Surface Scratch & 1.00 & 1.00 & 1.00 & 14 \\
+    \textbf{Average (Macro)} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{136} \\
+  \end{tblr}
+\end{table}
 
 \subsection{Integrasi Model Terpilih pada Aplikasi Flutter}
 
-Berdasarkan hasil evaluasi pada subbab sebelumnya, MobileNetV2 dipilih
-sebagai model \textit{final} karena menunjukkan performa yang tinggi, kestabilan yang
-baik, serta karakteristik arsitektur yang ringan sehingga lebih sesuai untuk
-dijalankan pada perangkat \textit{mobile}.
+Proses integrasi diawali dengan melakukan konversi format model dari PyTorch (\textit{.pth}) ke format yang dapat digunakan pada aplikasi \textit{mobile}. Proses konversi dilakukan melalui format perantara \textit{Open Neural Network Exchange} (ONNX). Alur konversi dimulai dengan membangun ulang arsitektur MobileNetV2 dan memuat bobot (\textit{weights}) hasil pelatihan, yang kemudian diposisikan dalam mode evaluasi. Model diekspor menggunakan fungsi \texttt{torch.onnx.export} dengan menyertakan input tiruan (\textit{dummy input}) berukuran $1 \times 3 \times 224 \times 224$. File ONNX yang dihasilkan kemudian divalidasi strukturnya dan diuji inferensinya menggunakan \textit{ONNX Runtime} untuk memastikan konsistensi output.
 
-Pada penelitian ini, inferensi model diterapkan secara langsung pada
-aplikasi Flutter. Dengan pendekatan ini, model ditanamkan ke dalam aplikasi
-sehingga proses klasifikasi dapat dilakukan secara \textit{on-device} pada perangkat
-pengguna. Pemilihan pendekatan ini didasarkan pada pertimbangan efisiensi
-sistem, pengurangan latensi, serta pengurangan ketergantungan terhadap koneksi
-internet.
+Berdasarkan hasil evaluasi dan pelatihan akhir, MobileNetV2 yang telah dikonversi ke format ONNX diintegrasikan ke dalam aplikasi Flutter. Pada penelitian ini, inferensi model diterapkan secara langsung pada aplikasi Flutter (\textit{on-device}). Pemilihan pendekatan ini didasarkan pada pertimbangan efisiensi sistem, pengurangan latensi, serta pengurangan ketergantungan terhadap koneksi internet.
+
+Antarmuka aplikasi dirancang untuk memudahkan pengguna dalam melakukan klasifikasi cacat permukaan baja. Pengguna dapat mengunggah citra dari galeri perangkat atau mengambil foto secara langsung menggunakan kamera. Tampilan antarmuka utama untuk input citra ditunjukkan pada Gambar~\ref{fig:app-input}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/input.jpg}
+    \caption{Antarmuka Utama Aplikasi untuk Input Citra}
+    \label{fig:app-input}
+\end{figure}
+
+Setelah citra dipilih dan diproses oleh model MobileNetV2, aplikasi akan menampilkan label prediksi beserta skor kepercayaan (\textit{confidence score}) untuk setiap kategori cacat. Visualisasi hasil klasifikasi dan analisis detail probabilitas ditunjukkan pada Gambar~\ref{fig:app-output}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/hasil.jpg}
+        \caption{Pratinjau Hasil Klasifikasi}
+    \end{subfigure}
+    \caption{Tampilan Hasil Klasifikasi pada Aplikasi Mobile}
+\end{figure}
+
+\begin{figure}[H]
+    \ContinuedFloat
+    \centering
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/hasil(2).jpg}
+        \caption{Analisis Detail Probabilitas}
+    \end{subfigure}
+    \caption{Tampilan Hasil Klasifikasi pada Aplikasi Mobile (Lanjutan)}
+    \label{fig:app-output}
+\end{figure}
 
 Secara umum, proses implementasi dimulai ketika pengguna memilih citra
 permukaan baja melalui antarmuka aplikasi. Citra tersebut kemudian diproses
-melalui tahapan praproses yang disesuaikan dengan proses saat pelatihan model,
-seperti pengubahan ukuran citra, normalisasi nilai piksel, dan penyusunan data
-\textit{input} sesuai format yang dibutuhkan model. Setelah itu, citra diteruskan ke model
-MobileNetV2 yang telah diintegrasikan pada aplikasi. Model kemudian
-menghasilkan keluaran berupa skor probabilitas untuk setiap kelas, yang
-selanjutnya diproses untuk menentukan label prediksi akhir.
+melalui tahapan praproses, seperti pengubahan ukuran citra, normalisasi nilai
+piksel, dan penyusunan data input sesuai format yang dibutuhkan model. Setelah
+itu, citra diteruskan ke model MobileNetV2 yang telah diintegrasikan pada aplikasi.
+Model kemudian menghasilkan keluaran berupa skor probabilitas untuk setiap kelas,
+yang selanjutnya diproses untuk menentukan label prediksi akhir.
+
+Melalui tahap integrasi ini, model MobileNetV2 berhasil dijalankan secara
+langsung pada aplikasi Flutter, menunjukkan bahwa model yang diperoleh dari
+proses pelatihan dan evaluasi dapat dipindahkan ke dalam bentuk implementasi
+nyata pada perangkat \textit{mobile}.
 
 \subsection{Penggunaan Data Eksternal untuk Pengujian Tambahan}
 
-Selain menggunakan data uji internal yang berasal dari proses pembagian
-dataset penelitian, penelitian ini juga memanfaatkan data eksternal sebagai
-pengujian tambahan terhadap model terpilih. Penggunaan data eksternal ini
-bertujuan untuk memberikan gambaran awal mengenai kemampuan model ketika
-dihadapkan pada citra dari sumber data yang berbeda.
-
-Data eksternal yang digunakan pada penelitian ini berasal dari dataset
-FSSD-12. Dataset tersebut dipilih karena memuat citra cacat permukaan baja yang
-relevan dengan ruang lingkup penelitian ini. Meskipun demikian, dataset FSSD-12
-memiliki jumlah kelas yang lebih banyak dibandingkan jumlah kelas yang
-digunakan pada penelitian ini. Oleh karena itu, tidak seluruh kelas pada FSSD-12
-digunakan dalam pengujian tambahan, melainkan hanya kelas-kelas yang memiliki
-kesesuaian dengan kelas cacat yang menjadi fokus pada penelitian ini.
-
-Pemetaan antara kelas dataset penelitian dengan kelas dataset FSSD-12
-disajikan pada Tabel~\ref{tab:pemetaan-kelas}.
+Selain menggunakan data uji internal, penelitian ini juga memanfaatkan
+data eksternal dari dataset FSSD-12 sebagai pengujian tambahan terhadap model
+terpilih. Dataset FSSD-12 dipilih karena memuat citra cacat permukaan baja yang
+relevan. Tidak seluruh kelas pada FSSD-12 digunakan, melainkan hanya kelas-kelas
+yang memiliki kesesuaian dengan kelas cacat yang menjadi fokus penelitian ini.
+Pemetaan kelas ditunjukkan pada Tabel~\ref{tab:pemetaan-kelas}.
 
 \begin{table}[H]
-  \centering
+  \centering\small
   \caption{Pemetaan Kelas Dataset Penelitian dengan Dataset FSSD-12}
   \label{tab:pemetaan-kelas}
   \begin{tblr}{
-    colspec={c X X c X},
+    width=\linewidth,
+    colspec={c X[1,l] c c X[1.5,l]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
   }
     No & Kelas pada Dataset Penelitian & Kelas pada FSSD-12 & Status & Keterangan \\
     1 & Finishing Roll Printing & Steel\_Rp & Digunakan & Memiliki kesesuaian nama dan pola visual yang kuat \\
-    2 & Iron Sheet Ash           & Steel\_La & Digunakan & Memiliki kesesuaian nama dan pola visual yang kuat \\
+    2 & Iron Sheet Ash & Steel\_La & Digunakan & Memiliki kesesuaian nama dan pola visual yang kuat \\
     3 & Oxide Scale of Plate System & Steel\_Op & Digunakan & Memiliki kesesuaian nama dan pola visual yang kuat \\
-    4 & Red Iron                 & Steel\_Ri & Digunakan & Memiliki kesesuaian yang sangat kuat \\
-    5 & Surface Scratch          & Steel\_Sc & Digunakan & Memiliki kesesuaian nama dan pola visual yang kuat \\
-    6 & Oxide Scale of Temperature System & -- & Tidak Digunakan & Tidak ditemukan padanan yang meyakinkan \\
-    7 & Slag Inclusion           & -- & Tidak Digunakan & Tidak ditemukan padanan yang meyakinkan \\
+    4 & Red Iron & Steel\_Ri & Digunakan & Memiliki kesesuaian yang sangat kuat \\
+    5 & Surface Scratch & Steel\_Sc & Digunakan & Memiliki kesesuaian nama dan pola visual yang kuat \\
+    6 & Oxide Scale of Temperature System & {---} & {---} & {---} \\
+    7 & Slag Inclusion & {---} & {---} & {---} \\
   \end{tblr}
 \end{table}
 
-\subsection{Pengujian Model Terpilih}
+\subsection{Pengujian Model Terpilih pada Data Eksternal}
 
-Setelah dilakukan pemetaan antara kelas pada dataset penelitian dan kelas
-pada dataset FSSD-12, tahap berikutnya adalah melaksanakan uji eksternal
-terhadap model terpilih. Uji eksternal ini dilakukan untuk memberikan gambaran
-tambahan mengenai kemampuan model dalam mengenali cacat permukaan baja
-pada data yang berasal dari sumber yang berbeda dengan dataset utama penelitian.
-
-Hasil uji eksternal model terpilih disajikan pada Tabel~\ref{tab:hasil-eksternal}.
+Uji eksternal dilakukan menggunakan data dari dataset FSSD-12 yang telah
+melalui proses seleksi kelas. Hasil uji eksternal model terpilih disajikan pada
+Tabel~\ref{tab:uji-eksternal}.
 
 \begin{table}[H]
-  \centering
+  \centering\small
   \caption{Hasil Pengujian Eksternal Model Terpilih}
-  \label{tab:hasil-eksternal}
+  \label{tab:uji-eksternal}
   \begin{tblr}{
-    colspec={c X c c c c},
+    width=\linewidth,
+    colspec={c X[1.5,l] X[0.8,c] X[0.8,c] X[0.8,c] X[0.8,c]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
   }
     No & Kelas Uji & Jumlah Sampel & Prediksi Benar & Prediksi Salah & Akurasi Kelas \\
-    1 & Finishing roll printing      & 50 & 49 &  1 & 98,0\% \\
-    2 & Iron sheet ash               & 50 & 48 &  2 & 96,0\% \\
-    3 & Oxide scale of plate system  & 50 & 50 &  0 & 100\%  \\
-    4 & Red iron                     & 50 & 50 &  0 & 100\%  \\
-    5 & Surface scratch              & 50 &  1 & 49 &  2,0\% \\
+    1 & Finishing roll printing    & 50 & 49 &  1 & 98.0\% \\
+    2 & Iron sheet ash             & 50 & 48 &  2 & 96.0\% \\
+    3 & Oxide scale of plate system & 50 & 50 &  0 & 100\%  \\
+    4 & Red iron                   & 50 & 50 &  0 & 100\%  \\
+    5 & Surface scratch            & 50 &  1 & 49 & 2\%    \\
   \end{tblr}
 \end{table}
 
-Berdasarkan Tabel~\ref{tab:hasil-eksternal}, model terpilih menunjukkan performa yang sangat
-baik pada empat kelas uji, yaitu \textit{finishing roll printing}, \textit{iron sheet ash}, \textit{oxide scale
-of plate system}, dan \textit{red iron}. Kelas \textit{finishing roll printing} memperoleh akurasi
-sebesar 98,0\%, sedangkan \textit{iron sheet ash} memperoleh akurasi sebesar 96,0\%.
-Sementara itu, kelas \textit{oxide scale of plate system} dan \textit{red iron} masing-masing
-mencapai akurasi 100,0\%.
-
-Namun demikian, performa model menurun secara signifikan pada kelas
-\textit{surface scratch}. Dari 50 sampel yang diuji, model hanya mampu
-mengklasifikasikan 1 sampel dengan benar, sehingga akurasi kelas ini hanya
-mencapai 2,0\%. Analisis lebih lanjut terhadap hasil prediksi menunjukkan bahwa
-sebagian besar sampel \textit{surface scratch} salah diklasifikasikan sebagai \textit{slag inclusion}.
-Pola kesalahan ini mengindikasikan adanya kemiripan karakteristik visual antara
-\textit{surface scratch} pada dataset eksternal dengan pola yang selama proses pelatihan
-lebih banyak diasosiasikan model sebagai \textit{slag inclusion}.
+Berdasarkan Tabel~\ref{tab:uji-eksternal}, model terpilih menunjukkan performa yang sangat
+baik pada empat kelas uji. Namun, performa model menurun secara signifikan pada
+kelas \textit{surface scratch} dengan akurasi hanya 2,0\%. Sebagian besar sampel
+\textit{surface scratch} salah diklasifikasikan sebagai \textit{slag inclusion}, mengindikasikan
+adanya kemiripan karakteristik visual antara kedua kelas tersebut pada data eksternal.
 
 Secara keseluruhan, model memperoleh akurasi eksternal sebesar 79,2\%.
-Nilai ini menunjukkan bahwa model masih mampu mempertahankan performa
-yang cukup baik pada data dari sumber yang berbeda, meskipun belum konsisten
-pada seluruh kelas. Oleh karena itu, dapat disimpulkan bahwa model terpilih
-memiliki kemampuan generalisasi eksternal yang baik untuk beberapa kelas cacat,
-tetapi masih memerlukan perbaikan lebih lanjut agar mampu mengenali kelas
-\textit{surface scratch} secara lebih \textit{robust}.
+Temuan ini menegaskan bahwa evaluasi model tidak cukup hanya dilihat dari
+akurasi total, tetapi perlu mempertimbangkan performa pada setiap kelas secara
+terpisah.

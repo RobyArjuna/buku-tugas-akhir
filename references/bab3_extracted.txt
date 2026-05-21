@@ -54,25 +54,26 @@ evaluasi tersebut menjadi dasar dalam pemilihan model terbaik, yang selanjutnya
 digunakan pada tahap implementasi aplikasi prototipe.
 20
 Gambar 3. 1 Diagram Alur Penelitian
-Diagram pada Gambar menunjukkan bahwa alur kerja penelitian ini terbagi
-menjadi empat tahap utama yang berurutan. Tahap pertama adalah Akuisisi dan
-Pra-pemrosesan Data, yang berfokus pada persiapan dataset Xsteel agar siap
-digunakan untuk eksperimen. Tahap kedua adalah Perancangan Eksperimen dan
-Pelatihan Model, di mana ketiga arsitektur (MobileNet, MobileViT, dan Swin
-Transformer) dikonfigurasi, dilatih, dan dioptimalkan dalam lingkungan yang
-terkontrol. Tahap ketiga adalah Evaluasi Kinerja, merupakan fase analisis
-mendalam di mana hasil dari eksperimen diukur secara kuantitatif untuk memilih
+Diagram pada Gambar 3.1 menunjukkan bahwa alur kerja penelitian ini
+disusun ke dalam empat tahap utama yang saling berurutan. Tahap pertama adalah
+akuisisi dan pra-pemrosesan data, yang berfokus pada persiapan dataset X-SDD
+melalui penyeragaman format citra, normalisasi, augmentasi pada data latih, serta
+pembagian data secara berstratifikasi agar proporsi kelas tetap terjaga. Tahap kedua
 21
-model terbaik. Pada tahap keempat, model terbaik hasil eksperimen tidak
-ditempatkan pada server inferensi, melainkan dikonversi ke format yang
-kompatibel dengan perangkat mobile dan diintegrasikan langsung ke dalam aplikasi
-Flutter. Dengan pendekatan tersebut, sistem prototipe mampu melakukan
-klasifikasi citra secara mandiri pada perangkat pengguna. Commented [RA1]: Belum selesai
-Pemisahan ini secara logis membedakan antara fase penelitian dan
-eksperimen (Tahap 1, 2, dan 3) dengan fase rekayasa dan pengembangan produk
-(Tahap 4). Dengan kata lain, hasil dari tiga tahap pertama, yaitu sebuah model
-unggulan yang telah teruji, menjadi input langsung bagi tahap pengembangan
-aplikasi. Setiap tahap akan diuraikan secara mendalam pada sub-bagian berikut.
+adalah perancangan eksperimen dan pelatihan model, yang mencakup komparasi
+awal tiga arsitektur, yaitu MobileNetV2, MobileViT, dan Swin Transformer, pada
+lima skenario eksperimen, dilanjutkan dengan validasi akhir menggunakan
+repeated stratified validation, pemilihan model terbaik, serta pelatihan akhir model
+terpilih menggunakan konfigurasi pembagian data baku 72% data latih, 18% data
+validasi, dan 10% data uji untuk kebutuhan implementasi. Tahap ketiga adalah
+evaluasi kinerja, yaitu proses pengukuran performa model menggunakan metrik
+accuracy, precision, recall, F1-score, dan confusion matrix untuk menilai
+kemampuan model dalam mengklasifikasikan tujuh kelas cacat permukaan baja.
+Tahap keempat adalah implementasi aplikasi prototipe, di mana model terbaik yang
+telah dilatih sebagai model implementasi dikonversi ke format yang kompatibel
+dengan perangkat mobile dan diintegrasikan langsung ke dalam aplikasi Flutter,
+sehingga proses klasifikasi citra dapat dilakukan secara lokal pada perangkat
+pengguna tanpa bergantung pada server eksternal.
 3.2.1 Akuisisi dan Pra-pemrosesan Data
 Data yang digunakan pada penelitian ini berasal dari dataset X-SDD yang
 berisi citra cacat permukaan baja dengan beberapa kategori cacat yang berbeda.
@@ -90,11 +91,11 @@ data validasi, atau data uji. Hal ini dapat menyebabkan model cenderung belajar
 lebih baik pada kelas mayoritas, tetapi lemah dalam mengenali kelas minor. Oleh
 karena itu, pada penelitian ini digunakan pendekatan stratified split agar proporsi
 masing-masing kelas tetap terjaga pada setiap himpunan data.
+22
 Sebelum digunakan pada proses pelatihan, seluruh citra terlebih dahulu
 melalui tahap pra-pemrosesan. Tahap ini mencakup penyeragaman ukuran citra
 agar sesuai dengan masukan model, normalisasi nilai piksel untuk menjaga
 kestabilan proses pembelajaran, serta augmentasi data pada data latih untuk
-22
 meningkatkan keragaman sampel pelatihan. Augmentasi diterapkan hanya pada
 data latih agar model memperoleh paparan variasi visual yang lebih luas tanpa
 mengubah karakteristik data validasi dan data uji sebagai data evaluasi.
@@ -122,12 +123,12 @@ Selain itu, seluruh model juga diinisialisasi menggunakan bobot pralatih dari
 ImageNet-1K [19] untuk mempercepat proses konvergensi dan memanfaatkan
 representasi visual umum yang telah dipelajari sebelumnya. Dengan demikian,
 perbedaan hasil yang diperoleh lebih merefleksikan karakteristik arsitektur model
+23
 dan rancangan eksperimen, bukan perbedaan sumber data atau perlakuan awal
 terhadap citra.
 Secara umum, rangkaian eksperimen pada penelitian ini disusun ke dalam
 tiga tahap, yaitu komparasi awal, validasi akhir, dan pelatihan akhir model terpilih
 untuk implementasi. Pemisahan ini dilakukan agar penelitian tidak hanya
-23
 menghasilkan model dengan performa tinggi pada satu kondisi eksperimen tertentu,
 tetapi juga mampu menunjukkan kestabilan performa pada beberapa pembagian
 data yang berbeda, serta menyediakan satu model akhir yang dilatih secara khusus
@@ -154,12 +155,12 @@ baku 72:18:10 sistem
 Tahap pertama merupakan komparasi awal terhadap ketiga model pada lima
 skenario eksperimen. Tahap ini bertujuan untuk memperoleh gambaran awal
 mengenai sensitivitas performa model terhadap perubahan konfigurasi pelatihan,
+24
 khususnya pada aspek pembagian data, ukuran batch, dan jumlah epoch. Dengan
 menggunakan beberapa skenario sejak awal, penelitian ini tidak hanya
 membandingkan model pada satu kondisi tunggal, tetapi juga mengamati
 bagaimana kecenderungan performa masing-masing model berubah ketika
 konfigurasi eksperimen dimodifikasi.
-24
 Pada tahap ini, setiap model dilatih dan dievaluasi pada lima skenario yang
 sama sehingga perbandingan antar model dapat dilakukan secara adil. Keberadaan
 data uji pada setiap skenario berfungsi sebagai dasar evaluasi awal yang seragam
@@ -185,13 +186,13 @@ awal mengenai model yang paling menjanjikan. Selain itu, tahap ini juga berfungs
 untuk mengidentifikasi apakah perubahan batch size, jumlah epoch, dan proporsi
 pembagian data memberikan pengaruh yang konsisten terhadap hasil klasifikasi.
 Dengan demikian, tahap pertama tidak dimaksudkan sebagai dasar penentuan
+25
 model final secara tunggal, melainkan sebagai fondasi awal dalam proses seleksi
 model.
 Tahap kedua merupakan validasi akhir menggunakan repeated stratified
 validation. Pada tahap ini, ketiga model kembali diuji untuk memperoleh gambaran
 performa yang lebih stabil dan tidak bergantung pada satu pembagian data saja.
 Berbeda dengan tahap komparasi awal yang menggunakan skenario pembagian
-25
 data tertentu sebagai dasar perbandingan yang adil antar model, pada tahap validasi
 akhir seluruh dataset dibagi ulang secara acak dan berstratifikasi pada beberapa
 pengulangan menjadi data latih, validasi, dan uji sesuai proporsi yang telah
@@ -219,6 +220,7 @@ implementasi dengan konfigurasi data yang tetap dan terdokumentasi. Dengan cara
 ini, proses pemilihan model tetap bersifat objektif, sementara model yang
 diimplementasikan tetap dibangun menggunakan pembagian data yang konsisten.
 26
+27
 Total Data Latih Data Validasi Data Uji
 Nama Cacat
 Gambar (72%) (18%) (10%)
@@ -249,7 +251,7 @@ data citra dan label, pembentukan data loader sesuai skenario eksperimen, pelati
 model pada data latih, evaluasi pada data validasi di setiap epoch, serta
 penyimpanan bobot model terbaik berdasarkan hasil validasi. Model terbaik dari
 masing-masing arsitektur kemudian dibandingkan kembali pada tahap repeated
-27
+28
 random split untuk menilai konsistensi performanya. Dengan rancangan ini, proses
 pemilihan model tidak hanya didasarkan pada satu hasil eksperimen tunggal,
 melainkan pada kombinasi antara komparasi awal dan pengujian berulang yang
@@ -282,7 +284,7 @@ Karena penelitian ini melibatkan tujuh kelas cacat, maka agregasi performa
 antarkelas menjadi penting. Oleh sebab itu, penelitian ini menggunakan macro F1-
 score dan weighted F1-score. Dalam penelitian ini, macro F1-score digunakan
 sebagai salah satu metrik utama karena lebih peka dalam menggambarkan performa
-28
+29
 model pada seluruh kelas secara merata, termasuk kelas yang jumlah datanya relatif
 lebih sedikit. Sementara itu, weighted F1-score tetap digunakan sebagai pelengkap
 untuk menunjukkan performa model dengan mempertimbangkan distribusi data
@@ -305,13 +307,17 @@ beberapa pengulangan. Dengan pendekatan ini, model terbaik tidak dipilih hanya
 berdasarkan satu hasil tertinggi, tetapi berdasarkan sintesis dua tahap evaluasi, yaitu
 hasil komparasi awal dan hasil evaluasi berulang.
 Berdasarkan rancangan tersebut, model yang dipilih sebagai model akhir
-adalah model yang menunjukkan performa tinggi sekaligus konsisten. Setelah
-model terbaik diperoleh, model tersebut selanjutnya diuji pada hold-out test set
-sebesar 10% yang tidak dilibatkan dalam proses pemilihan parameter. Tahap ini
-dilakukan agar performa akhir model dapat merepresentasikan kemampuan
-generalisasi model terhadap data yang benar-benar tidak terlihat selama proses
-pelatihan dan validasi.
-29
+adalah model yang menunjukkan performa yang paling tinggi sekaligus konsisten
+pada tahap komparasi awal dan validasi akhir. Setelah model terbaik diperoleh,
+model tersebut dilatih kembali menggunakan konfigurasi pembagian data baku
+sebesar 72% data latih, 18% data validasi, dan 10% data uji. Tahap ini tidak lagi
+ditujukan untuk membandingkan arsitektur model, melainkan untuk menghasilkan
+model akhir yang siap diimplementasikan pada aplikasi prototipe. Pada konfigurasi
+ini, data latih digunakan untuk proses pembelajaran model, data validasi digunakan
+untuk memantau performa selama pelatihan dan memilih bobot terbaik, sedangkan
+data uji digunakan untuk mengevaluasi performa akhir model implementasi pada
+data yang tidak digunakan dalam proses pelatihan.
+30
 3.2.4 Implementasi Aplikasi Prototipe
 Setelah model terbaik diperoleh melalui rangkaian komparasi awal dan
 validasi akhir, model tersebut kemudian diintegrasikan ke dalam aplikasi prototipe
@@ -339,12 +345,12 @@ konteks nyata.
 Setelah model terbaik diperoleh dari tahap evaluasi, model tersebut
 diintegrasikan ke dalam aplikasi prototipe. Alur kerja aplikasi secara rinci
 ditunjukkan pada Gambar 3.2.
-30
-Gambar 3. 2 Diagram Alur Kerja Aplikasi Klasifikasi Cacat Permukaan Baja
 31
+Gambar 3. 2 Diagram Alur Kerja Aplikasi Klasifikasi Cacat Permukaan Baja
+32
 2. Mockup Aplikasi
 Gambar 3. 3 Mockup Design Aplikasi
-32
+33
 3.3 PENUTUP BAB
 Bab ini telah menjelaskan rancangan metodologi penelitian yang digunakan
 untuk menyelesaikan permasalahan klasifikasi cacat permukaan baja. Pembahasan
@@ -363,6 +369,6 @@ beberapa pengulangan, sebelum akhirnya dilatih kembali sebagai model
 implementasi. Bab selanjutnya akan membahas hasil dari setiap tahap tersebut,
 mulai dari parameter eksperimen, hasil komparasi awal, hasil validasi akhir, hingga
 implementasi model pada aplikasi prototipe.
-33
-(Halaman ini sengaja dikosongkan)
 34
+(Halaman ini sengaja dikosongkan)
+35

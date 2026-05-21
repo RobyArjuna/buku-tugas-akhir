@@ -5,55 +5,30 @@
 
 \section{KESIMPULAN}
 
-Berdasarkan seluruh rangkaian penelitian yang telah dilakukan, dapat
-disimpulkan bahwa penelitian ini berhasil merancang, membangun, dan
-mengimplementasikan sistem klasifikasi cacat permukaan baja berbasis \textit{deep
-learning} pada aplikasi \textit{mobile}. Penelitian dimulai dari penyusunan dataset, tahap
-praproses data, pelatihan beberapa model, evaluasi performa, pemilihan model
-terbaik, hingga integrasi model ke dalam aplikasi Flutter. Dengan demikian,
-penelitian ini tidak hanya berhenti pada tahap eksperimen model, tetapi juga
-berhasil merealisasikan hasilnya ke dalam bentuk prototipe aplikasi yang dapat
-digunakan secara langsung.
+Berdasarkan seluruh rangkaian penelitian, eksperimen, dan implementasi yang telah dilakukan, dapat ditarik beberapa kesimpulan utama sebagai jawaban atas rumusan masalah yang diajukan:
 
-Berdasarkan hasil komparasi model, penelitian ini menunjukkan bahwa
-pemilihan model terbaik tidak dapat ditentukan hanya berdasarkan satu kali hasil
-pengujian. Meskipun setiap model memiliki performa yang tinggi pada evaluasi
-awal, proses \textit{repeated stratified validation} memberikan gambaran yang lebih kuat
-mengenai kestabilan performa model pada beberapa pembagian data yang berbeda.
-Dari keseluruhan hasil tersebut, MobileNetV2 dipilih sebagai model \textit{final} karena
-menunjukkan keseimbangan yang paling baik antara performa klasifikasi,
-kestabilan hasil evaluasi, dan efisiensi arsitektur untuk kebutuhan implementasi
-pada perangkat \textit{mobile}.
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Ketiga arsitektur \textit{deep learning} yang diuji, yaitu MobileNetV2, MobileViT, dan Swin Transformer, menunjukkan performa yang sangat tinggi dalam klasifikasi tujuh kelas cacat permukaan baja pada dataset X-SDD. Hasil \textit{Repeated Stratified Validation} (RSV) menunjukkan bahwa MobileNetV2 dan Swin Transformer mencapai rata-rata akurasi yang identik sebesar 99,26\%, disusul oleh MobileViT dengan rata-rata akurasi 98,67\%.
+  
+  \item Perbandingan performa menunjukkan bahwa MobileNetV2 memiliki keunggulan dalam aspek keseimbangan klasifikasi antarkelas dengan nilai rata-rata \textit{Macro F1-Score} sebesar 99,17\%, mengungguli Swin Transformer (98,63\%) dan MobileViT (97,97\%). Hal ini mengindikasikan bahwa MobileNetV2 lebih stabil dan adil dalam mengenali setiap kategori cacat secara merata.
+  
+  \item MobileNetV2 ditetapkan sebagai model terbaik untuk implementasi karena kombinasi performa klasifikasi yang tinggi, stabilitas hasil pada berbagai \textit{seed}, serta efisiensi arsitektur untuk perangkat \textit{mobile}. Model final yang dilatih khusus untuk implementasi berhasil mencapai akurasi sempurna 100\% pada data uji internal (proporsi 72:18:10).
+  
+  \item Implementasi pada aplikasi prototipe Flutter melalui konversi format ONNX berhasil dilakukan dengan mekanisme inferensi \textit{on-device}. Hasil pengujian generalisasi pada dataset eksternal FSSD-12 menunjukkan akurasi sebesar 79,2\%, yang mengonfirmasi bahwa sistem mampu bekerja pada citra dari sumber yang berbeda meskipun masih terdapat tantangan kemiripan visual pada kelas \textit{surface scratch}.
+\end{enumerate}
 
-Penelitian ini juga berhasil mengintegrasikan model terpilih ke dalam
-aplikasi Flutter dengan mekanisme inferensi yang berjalan secara langsung pada
-perangkat. Hasil ini menunjukkan bahwa model yang diperoleh dari proses
-pelatihan dapat diimplementasikan secara nyata dalam sistem aplikasi \textit{mobile} tanpa
-bergantung pada proses inferensi melalui server eksternal. Dengan demikian, tujuan
-penelitian untuk membangun prototipe klasifikasi cacat permukaan baja yang dapat
-digunakan pada perangkat bergerak telah tercapai.
-
-Selain itu, hasil pengujian eksternal menunjukkan bahwa model terpilih
-memiliki kemampuan generalisasi yang cukup baik pada beberapa kelas cacat
-ketika diuji menggunakan data dari sumber yang berbeda. Namun demikian,
-penelitian ini juga menunjukkan bahwa performa model belum merata pada seluruh
-kelas. Kelas \textit{surface scratch} masih menjadi kelemahan utama karena tingkat
-kesalahan prediksinya relatif tinggi dibandingkan kelas lain. Temuan ini
-menegaskan bahwa evaluasi model tidak cukup hanya dilihat dari akurasi total,
-tetapi juga perlu memperhatikan performa tiap kelas secara lebih rinci. Secara
-keseluruhan, penelitian ini berhasil menunjukkan bahwa pendekatan \textit{deep learning},
-khususnya menggunakan MobileNetV2, layak diterapkan untuk klasifikasi cacat
-permukaan baja pada aplikasi \textit{mobile}, meskipun masih terdapat ruang
-pengembangan lebih lanjut pada beberapa kelas tertentu.
+Secara keseluruhan, penelitian ini telah berhasil membuktikan bahwa arsitektur CNN ringan seperti MobileNetV2 sangat layak dan efisien untuk diterapkan sebagai solusi inspeksi visual otomatis berbasis \textit{mobile} pada industri manufaktur baja.
 
 \section{SARAN}
 
-Berdasarkan hasil penelitian yang telah diperoleh, pengembangan
-selanjutnya disarankan untuk difokuskan pada peningkatan performa model pada
-kelas-kelas yang masih sering mengalami kesalahan prediksi, terutama \textit{surface
-scratch}. Perbaikan tersebut dapat dilakukan melalui penambahan data yang lebih
-representatif, peningkatan variasi sampel pada kelas yang lemah, peninjauan ulang
-kualitas pelabelan, serta penerapan strategi augmentasi yang lebih spesifik terhadap
-karakteristik visual kelas tersebut. Dengan langkah tersebut, diharapkan model pada
-penelitian selanjutnya dapat memiliki performa yang lebih merata dan lebih \textit{robust}
-pada seluruh kelas cacat yang menjadi ruang lingkup penelitian.
+Meskipun penelitian ini telah mencapai target yang ditetapkan, terdapat beberapa saran untuk pengembangan lebih lanjut di masa mendatang:
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \textbf{Pengembangan ke Arah Deteksi Objek:} Penelitian selanjutnya disarankan untuk tidak hanya melakukan klasifikasi citra, tetapi juga melakukan lokalisasi area cacat menggunakan algoritma deteksi objek (seperti YOLO atau SSD) agar informasi posisi dan luas cacat dapat diketahui secara presisi.
+  
+  \item \textbf{Peningkatan Generalisasi Model:} Penurunan akurasi pada data eksternal menunjukkan perlunya penambahan variasi data latih (dataset \textit{augmentation} atau \textit{domain adaptation}) agar model lebih \textit{robust} terhadap perbedaan kondisi pencahayaan dan karakteristik tekstur dari sumber kamera yang berbeda.
+  
+  \item \textbf{Optimasi Model untuk Perangkat Edge:} Eksplorasi teknik optimasi model seperti kuantisasi (\textit{quantization}) atau pemangkasan (\textit{pruning}) disarankan untuk lebih memperkecil ukuran model dan mempercepat waktu inferensi pada perangkat \textit{mobile} dengan spesifikasi perangkat keras yang lebih rendah.
+  
+  \item \textbf{Integrasi Sistem Monitoring:} Pengembangan dapat dilanjutkan dengan mengintegrasikan aplikasi ke dalam sistem manajemen kualitas industri secara \textit{real-time}, termasuk fitur pelaporan otomatis dan penyimpanan riwayat inspeksi berbasis \textit{cloud}.
+\end{enumerate}

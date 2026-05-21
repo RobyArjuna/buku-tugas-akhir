@@ -45,30 +45,33 @@ model mampu menangkap fitur lokal sekaligus konteks global. Rincian masing-masin
 kelas cacat yang digunakan dalam penelitian ini disajikan pada Tabel~\ref{tab:xsdd}.
 
 \begin{table}[H]
-  \centering
-  \caption{Deskripsi Singkat pada Dataset X-SDD}
+  \centering\footnotesize
+  \caption{Kelas Cacat pada Dataset X-SDD}
   \label{tab:xsdd}
   \begin{tblr}{
-    colspec={c l l c X},
+    width=\linewidth,
+    colspec={c X[1.2,l] X[1.8,l] c Q[3cm,c]},
     hlines,
     vlines,
-    row{1}={font=\bfseries},
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
+    rowsep=3pt,
+    rows={valign=m},
   }
-    No & Nama Cacat (Inggris) & Nama Cacat (Indonesia) & Jumlah Gambar & Deskripsi Singkat \\
+    No & Nama Cacat (Inggris) & Nama Cacat (Indonesia) & Jumlah & Gambar \\
     1 & Slag inclusion & Inklusi Terak & 238 &
-      Material non-logam (terak) yang terjebak di permukaan baja, seringkali tampak sebagai noda gelap atau bercak tidak beraturan. \\
-    2 & Red iron sheet & Lembaran besi merah & 397 &
-      Cacat akibat oksidasi berlebih yang menyebabkan sebagian area permukaan tampak berwarna kemerahan atau kecoklatan. \\
-    3 & Iron sheet ash & Abu lembaran besi & 122 &
-      Partikel abu atau kotoran dari lingkungan produksi yang menempel dan menyatu dengan permukaan baja saat proses pemanasan. \\
+      \includegraphics[height=2cm,keepaspectratio]{images/slag_inclusion.jpg} \\
+    2 & Red iron sheet & Lembaran Besi Merah & 397 &
+      \includegraphics[height=2cm,keepaspectratio]{images/red_iron.jpg} \\
+    3 & Iron sheet ash & Abu Lembaran Besi & 122 &
+      \includegraphics[height=2cm,keepaspectratio]{images/iron_sheet.jpg} \\
     4 & Surface scratches & Goresan Permukaan & 134 &
-      Cacat berbentuk linier (garis) yang disebabkan oleh gesekan mekanis dengan peralatan selama proses produksi atau penanganan. \\
+      \includegraphics[height=2cm,keepaspectratio]{images/surface_scratches.jpg} \\
     5 & Oxide scale of plate system & Kerak Oksida Sistem Pelat & 63 &
-      Lapisan kerak tebal dan kasar yang terbentuk karena proses oksidasi yang tidak terkontrol pada sistem pelat baja. \\
-    6 & Finishing roll printing & Cetakan rol akhir & 203 &
-      Pola atau tekstur berulang dan tidak diinginkan yang tercetak di permukaan baja, biasanya berasal dari permukaan rol \textit{finishing} yang rusak atau kotor. \\
-    7 & Oxide scale of temperature system & Kerak oksida sistem suhu & 203 &
-      Kerak yang terbentuk akibat fluktuasi atau kontrol suhu yang tidak tepat selama proses, seringkali tampak sebagai bercak gelap. \\
+      \includegraphics[height=2cm,keepaspectratio]{images/Oxide_scale_of_plate_system.jpg} \\
+    6 & Finishing roll printing & Cetakan Rol Akhir & 203 &
+      \includegraphics[height=2cm,keepaspectratio]{images/finishing_roll.png} \\
+    7 & Oxide scale of temperature system & Kerak Oksida Sistem Suhu & 203 &
+      \includegraphics[height=2cm,keepaspectratio]{images/Oxide_scale_of_temperature_system.jpg} \\
   \end{tblr}
 \end{table}
 
@@ -80,13 +83,29 @@ jelas dapat dilihat pada Gambar~\ref{fig:kemiripan-antarkelas}, di mana cacat \t
 oleh gesekan memiliki bentuk linier yang dapat terlihat sangat mirip dengan cacat
 \textit{Slag inclusion} yang juga berbentuk pola linier.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=4cm,keepaspectratio]{images/gambar_2.2(Surface_Scratch).jpg}\qquad
+  \includegraphics[height=4cm,keepaspectratio]{images/gambar_2.2(slag_inclusion).jpg}
+  \caption{Contoh Kemiripan Antar-Kelas: \textit{Surface Scratch} (kiri) dan \textit{Slag Inclusion} (kanan)}
+  \label{fig:kemiripan-antarkelas}
+\end{figure}
+
 Tantangan kedua adalah variasi intra-kelas yang signifikan. Ini berarti
 bahwa bahkan dalam satu kategori cacat yang sama, penampilannya bisa sangat
 beragam dalam hal ukuran, bentuk, orientasi, dan intensitas. Sebagai contoh, \textit{Slag
 inclusion} dapat muncul sebagai titik kecil yang samar di satu gambar, namun bisa
-juga tampak sebagai bercak besar yang jelas di gambar lain.
-Model klasifikasi harus cukup tangguh (\textit{robust}) untuk dapat
-mengenali semua variasi ini sebagai kelas yang sama.
+juga tampak sebagai bercak besar yang jelas di gambar lain. Model klasifikasi
+harus cukup tangguh (\textit{robust}) untuk dapat mengenali semua variasi ini sebagai
+kelas yang sama.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=4cm,keepaspectratio]{images/gambar_2.3(a).jpg}\qquad
+  \includegraphics[height=4cm,keepaspectratio]{images/gambar_2.3(b).jpg}
+  \caption{Contoh Variasi Intra-Kelas pada cacat \textit{Slag Inclusion}: ukuran kecil (kiri) dan ukuran besar (kanan)}
+  \label{fig:variasi-intrakelas}
+\end{figure}
 
 Kedua tantangan visual ini merupakan inti dari permasalahan yang harus
 dipecahkan oleh model \textit{deep learning} dalam penelitian ini.
@@ -100,7 +119,9 @@ prinsip dasar \textit{computer vision} untuk inspeksi visual, arsitektur \textit
 berbasis \textit{Convolutional Neural Network} (CNN), serta pengembangan arsitektur
 modern seperti MobileNet, MobileViT, dan Swin Transformer. Selain itu, teori
 mengenai metrik evaluasi model klasifikasi juga dibahas untuk memastikan hasil
-yang diperoleh dapat diukur secara kuantitatif dan objektif.
+yang diperoleh dapat diukur secara kuantitatif dan objektif. Pemaparan teori-teori
+ini bertujuan untuk memberikan pemahaman menyeluruh tentang teknologi dan
+pendekatan yang diterapkan dalam penelitian ini.
 
 \subsection{Computer Vision}
 
@@ -111,6 +132,13 @@ untuk otomatisasi pada sistem inspeksi kualitas otomatis (\textit{Automated Visu
 Inspection}) \cite{ref3}. Penelitian ini berfokus pada salah satu tugas fundamental dalam
 \textit{computer vision}, yaitu klasifikasi citra, di mana tujuannya adalah untuk
 memberikan label kategori yang benar (jenis cacat) pada sebuah gambar input.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/gambar_2.4.png}
+  \caption{Ilustrasi \textit{Computer Vision} dalam Inspeksi Visual Otomatis}
+  \label{fig:computer-vision}
+\end{figure}
 
 \subsection{Deep Learning dan Convolutional Neural Network (CNN)}
 
@@ -128,6 +156,20 @@ permukaan baja \cite{ref11}. Tantangan ini muncul karena setiap operasi konvolus
 hanya menghubungkan piksel dalam area lokal yang terbatas, sehingga membatasi
 kemampuan CNN dalam pemodelan hubungan global antar piksel \cite{ref7}.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/gambar_2.5.png}
+  \caption{Ilustrasi arsitektur \textit{Deep Learning} dan hierarki representasi fitur}
+  \label{fig:deep-learning}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/gambar_2.6.png}
+  \caption{Diagram Arsitektur \textit{Convolutional Neural Network} (CNN)}
+  \label{fig:arsitektur-cnn}
+\end{figure}
+
 \subsection{MobileNet}
 
 MobileNet adalah keluarga arsitektur CNN yang dirancang oleh Google
@@ -141,6 +183,13 @@ menggabungkan hasil dari tahap sebelumnya. Pendekatan ini secara drastis
 mengurangi jumlah parameter dan beban komputasi dibandingkan dengan
 konvolusi standar.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/gambar_2.7.png}
+  \caption{Diagram Arsitektur MobileNet dengan \textit{Depthwise Separable Convolution}}
+  \label{fig:arsitektur-mobilenet}
+\end{figure}
+
 \subsection{MobileViT}
 
 MobileViT (\textit{Mobile Vision Transformer}) adalah arsitektur hibrida baru yang
@@ -152,6 +201,13 @@ kemudian memproses fitur tersebut menggunakan Transformer untuk memodelkan
 hubungan spasial global antar fitur. Kemampuan untuk memahami konteks lokal
 dan global secara bersamaan menjadikan MobileViT kandidat yang kuat untuk tugas
 klasifikasi yang menantang secara visual.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/gambar_2.8.png}
+  \caption{Diagram Arsitektur MobileViT yang menggabungkan CNN dan \textit{Vision Transformer}}
+  \label{fig:arsitektur-mobilevit}
+\end{figure}
 
 \subsection{Swin Transformer}
 
@@ -165,6 +221,13 @@ informasi antar jendela. Pendekatan ini membuat Swin Transformer mampu
 menangkap konteks global dengan cara yang jauh lebih efisien, menjadikannya
 perwakilan arsitektur berbasis Transformer murni yang kuat namun tetap efisien
 secara komputasi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/gambar_2.9.jpg}
+  \caption{Diagram Arsitektur Swin Transformer dengan mekanisme \textit{Shifted Window Self-Attention}}
+  \label{fig:arsitektur-swin}
+\end{figure}
 
 \subsection{Metrik Evaluasi}
 
@@ -234,7 +297,8 @@ kunci tersebut:
     kecepatan dan memiliki akurasi yang sangat kompetitif.\\
     \textit{Celah Penelitian:} Meskipun telah membandingkan arsitektur CNN dan
     Hibrida, penelitian ini tidak menyertakan arsitektur Transformer murni yang
-    modern seperti Swin Transformer sebagai titik perbandingan ketiga.
+    modern seperti Swin Transformer sebagai titik perbandingan ketiga, yang akan
+    melengkapi analisis pendekatan yang ada.
 
   \item \textbf{Penelitian oleh Dharaskar et al. (2024) \cite{ref10}}\\
     Penelitian ini memanfaatkan kekuatan Swin Transformer sebagai \textit{backbone}
@@ -260,6 +324,28 @@ kunci tersebut:
     melakukan studi perbandingan (\textit{benchmark}) antara arsitektur-arsitektur standar
     yang umum digunakan.
 \end{itemize}
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Penelitian Terkait}
+  \label{tab:penelitian-terkait}
+  \begin{tblr}{
+    width=\linewidth,
+    colspec={c X[1.2,l] X[0.6,c] X[1.5,l] X[1.5,l] X[2,l]},
+    hlines,
+    vlines,
+    row{1}={bg=tableblue, fg=white, font=\bfseries},
+  }
+    No & Peneliti & Tahun & Metode yang Digunakan & Dataset & Hasil Utama \\
+    1 & Li et al. & 2022 & CNN-T (Hibrida CNN-Transformer) & NEU-CLS & Akurasi 99.17\%, mengungguli MobileNet v2 \\
+    2 & Shen et al. & 2019 & Improved MobileNet v2 dengan penambahan kanal input spasial dan algoritma CAM & Dataset privat (1413 gambar) & Akurasi deteksi 98.81\%, mengungguli MobileNet v2 standar (95.3\%) \\
+    3 & Talib et al. & 2024 & Perbandingan MobileNet-v2, ResNet50, dan CCT (Hibrida Transformer) & LED \& PCB & MobileNet-v2 direkomendasikan; akurasi hingga 99.87\% dengan inferensi terbaik \\
+    4 & Dharaskar et al. & 2024 & Swin Transformer dalam Siamese Network (\textit{Few-Shot}) & MVTEC AD & Akurasi 98.24\% (MVTEC) dan 91.80\% (produk baru) \\
+    5 & Alsakar et al. & 2024 & Model hibrida MobileNetV2 + Swin Transformer dengan \textit{bagging ensemble} & Rontgen gigi (4023 citra) & Akurasi 95.6\% untuk diagnosis kelainan gigi \\
+    6 & Hu et al. & 2025 & ViT \textit{lightweight} kustom (VIT-EHA) dengan atensi hibrida & Code-10 \& NEU-CLS & Akurasi 99.00\% (Code-10) dan 98.33\% (NEU-CLS) \\
+    7 & Penelitian Usulan & 2025 & MobileNetV2, MobileViT, Swin Transformer & Dataset Xsteel & Perbandingan kuantitatif ketiga arsitektur pada 7 kelas cacat \\
+  \end{tblr}
+\end{table}
 
 Dari tinjauan terhadap berbagai penelitian tersebut, dapat ditarik sebuah
 benang merah yang jelas. Meskipun banyak penelitian telah berhasil menerapkan dan
